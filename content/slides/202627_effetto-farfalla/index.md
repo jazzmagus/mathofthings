@@ -397,24 +397,6 @@ slides:
   </aside>
 </section>
 
-<section data-background-video="butterfly.mp4" data-background-video-loop data-background-video-muted data-background-opacity="0.15">
-  <div id="particles-ef-content21" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <p class="mot-kicker">la demo più semplice e più spettacolare di tutte</p>
-  <h2>Basta <em>una massa in più</em></h2>
-  <p class="mot-def fragment">Attaccate un secondo pendolo in fondo al primo. Basta questo: un sistema meccanico semplicissimo, due sole masse, niente di esotico.</p>
-  <p class="fragment" style="margin-top: 1.5rem;">Fatelo partire due volte da posizioni quasi identiche (a occhio, indistinguibili). Dopo pochi secondi le due traiettorie non hanno più nulla in comune.</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Un pendolo singolo è il simbolo della fisica prevedibile da tre secoli. Basta aggiungerne un secondo, letteralmente attaccato in fondo al primo, per costruirsi in casa un generatore di caos con due chiodi e dello spago.</p>
-  <aside class="notes">
-    <ul>
-      <li>Il pendolo doppio è forse l'esempio più didattico e "dal vivo" di sistema caotico deterministico.</li>
-      <li>Le equazioni sono complicate ma note e deterministiche (meccanica di Lagrange, slide precedente), eppure oltre pochi secondi il comportamento diventa imprevedibile e sensibilissimo alle condizioni di partenza.</li>
-      <li>Se possibile, costruirne uno semplice (due aste rigide o due righelli imperniati) e fare una dimostrazione dal vivo.</li>
-      <li>In alternativa, un video di due pendoli doppi lanciati da posizioni quasi identiche che divergono in pochi secondi.</li>
-      <li>È la dimostrazione più "wow" per un pubblico non specialistico: meccanica classica pura, niente di esotico, eppure comportamento genuinamente impredicibile.</li>
-      <li>Ponte visivo verso la mappa logistica, che è la stessa idea in versione puramente matematica.</li>
-    </ul>
-  </aside>
-</section>
 
 <section>
   <div id="particles-ef-content22" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
@@ -457,41 +439,7 @@ slides:
   </aside>
 </section>
 
-<section>
-  <div id="particles-ef-content23" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <p class="mot-kicker">un numero che spunta ovunque, senza motivo apparente</p>
-  <h2>La costante di <em>Feigenbaum</em></h2>
-  <p class="mot-def fragment">Mitchell Feigenbaum, studiando la cascata di biforcazioni della mappa logistica, nota che ogni biforcazione arriva sempre più in fretta della precedente, secondo un rapporto fisso:</p>
-  <p class="fragment mot-result" style="margin-top: 1rem; font-size: 1.3em;">$$\delta \approx 4.6692016...$$</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">La stessa identica costante spunta in centinaia di sistemi caotici completamente diversi tra loro &mdash; popolazioni, circuiti elettronici, gocce d'acqua. Come se il caos avesse una propria "impronta digitale universale", uguale per tutti.</p>
-  <aside class="notes">
-    <ul>
-      <li>Alla fine degli anni '70 Feigenbaum studia la cascata di raddoppi di periodo che precede il caos nella mappa logistica (e in famiglie simili).</li>
-      <li>Scopre che il rapporto tra le distanze successive dei punti di biforcazione tende a una costante universale, δ ≈ 4.6692016...</li>
-      <li>Vale indipendentemente dai dettagli dell'equazione di partenza (purché abbia un massimo "a campana" simile).</li>
-      <li>Risultato sorprendente: sistemi molto diversi mostrano la stessa costante nella transizione al caos:<ul><li>modelli di popolazione</li><li>circuiti elettrici non lineari</li><li>gocce da un rubinetto che gocciola sempre più in fretta</li><li>convezione in certi fluidi.</li></ul></li>
-      <li>È l'equivalente, nel caos, di ciò che π è per i cerchi: un numero universale che emerge dalla struttura profonda del fenomeno, non dal sistema specifico.</li>
-      <li>Aneddoto: Feigenbaum scoprì la regolarità con una delle prime calcolatrici tascabili, la HP-65, premendo tasti e osservando i numeri. Non un supercomputer, una calcolatrice da 200 dollari.</li>
-    </ul>
-  </aside>
-</section>
 
-<section>
-  <div id="particles-ef-content24" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <p class="mot-kicker">il caos non vive solo nei laboratori</p>
-  <h2>Biliardo, cuore, <em>popolazioni di conigli</em></h2>
-  <p class="mot-def fragment">Al biliardo, dopo appena <b>9 urti</b>, per prevedere la traiettoria della palla dovresti già includere nel calcolo l'attrazione gravitazionale di una persona in piedi ai bordi del tavolo.</p>
-  <p class="fragment" style="margin-top: 1.5rem;">Il battito del vostro cuore, il numero di conigli in un prato, l'andamento di un'epidemia: stessa mappa logistica, stesso comportamento imprevedibile oltre una certa soglia.</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">La prossima volta che perdete a biliardo, non è mancanza di talento. È fisica statistica del caos. Usatela, funziona sempre come scusa.</p>
-  <aside class="notes">
-    <ul>
-      <li>Esempio del biliardo, di Michael Berry (fisico, Bristol): dopo circa 9 collisioni tra le sfere, per prevedere la traiettoria bisognerebbe tenere conto anche del campo gravitazionale di una persona ai bordi del tavolo.</li>
-      <li>Un effetto minuscolo che di norma ignoreremmo sempre, ma che nel caos si amplifica abbastanza in fretta da diventare determinante.</li>
-      <li>Aggancio ai sistemi biologici:<ul><li>variabilità del battito cardiaco (utile clinicamente: un battito "troppo regolare" è talvolta un segnale di rischio, controintuitivamente)</li><li>modelli preda-predatore (Lotka-Volterra, che in certe condizioni diventano caotici)</li><li>modelli epidemiologici SIR con parametri stagionali.</li></ul></li>
-      <li>Messaggio di fondo: il caos non è un fenomeno raro di laboratorio, è probabilmente la norma per qualunque sistema con più di 2-3 variabili che interagiscono in modo non lineare.</li>
-    </ul>
-  </aside>
-</section>
 
 <section>
   <div id="particles-ef-content25" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
@@ -572,43 +520,68 @@ slides:
 </section>
 
 <section>
-  <div id="particles-ef-content29" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <!-- SFONDO SUGGERITO: fotogramma o locandina di Jurassic Park (attenzione al copyright: meglio un'immagine generica di dinosauro/goccia d'acqua se si vuole restare royalty-free) -->
-  <p class="mot-kicker">quella scena con il bicchiere d'acqua</p>
-  <h2>Il caos è arrivato anche a <em>Hollywood</em></h2>
-  <p class="mot-def fragment">In Jurassic Park (1993) il matematico Ian Malcolm versa una goccia d'acqua sulla mano di una ragazza e le fa scommettere da che parte scivolerà. Sbaglia ogni volta: è proprio quello il punto.</p>
-  <p class="fragment" style="margin-top: 1.5rem;">Malcolm passa il film a ripetere che un parco di dinosauri ingegnerizzato "alla perfezione" è comunque un sistema complesso e non lineare: prima o poi qualcosa di piccolo e imprevisto lo farà collassare.</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Aveva ragione lui, non gli ingegneri del parco. Morale della storia: se un matematico vi avverte che il vostro sistema è caotico, fategli dare retta prima che arrivi il T-Rex, non dopo.</p>
+  <div id="particles-ef-pqc1" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+  <p class="mot-kicker">la cassaforte ha una data di scadenza</p>
+  <h2>Il problema <em>quantistico</em></h2>
+  <ul>
+    <li class="fragment">RSA e curve ellittiche reggono perché fattorizzare numeri enormi è, per un computer classico, impraticabile.</li>
+    <li class="fragment">1994: Peter Shor mostra che un computer quantistico sufficientemente grande lo farebbe in tempi ragionevoli. Quel computer oggi non esiste.</li>
+    <li class="fragment">Dicembre 2026: entra in gioco l'IA. Nuovi lavori teorici sulla crittografia a reticoli, la stessa su cui si basano gli standard di difesa, fanno scattare l'allarme.</li>
+    <li class="fragment">NSA e Bank of England chiedono di accelerare la migrazione. Le stesse agenzie precisano: <b>nessuna rottura in corso</b>, nessuna minaccia immediata.</li>
+  </ul>
+  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Per le banche il rischio è il tempo: i dati cifrati oggi si possono raccogliere ora e decifrare tra dieci anni (<b>harvest now, decrypt later</b>).</p>
   <aside class="notes">
     <ul>
-      <li>Ian Malcolm (Jeff Goldblum) in Jurassic Park è scritto esplicitamente come "esperto di teoria del caos".</li>
-      <li>La scena della goccia d'acqua sulla mano di Ellie Sattler mostra in modo tattile la sensibilità alle condizioni iniziali: la stessa goccia, versata "nello stesso punto", scivola ogni volta in una direzione diversa per via di minuscole irregolarità della pelle.</li>
-      <li>Ottimo aggancio pop per rendere concreto quanto detto finora. Battuta facile: "l'avevate già vista la teoria del caos, semplicemente non sapevate che si chiamasse così".</li>
-      <li>Michael Crichton si documentò seriamente (anche con veri matematici): è una delle rappresentazioni più fedeli, per quanto romanzate, del concetto nella cultura di massa.</li>
-      <li>Buon momento per alleggerire dopo le slide più tecniche (Feigenbaum, sistema solare).</li>
+      <li>Messaggio da dare con equilibrio: nessuno ha rotto la crittografia di oggi. La notizia è l'urgenza della migrazione, non una catastrofe in atto.</li>
+      <li>Origine: Anthropic ha pubblicato lavori teorici sui reticoli, dichiarando che non si traducono in una minaccia pratica. Dato il ruolo dell'azienda nella preparazione di questa presentazione, citarlo con trasparenza.</li>
+      <li>NSA, CISA e Casa Bianca: nessuna minaccia immediata e diffusa. BSI tedesco: "non si può escludere" un indebolimento. Bank of England: invito a velocizzare gli aggiornamenti.</li>
+      <li>Segreti con vita lunga (sanità, diplomazia, finanza) sono i più esposti: i dati rubati oggi valgono ancora tra dieci anni.</li>
+      <li>Fonti recenti (2-4 dicembre 2026): Euronews, Forbes, Yahoo/Bank of England. Ricontrollare i dettagli sui comunicati originali prima della conferenza.</li>
     </ul>
   </aside>
 </section>
 
 <section>
-  <div id="particles-ef-content30" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <p class="mot-kicker">stessa storia, posta più alta</p>
-  <h2>Clima, mercati, <em>epidemie</em></h2>
-  <p class="mot-def fragment">Modelli climatici, modelli finanziari, modelli epidemiologici: tutti sistemi non lineari con moltissime variabili che interagiscono. Tutti, in qualche misura, caotici.</p>
-  <p class="fragment" style="margin-top: 1.5rem;">Questo non significa "non sappiamo nulla". Significa che un buon modello dà <b>scenari e probabilità</b>, non certezze puntuali su singoli eventi lontani nel tempo.</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Chi vi promette di sapere con certezza cosa farà la borsa tra sei mesi, o il clima tra trent'anni esatti al grado, o non ha capito il caos, o sta cercando di vendervi qualcosa.</p>
+  <div id="particles-ef-pqc2" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+  <p class="mot-kicker">la risposta è già standard</p>
+  <h2>Crittografia <em>post-quantistica</em></h2>
+  <ul>
+    <li class="fragment">Agosto 2024: il NIST pubblica i primi standard (ML-KEM, ML-DSA, SLH-DSA).</li>
+    <li class="fragment">Si basano su problemi difficili anche per i computer quantistici: reticoli in dimensione altissima, funzioni hash.</li>
+    <li class="fragment">Gira su computer normali: non serve hardware quantistico per difendersi.</li>
+    <li class="fragment">Il paradosso: i reticoli sono anche il terreno dei nuovi studi assistiti dall'IA. Quanto sono davvero solidi lo sapremo solo continuando a metterli alla prova.</li>
+  </ul>
+  <p class="fragment mot-joke" style="margin-top: 1.5rem;">La difesa è già nel vostro browser: la transizione è cominciata senza che nessuno se ne accorgesse.</p>
   <aside class="notes">
     <ul>
-      <li>Distinzione da chiarire bene, per non passare né da negazionisti né da catastrofisti.</li>
-      <li>Clima caotico NON significa modelli climatici inaffidabili in generale.</li>
-      <li>Significa che sono inaffidabili nel predire il tempo di un singolo giorno lontano nel futuro.</li>
-      <li>Restano affidabilissimi su tendenze statistiche e scenari probabilistici su scale ampie: non prevediamo il singolo lancio di una moneta, ma su un milione di lanci prevediamo circa il 50% testa.</li>
-      <li>Stesso discorso per altri ambiti:<ul><li>economia: non il valore esatto di un titolo il 15 marzo del prossimo anno, ma rischi e scenari</li><li>epidemiologia: curve di contagio come scenari probabilistici, non profezie.</li></ul></li>
-      <li>Messaggio filosofico centrale: il vero errore non è avere un modello imperfetto, è pretendere certezza dove il sistema, per sua natura matematica, non può darla.</li>
-      <li>Chiudere ricollegando alla frase-chiave dell'Atto III: "il limite non è nostro, è delle equazioni. E sapere dove sta il limite è già una forma di conoscenza, non una sconfitta".</li>
+      <li>Standard FIPS 203 (ML-KEM, scambio chiavi), 204 (ML-DSA, firme), 205 (SLH-DSA, firme basate su hash).</li>
+      <li>Paradosso: ciò che ci difende è anche ciò che viene studiato più a fondo. È normale per la crittografia: la fiducia nasce dagli anni di attacchi falliti, e i lavori recenti non hanno dimostrato una vulnerabilità pratica. Per questo si consigliano schemi ibridi (post-quantistico più classico) durante la transizione.</li>\n      <li>Idea dei reticoli: trovare il punto del reticolo più vicino a un punto dato è difficile quando le dimensioni sono centinaia. Immagine: una griglia in 1000 dimensioni.</li>
+      <li>Verificare lo stato attuale dell'adozione nei browser prima della conferenza prima di affermarlo.</li>
     </ul>
   </aside>
 </section>
+
+<section>
+  <div id="particles-ef-asteroide" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+  <p class="mot-kicker">l'effetto farfalla, a fin di bene</p>
+  <h2>La spinta che <em>cambia il destino</em></h2>
+  <ul>
+    <li class="fragment">26 settembre 2022: la sonda DART della NASA colpisce Dimorphos, piccola luna dell'asteroide Didymos.</li>
+    <li class="fragment">L'orbita di Dimorphos passa da 11 h 55 min a 11 h 23 min: circa 32 minuti di differenza.</li>
+    <li class="fragment">Prima volta che l'umanità modifica il moto di un corpo celeste. Nel 2026 la sonda europea Hera è arrivata sul posto a misurare i risultati da vicino.</li>
+  </ul>
+  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Halley prevedeva le comete. Oggi, se serve, possiamo spostarle: una piccola spinta data con anni di anticipo diventa migliaia di chilometri.</p>
+  <aside class="notes">
+    <ul>
+      <li>Chiude l'arco con l'Atto I: dalla previsione (Halley) all'intervento.</li>
+      <li>Legame col caos: orbite di asteroidi hanno un tempo di Lyapunov finito, quindi la previsione a lungo termine è incerta, ma una correzione piccola e precoce ha effetti enormi.</li>
+      <li>Precisione: Dimorphos orbita attorno a Didymos, non attorno al Sole. È una dimostrazione di principio; deviare un asteroide sulla sua orbita eliocentrica è un passo ulteriore.</li>
+      <li>Hera (ESA) ha pubblicato le prime immagini ravvicinate a fine novembre 2026: verificare dettagli su fonti ufficiali NASA/ESA prima di citarli.</li>
+    </ul>
+  </aside>
+</section>
+
+
 
 <section>
   <div id="particles-ef-content31" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
