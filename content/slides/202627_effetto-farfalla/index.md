@@ -60,6 +60,35 @@ slides:
 
 ---
 
+<section>
+  <div id="particles-ef-mappa" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+  <p class="mot-kicker">la rotta di stasera</p>
+  <h2>Da dove partiamo, dove <em>arriviamo</em></h2>
+  <div style="display: flex; align-items: stretch; justify-content: center; gap: 1rem; margin-top: 1.2rem;">
+    <div class="fragment" style="flex: 1; text-align: left; border-left: 3px solid #ed6f5c; padding-left: 1rem;">
+      <p class="mot-kicker" style="margin: 0;">punto A</p>
+      <p style="font-size: 0.8em; margin: 0.3rem 0 0;"><b>"Conoscere le leggi vuol dire conoscere il futuro."</b></p>
+      <p style="font-size: 0.65em; margin: 0.4rem 0 0;">Per due secoli la fisica ha promesso questo: Halley prevede una cometa, Le Verrier un pianeta mai visto.</p>
+    </div>
+    <div class="fragment" style="flex: 1; text-align: left; border-left: 3px solid #ed6f5c; padding-left: 1rem;">
+      <p class="mot-kicker" style="margin: 0;">punto B</p>
+      <p style="font-size: 0.8em; margin: 0.3rem 0 0;"><b>"Il futuro ha un orizzonte oltre il quale non si calcola. E sapere dove sta ci rende più capaci."</b></p>
+      <p style="font-size: 0.65em; margin: 0.4rem 0 0;">Proteggere i dati, spostare un asteroide, ragionare sulla libertà.</p>
+    </div>
+  </div>
+  <p class="fragment mot-joke" style="margin-top: 1.5rem;">In mezzo: una farfalla, un errore di arrotondamento e un meteorologo distratto.</p>
+  <aside class="notes">
+    <ul>
+      <li>Slide di orientamento: dire subito dove si va, così il pubblico non si perde tra le demo.</li>
+      <li>A: la fiducia nella predicibilità (Atto I). B: il limite della previsione come conoscenza e risorsa (Atto IV).</li>
+      <li>Far comparire A, poi B, poi la battuta. Una pausa tra le due per lasciar percepire la distanza.</li>
+      <li>Itinerario in una riga: Atto I (funziona?), Atto II (cosa si rompe?), Atto III (basta più potenza di calcolo?), Atto IV (a cosa serve saperlo?).</li>
+    </ul>
+  </aside>
+</section>
+
+---
+
 <!-- ATTO I — Il sogno della predicibilità (~10') -->
 
 <section class="mot-divider" data-background-color="#2a2a3d" data-transition="zoom" style="color: white;">
@@ -137,9 +166,9 @@ slides:
   <p class="mot-kicker">1889, la prima crepa (e nessuno se ne accorge)</p>
   <h2>Poincaré e il <em>problema dei tre corpi</em></h2>
   <p class="mot-def fragment">Il re Oscar II di Svezia mette in palio un premio per chi risolve il moto di tre corpi celesti soggetti solo alla gravità reciproca (Sole, Terra, Luna, per dire).</p>
-  <ul style="margin-top: 1.5rem;">
-    <li class="fragment" style="margin-bottom:0.5em;">Poincaré vince</li>
-    <li class="fragment" style="margin-bottom:0.5em;">Poi, mentre il suo saggio è già in stampa, si accorge di un errore: il sistema può essere <b>sensibilissimo</b> a variazioni minime</li>
+  <ul style="margin-top: 0.8rem; font-size: 0.8em;">
+    <li class="fragment" style="margin-bottom:0.3em;">Poincaré vince</li>
+    <li class="fragment" style="margin-bottom:0.3em;">Poi, mentre il suo saggio è già in stampa, si accorge di un errore: il sistema può essere <b>sensibilissimo</b> a variazioni minime</li>
     <li class="fragment" style="margin-bottom:0;">Deve farsi ristampare tutta la tiratura della rivista, a proprie spese</li>
   </ul>
   <p class="fragment mot-joke" style="margin-top: 1.5rem;">Il caos entra ufficialmente nella storia della scienza costando a un matematico più della cifra del premio che aveva appena vinto.</p>
@@ -526,14 +555,15 @@ slides:
   <ul>
     <li class="fragment">RSA e curve ellittiche reggono perché fattorizzare numeri enormi è, per un computer classico, impraticabile.</li>
     <li class="fragment">1994: Peter Shor mostra che un computer quantistico sufficientemente grande lo farebbe in tempi ragionevoli. Quel computer oggi non esiste.</li>
-    <li class="fragment">Dicembre 2026: entra in gioco l'IA. Nuovi lavori teorici sulla crittografia a reticoli, la stessa su cui si basano gli standard di difesa, fanno scattare l'allarme.</li>
-    <li class="fragment">NSA e Bank of England chiedono di accelerare la migrazione. Le stesse agenzie precisano: <b>nessuna rottura in corso</b>, nessuna minaccia immediata.</li>
+    <li class="fragment">Dicembre 2026: entra in gioco l'IA. Le aziende di IA di frontiera dichiarano scoperte che toccano la sicurezza di una parte della crittografia in uso.</li>
+    <li class="fragment">Comunicato congiunto USA (Casa Bianca, NSA, CISA, 2 dicembre): <b>nessuna minaccia immediata e diffusa</b>, ma servono aggiornamenti rapidi. Tra i settori coinvolti c'è la finanza.</li>
   </ul>
   <p class="fragment mot-joke" style="margin-top: 1.5rem;">Per le banche il rischio è il tempo: i dati cifrati oggi si possono raccogliere ora e decifrare tra dieci anni (<b>harvest now, decrypt later</b>).</p>
   <aside class="notes">
     <ul>
       <li>Messaggio da dare con equilibrio: nessuno ha rotto la crittografia di oggi. La notizia è l'urgenza della migrazione, non una catastrofe in atto.</li>
-      <li>Origine: Anthropic ha pubblicato lavori teorici sui reticoli, dichiarando che non si traducono in una minaccia pratica. Dato il ruolo dell'azienda nella preparazione di questa presentazione, citarlo con trasparenza.</li>
+      <li>Fonte primaria letta: comunicato congiunto ONCD-NSA-CISA del 2 dicembre 2026 (PDF su whitehouse.gov). Parla di "SI frontier models" di aziende USA, senza nominarle, e di scoperte che "impattano la sicurezza di alcune crittografie in uso". Non cita i reticoli. Cita l'Executive Order 14412 (giugno 2026).</li>
+      <li>Non verificato su fonte primaria: il comunicato stampa NSA (403 al fetch), la Bank of England, e il legame con la crittografia a reticoli (viene solo da articoli giornalistici).</li>
       <li>NSA, CISA e Casa Bianca: nessuna minaccia immediata e diffusa. BSI tedesco: "non si può escludere" un indebolimento. Bank of England: invito a velocizzare gli aggiornamenti.</li>
       <li>Segreti con vita lunga (sanità, diplomazia, finanza) sono i più esposti: i dati rubati oggi valgono ancora tra dieci anni.</li>
       <li>Fonti recenti (2-4 dicembre 2026): Euronews, Forbes, Yahoo/Bank of England. Ricontrollare i dettagli sui comunicati originali prima della conferenza.</li>
@@ -549,13 +579,13 @@ slides:
     <li class="fragment">Agosto 2024: il NIST pubblica i primi standard (ML-KEM, ML-DSA, SLH-DSA).</li>
     <li class="fragment">Si basano su problemi difficili anche per i computer quantistici: reticoli in dimensione altissima, funzioni hash.</li>
     <li class="fragment">Gira su computer normali: non serve hardware quantistico per difendersi.</li>
-    <li class="fragment">Il paradosso: i reticoli sono anche il terreno dei nuovi studi assistiti dall'IA. Quanto sono davvero solidi lo sapremo solo continuando a metterli alla prova.</li>
+    <li class="fragment">Il paradosso: la fiducia in un sistema crittografico nasce solo da anni di attacchi falliti. Oggi, tra gli attaccanti, c'è anche l'IA.</li>
   </ul>
   <p class="fragment mot-joke" style="margin-top: 1.5rem;">La difesa è già nel vostro browser: la transizione è cominciata senza che nessuno se ne accorgesse.</p>
   <aside class="notes">
     <ul>
       <li>Standard FIPS 203 (ML-KEM, scambio chiavi), 204 (ML-DSA, firme), 205 (SLH-DSA, firme basate su hash).</li>
-      <li>Paradosso: ciò che ci difende è anche ciò che viene studiato più a fondo. È normale per la crittografia: la fiducia nasce dagli anni di attacchi falliti, e i lavori recenti non hanno dimostrato una vulnerabilità pratica. Per questo si consigliano schemi ibridi (post-quantistico più classico) durante la transizione.</li>\n      <li>Idea dei reticoli: trovare il punto del reticolo più vicino a un punto dato è difficile quando le dimensioni sono centinaia. Immagine: una griglia in 1000 dimensioni.</li>
+      <li>Paradosso: ciò che ci difende va sempre messo alla prova con gli strumenti più nuovi. La fiducia nasce dagli attacchi falliti. Per questo si consigliano schemi ibridi (post-quantistico più classico) durante la transizione: indicazione dalla stampa, da verificare su NIST/NSA.</li>
       <li>Verificare lo stato attuale dell'adozione nei browser prima della conferenza prima di affermarlo.</li>
     </ul>
   </aside>
@@ -1415,7 +1445,8 @@ slides:
     'particles-ef-content3', 'particles-ef-content4', 'particles-ef-content5', 'particles-ef-content6',
     'particles-ef-content8', 'particles-ef-content9', 'particles-ef-content10', 'particles-ef-content11',
     'particles-ef-content12', 'particles-ef-content13', 'particles-ef-content14',
-    'particles-ef-content28', 'particles-ef-content29', 'particles-ef-content30', 'particles-ef-content31'
+    'particles-ef-content28', 'particles-ef-content29', 'particles-ef-content30', 'particles-ef-content31',
+    'particles-ef-mappa', 'particles-ef-pqc1', 'particles-ef-pqc2', 'particles-ef-asteroide'
   ];
 
   function loadAll(ids, config) {
