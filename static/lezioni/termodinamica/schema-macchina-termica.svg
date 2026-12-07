@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <marker id="q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b33a3a"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3a6b8c"/></marker>
+    <marker id="l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4a7c59"/></marker>
+  </defs>
+  <rect width="300" height="300" fill="#faf7f2"/>
+  <rect x="60" y="25" width="180" height="40" rx="6" fill="#f3dcd6" stroke="#b33a3a" stroke-width="2"/>
+  <text x="150" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#2c2520">T<tspan font-size="12" dy="4">A</tspan></text>
+  <rect x="60" y="235" width="180" height="40" rx="6" fill="#dbe7ef" stroke="#3a6b8c" stroke-width="2"/>
+  <text x="150" y="261" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#2c2520">T<tspan font-size="12" dy="4">C</tspan></text>
+  <circle cx="150" cy="150" r="36" fill="#ffffff" stroke="#5a524a" stroke-width="3"/>
+  <line x1="150" y1="68" x2="150" y2="108" stroke="#b33a3a" stroke-width="6" marker-end="url(#q)"/>
+  <line x1="150" y1="188" x2="150" y2="228" stroke="#3a6b8c" stroke-width="4" marker-end="url(#c)"/>
+  <line x1="188" y1="150" x2="262" y2="150" stroke="#4a7c59" stroke-width="5" marker-end="url(#l)"/>
+  <text x="162" y="94" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#b33a3a">Q<tspan font-size="11" dy="4">A</tspan></text>
+  <text x="162" y="214" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#3a6b8c">Q<tspan font-size="11" dy="4">C</tspan></text>
+  <text x="222" y="140" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#4a7c59">L</text>
+</svg>

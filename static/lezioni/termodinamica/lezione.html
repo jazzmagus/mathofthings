@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La termodinamica — Quarto anno</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']],
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --surface-alt: #f5f0e8;
+  --border: #e4ddd4; --border-light: #ece7de;
+  --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760;
+  --accent: #3a6b8c; --accent-light: #e8f0f5;
+  --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
+  --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Georgia',serif; background:var(--bg); color:var(--text);
+  line-height:1.75; font-size:17px; opacity:0; transition:opacity .3s;
+}
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(250,247,242,.96); border-bottom:1px solid var(--border-light);
+  height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
+}
+.topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
+.topbar-nav { display:flex; gap:2px; overflow-x:auto; flex:1; align-items:center; }
+.nav-pill {
+  background:none; border:none; font-family:'JetBrains Mono',monospace;
+  font-size:.78rem; color:var(--text-dim); padding:6px 11px;
+  cursor:pointer; white-space:nowrap; transition:all .2s; border-bottom:2px solid transparent;
+}
+.nav-pill:hover { color:var(--text); }
+.nav-pill.active { color:var(--accent); font-weight:600; border-bottom:2px solid var(--accent); }
+.nav-group {
+  font-family:'Fira Code',monospace; font-size:.62rem; color:var(--text-dim);
+  padding:0 8px; letter-spacing:1px; border-left:1px solid var(--border); margin-left:4px;
+  white-space:nowrap;
+}
+.nav-group:first-child { border-left:none; margin-left:0; }
+.topbar-home {
+  font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+  color:var(--text-dim); text-decoration:none; white-space:nowrap;
+}
+.topbar-home:hover { color:var(--accent); }
+.container { max-width:780px; margin:0 auto; padding:84px clamp(20px,5vw,48px) 60px; }
+.section { display:none; animation:appear .4s ease; }
+.section.active { display:block; }
+@keyframes appear { from { opacity:0; transform:translateY(14px); } to { opacity:1; } }
+.hero { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--border-light); }
+.part-label { font-family:'Fira Code',monospace; font-size:.68rem; text-transform:uppercase; color:var(--purple); letter-spacing:1.5px; margin-bottom:6px; font-weight:600; }
+.hero-tag { font-family:'Fira Code',monospace; font-size:.73rem; text-transform:uppercase; color:var(--accent); letter-spacing:1px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:2.1rem; font-weight:800; margin:8px 0; }
+.hero h1 em { font-style:italic; color:var(--accent); }
+.hero-sub { font-size:1rem; color:var(--text-mid); line-height:1.7; }
+.cb { background:var(--surface-alt); padding:16px 0 16px 18px; margin:18px 0; border-left:3px solid var(--accent); }
+.cb-label { font-family:'Fira Code',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px; font-weight:600; color:var(--accent); }
+.cb.tip { border-left-color:var(--blue); } .cb.tip .cb-label { color:var(--blue); }
+.cb.warn { border-left-color:var(--gold); } .cb.warn .cb-label { color:var(--gold); }
+.cb.danger { border-left-color:var(--danger); } .cb.danger .cb-label { color:var(--danger); }
+.cb.success { border-left-color:var(--green); } .cb.success .cb-label { color:var(--green); }
+.cb.purple { border-left-color:var(--purple); } .cb.purple .cb-label { color:var(--purple); }
+.math-block { background:rgba(0,0,0,.02); padding:12px 16px; margin:10px 0; overflow-x:auto; }
+.math-block.hero-formula { background:var(--surface-alt); text-align:center; }
+.math-block.result { border-left:2px solid var(--green); background:rgba(74,124,89,.04); }
+.math-block.warning { border-left:2px solid var(--danger); background:rgba(179,58,58,.04); }
+p { margin:6px 0; }
+ul, ol { margin:8px 0 8px 20px; }
+li { margin:2px 0; }
+strong { font-weight:600; }
+h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem; }
+.dim { color:var(--text-dim); }
+.accordion { margin:16px 0; }
+.acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
+.acc-item:last-child { border-bottom:none; }
+.acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
+.acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
+.acc-item.open .acc-arrow { transform:rotate(180deg); }
+.acc-body { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.acc-item.open .acc-body { max-height:8000px; }
+.acc-inner { padding:4px 0 16px 36px; }
+.ct { width:100%; border-collapse:collapse; margin:14px 0; font-size:.87rem; }
+.ct th { text-align:left; padding:10px 12px; font-weight:600; color:var(--accent); border-bottom:1px solid var(--border-light); font-size:.72rem; letter-spacing:.5px; text-transform:uppercase; font-family:'Fira Code',monospace; }
+.ct td { padding:9px 12px; border-bottom:1px solid var(--border-light); vertical-align:top; }
+.ct tr:last-child td { border-bottom:none; }
+.bottom-nav { display:flex; justify-content:space-between; margin-top:52px; padding-top:26px; border-top:1px solid var(--border-light); }
+.bb { font-family:'JetBrains Mono',monospace; font-size:.85rem; background:none; border:none; color:var(--text); cursor:pointer; }
+.bb:hover { color:var(--accent); text-decoration:underline; }
+.bb:disabled { opacity:.35; cursor:not-allowed; }
+.page-info { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--text-dim); }
+mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hero-img-wrap { margin:0 0 28px; border-radius:var(--radius); overflow:hidden; }
+.hero-img-wrap img { width:100%; display:block; }
+@media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.6rem; } .acc-inner { padding:4px 0 16px 14px; } .ct { font-size:.8rem; } }
+@media print {
+  .topbar, .bottom-nav { display:none !important; }
+  .container { padding:20px 24px; max-width:100%; }
+  .section { display:block !important; page-break-after: always; }
+  .section:last-child { page-break-after: auto; }
+  .acc-body { max-height:none !important; }
+  .acc-arrow { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Quarto anno · Termodinamica</div>
+  <div class="topbar-nav" id="topNav"></div>
+  <a href="/" class="topbar-home">← home</a>
+</div>
+<div class="container" id="app"></div>
+
+<script>
+function acc(items) {
+  return '<div class="accordion">' + items.map((it, i) =>
+    '<div class="acc-item">' +
+      '<div class="acc-header" onclick="toggleAcc(this)">' +
+        '<div class="acc-num">' + (i + 1) + '</div>' +
+        '<div class="acc-title">' + it.t + '</div>' +
+        '<svg class="acc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '</div>' +
+      '<div class="acc-body"><div class="acc-inner">' + it.h + '</div></div>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function toggleAcc(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+  if (item.classList.contains('open') && typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([item]);
+  }
+}
+
+const ES_FIG = {
+  1: ["es01-ferro-acqua", "Andamento nel tempo delle temperature del ferro e dell'acqua"],
+  2: ["es02-bilancio-te", "Bilancio energetico: calore ceduto dal tè e calore assorbito dal ghiaccio"],
+  3: ["es03-bollitore", "Temperatura dell'acqua nel bollitore in funzione del tempo"],
+  4: ["es04-isocora", "Trasformazione isocora nel piano pressione-temperatura"],
+  5: ["es05-isobara", "Espansione isobara e ripartizione del calore tra lavoro ed energia interna"],
+  6: ["es06-ciclo", "Ciclo rettangolare con il lavoro dei singoli tratti"],
+  7: ["es07-rendimenti", "Rendimenti a confronto con il limite di Carnot"],
+  8: ["es08-pompa-calore", "Flussi di energia nella pompa di calore reale e ideale"],
+  9: ["es09-entropia-ghiaccio", "Variazioni di entropia del ghiaccio, della stanza e dell'universo"],
+  10: ["es10-mescolamento", "Temperature e variazioni di entropia nel mescolamento"]
+};
+function es(n, titolo, livello, testo, soluzione) {
+  return '<div class="cb tip" style="margin-top:28px"><div class="cb-label">Esercizio ' + n + ' · ' + livello + '</div>' +
+    '<h3 style="margin-top:2px">' + titolo + '</h3>' + testo + '</div>' +
+    '<div class="accordion"><div class="acc-item">' +
+      '<div class="acc-header" onclick="toggleAcc(this)">' +
+        '<div class="acc-num" style="background:var(--green)">✓</div>' +
+        '<div class="acc-title">Soluzione svolta</div>' +
+        '<svg class="acc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '</div>' +
+      '<div class="acc-body"><div class="acc-inner">' + soluzione + (ES_FIG[n] ? '<img src="/lezioni/termodinamica/' + ES_FIG[n][0] + '.svg" alt="' + ES_FIG[n][1] + '" style="width:100%;height:auto;display:block;margin:1.5rem auto 0.5rem;">' : '') + '</div></div>' +
+    '</div></div>';
+}
+
+const S = [
+
+{
+  part:"Parte I — Temperatura e calore: due parole, due cose diverse",
+  tag:"TERMOMETRI, KELVIN, ZERO ASSOLUTO",
+  title:"Che cos'è la <em>temperatura</em>",
+  nav:"Temperatura",
+  body: String.raw`
+    <p>«Oggi fa caldo», «ho la febbre», «il forno è a 200 gradi». Usiamo la parola <strong>temperatura</strong> ogni giorno, e quasi sempre la confondiamo con un'altra: <strong>calore</strong>. In fisica sono due cose diverse, e tutta la termodinamica nasce proprio dal tenerle separate.</p>
+    <div class="cb"><div class="cb-label">Definizione</div><p>La <strong>temperatura</strong> è la grandezza che misura lo stato termico di un corpo. A livello microscopico è legata all'<strong>energia cinetica media</strong> delle particelle che lo compongono: più le molecole si agitano, più il corpo è caldo.</p></div>
+    <p>Per misurarla si usa il <strong>termometro</strong>, che sfrutta una proprietà che cambia con la temperatura: il mercurio o l'alcol che si dilatano in un tubicino, la resistenza elettrica di un filo, la radiazione infrarossa emessa dalla pelle.</p>
+    <div class="cb tip"><div class="cb-label">Due scale, una differenza</div><p>Nella scala <strong>Celsius</strong> lo \(0\) corrisponde al ghiaccio che fonde e il \(100\) all'acqua che bolle (a pressione atmosferica). Nella scala <strong>Kelvin</strong>, quella del Sistema Internazionale, i gradi hanno la stessa ampiezza ma lo zero è spostato:</p><div class="math-block hero-formula">\[ T\,[\text{K}] = t\,[^\circ\text{C}] + 273{,}15 \tag{1} \]</div><p>Una <em>differenza</em> di temperatura ha lo stesso valore nelle due scale: \(\Delta T = 10\) K equivale a \(\Delta t = 10\,^\circ\)C.</p></div>
+    <img src="/lezioni/termodinamica/scale-termometriche.svg" alt="Confronto tra la scala Kelvin e la scala Celsius" style="width:85%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb warn"><div class="cb-label">Lo zero assoluto</div><p>Lo \(0\) K \(= -273{,}15\,^\circ\)C è lo <strong>zero assoluto</strong>: la temperatura più bassa concepibile, alla quale l'agitazione termica sarebbe minima. Non si può scendere sotto, e — lo dice il terzo principio — non lo si può nemmeno raggiungere esattamente. Nelle formule della termodinamica la temperatura va <strong>sempre</strong> in kelvin.</p></div>
+    <div class="cb"><div class="cb-label">Principio zero della termodinamica</div><p>Due corpi a temperatura diversa, messi a contatto, dopo un po' raggiungono la stessa temperatura: sono in <strong>equilibrio termico</strong>. E se \(A\) è in equilibrio con \(C\), e \(B\) è in equilibrio con \(C\), allora \(A\) e \(B\) sono in equilibrio tra loro. Sembra ovvio, ma è proprio ciò che giustifica il termometro: il termometro è il corpo \(C\).</p></div>
+    ${acc([
+      { t:"Esercizio — da Celsius a Kelvin", h:String.raw`<p>Converti in kelvin: (a) \(20\,^\circ\)C; (b) \(-196\,^\circ\)C (azoto liquido); (c) \(37\,^\circ\)C. Poi rispondi: se un corpo passa da \(20\,^\circ\)C a \(40\,^\circ\)C, la sua temperatura assoluta raddoppia? <em>Traccia</em>: usa la (1); per l'ultima domanda confronta \(293\) K e \(313\) K.</p>` },
+      { t:"Domanda concettuale — il termometro e la febbre", h:String.raw`<p>Perché bisogna tenere il termometro sotto l'ascella per qualche minuto prima di leggere la temperatura? <em>Traccia</em>: il termometro misura <strong>la propria</strong> temperatura; serve il tempo perché raggiunga l'equilibrio termico con il corpo.</p>` }
+    ])}`
+},
+
+{
+  part:"Parte I — Temperatura e calore: due parole, due cose diverse",
+  tag:"ENERGIA IN TRANSITO",
+  title:"Il <em>calore</em> non si possiede",
+  nav:"Calore",
+  body: String.raw`
+    <p>Fino all'Ottocento si pensava che il calore fosse un fluido invisibile, il <strong>calorico</strong>, che passava dai corpi caldi a quelli freddi come l'acqua tra due vasi. L'idea crollò quando James Prescott Joule (1845) mostrò che, facendo girare delle palette nell'acqua con un peso che scende, l'acqua si scalda: il <strong>lavoro meccanico</strong> diventa calore. Il calore, quindi, non è una sostanza: è <strong>energia</strong>.</p>
+    <div class="cb"><div class="cb-label">Definizione</div><p>Il <strong>calore</strong> \(Q\) è l'energia che si trasferisce da un corpo a un altro <strong>a causa di una differenza di temperatura</strong>. Spontaneamente fluisce sempre dal corpo più caldo a quello più freddo. Si misura in joule; la vecchia caloria vale \(1\ \text{cal} = 4{,}186\ \text{J}\).</p></div>
+    <div class="cb warn"><div class="cb-label">L'errore più comune</div><p>Un corpo <strong>non contiene</strong> calore, così come un conto in banca non contiene "bonifici": contiene energia (interna), e il calore è uno dei modi in cui quell'energia entra o esce.</p></div>
+    <div class="cb tip"><div class="cb-label">La legge fondamentale della calorimetria</div><p>Per scaldare un corpo di massa \(m\) di \(\Delta T\) serve il calore</p><div class="math-block hero-formula">\[ Q = c\,m\,\Delta T \tag{2} \]</div><p>dove \(c\) è il <strong>calore specifico</strong> del materiale, in J/(kg·K). L'acqua ha uno dei calori specifici più alti in natura (\(c \approx 4186\) J/(kg·K)): si scalda e si raffredda lentamente. Per questo il mare d'inverno è più tiepido dell'aria e d'estate più fresco, e le città costiere hanno un clima più mite di quelle nell'entroterra.</p></div>
+    <div class="cb success"><div class="cb-label">Temperatura di equilibrio</div><p>Se mescolo acqua calda e acqua fredda in un recipiente isolato, il calore ceduto dall'una è uguale a quello assorbito dall'altra. La temperatura finale è una <strong>media pesata</strong>:</p><div class="math-block result">\[ T_e = \frac{c_1 m_1 T_1 + c_2 m_2 T_2}{c_1 m_1 + c_2 m_2} \]</div><p>Pesa di più il corpo con <strong>capacità termica</strong> \(C = cm\) maggiore.</p></div>
+    ${acc([
+      { t:"Esercizio — la pentola di pasta", h:String.raw`<p>Quanto calore serve per portare \(2\) kg di acqua da \(20\,^\circ\)C a \(100\,^\circ\)C? Esprimi il risultato in kJ e in kcal. <em>Traccia</em>: \(Q = 4186 \cdot 2 \cdot 80\) J; poi dividi per \(4186\) per avere le kcal.</p>` },
+      { t:"Esercizio — il bagno troppo caldo", h:String.raw`<p>Nella vasca ci sono \(60\) kg di acqua a \(50\,^\circ\)C. Quanta acqua a \(15\,^\circ\)C devo aggiungere per arrivare a \(38\,^\circ\)C? <em>Traccia</em>: calore ceduto = calore assorbito; il calore specifico è lo stesso e si semplifica.</p>` },
+      { t:"Domanda concettuale — la sabbia e il mare", h:String.raw`<p>D'estate, a mezzogiorno, la sabbia scotta e l'acqua è fresca, anche se ricevono la stessa energia dal Sole. Perché? <em>Traccia</em>: confronta i calori specifici.</p>` }
+    ])}`
+},
+
+{
+  part:"Parte I — Temperatura e calore: due parole, due cose diverse",
+  tag:"GHIACCIO, VAPORE, TERMOSIFONI",
+  title:"Cambiamenti di stato e <em>propagazione</em>",
+  nav:"Stati e propagazione",
+  body: String.raw`
+    <p>Metti una pentola con acqua e ghiaccio sul fuoco e infila un termometro: finché c'è ghiaccio, il termometro resta fermo a \(0\,^\circ\)C, anche se il fornello continua a fornire calore. Dove va quell'energia?</p>
+    <div class="cb"><div class="cb-label">Calore latente</div><p>Durante un cambiamento di stato il calore non alza la temperatura, ma serve a <strong>rompere i legami</strong> tra le particelle. Il calore necessario è</p><div class="math-block hero-formula">\[ Q = L\,m \tag{3} \]</div><p>dove \(L\) è il <strong>calore latente</strong> (di fusione, di vaporizzazione), in J/kg. Per l'acqua: \(L_f \approx 334\) kJ/kg, \(L_v \approx 2260\) kJ/kg.</p></div>
+    <img src="/lezioni/termodinamica/curva-riscaldamento.svg" alt="Curva di riscaldamento di 1 kg di ghiaccio fino a vapore" style="width:100%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb tip"><div class="cb-label">Il sudore e il condizionatore</div><p>Quando sudiamo, l'acqua evapora sulla pelle sottraendo calore latente al corpo: è il nostro sistema di raffreddamento. Lo stesso principio, al contrario, fa funzionare frigoriferi e condizionatori: un fluido evapora dentro (assorbe calore) e condensa fuori (lo cede).</p></div>
+    <h3>Tre modi per trasmettere il calore</h3>
+    <table class="ct">
+      <tr><th>Modo</th><th>Come avviene</th><th>Esempio</th></tr>
+      <tr><td><strong>Conduzione</strong></td><td>per contatto, senza spostamento di materia</td><td>il manico del cucchiaio nel tè caldo</td></tr>
+      <tr><td><strong>Convezione</strong></td><td>correnti di fluido (liquido o gas)</td><td>il termosifone, la brezza marina</td></tr>
+      <tr><td><strong>Irraggiamento</strong></td><td>onde elettromagnetiche, anche nel vuoto</td><td>il Sole, la stufa a infrarossi</td></tr>
+    </table>
+    <div class="cb purple"><div class="cb-label">Approfondimento · Liceo Scientifico</div><p><strong>Dilatazione termica.</strong> Lineare: \(\Delta\ell = \lambda\,\ell_0\,\Delta T\); volumica: \(\Delta V = \alpha\,V_0\,\Delta T\), con \(\alpha \approx 3\lambda\) per i solidi. <strong>Anomalia dell'acqua</strong>: tra \(0\) e \(4\,^\circ\)C l'acqua si contrae scaldandosi, per cui il ghiaccio galleggia e i laghi gelano solo in superficie. <strong>Legge di Fourier</strong>: \(\dfrac{Q}{\Delta t} = k\,\dfrac{A\,\Delta T}{d}\), alla base dell'isolamento termico degli edifici.</p></div>
+    ${acc([
+      { t:"Esercizio — dal ghiaccio al vapore", h:String.raw`<p>Quanto calore serve per trasformare \(0{,}5\) kg di ghiaccio a \(0\,^\circ\)C in vapore a \(100\,^\circ\)C? <em>Traccia</em>: tre passaggi — fusione (\(L_f m\)), riscaldamento dell'acqua (\(cm\Delta T\)), vaporizzazione (\(L_v m\)). Quale dei tre "costa" di più?</p>` },
+      { t:"Domanda concettuale — il thermos", h:String.raw`<p>Un thermos ha una doppia parete con il vuoto in mezzo e superfici interne a specchio. Quale modo di propagazione del calore ostacola ciascuno di questi accorgimenti?</p>` }
+    ])}`
+},
+
+{
+  part:"Parte II — Gas e primo principio: l'energia non sparisce",
+  tag:"PRESSIONE, VOLUME, TEMPERATURA",
+  title:"Il modello del <em>gas perfetto</em>",
+  nav:"Gas perfetti",
+  body: String.raw`
+    <p>Il gas è il laboratorio ideale della termodinamica: per descriverne lo stato bastano tre numeri, le <strong>variabili di stato</strong> \(p\) (pressione, in Pa), \(V\) (volume, in m³) e \(T\) (temperatura, in K).</p>
+    <div class="cb"><div class="cb-label">Il modello</div><p>Un <strong>gas perfetto</strong> è fatto di particelle puntiformi che non si attraggono e urtano tra loro e con le pareti in modo elastico. È un modello volutamente semplificato, ma descrive molto bene i gas reali rarefatti e lontani dalla liquefazione.</p></div>
+    <table class="ct">
+      <tr><th>Legge</th><th>Costante</th><th>Relazione</th><th>Esempio</th></tr>
+      <tr><td><strong>Boyle</strong></td><td>\(T\)</td><td>\(pV = \text{cost}\)</td><td>siringa tappata: dimezzo il volume, raddoppia la pressione</td></tr>
+      <tr><td><strong>1ª Gay-Lussac</strong></td><td>\(p\)</td><td>\(V/T = \text{cost}\)</td><td>il palloncino al sole si gonfia</td></tr>
+      <tr><td><strong>2ª Gay-Lussac</strong></td><td>\(V\)</td><td>\(p/T = \text{cost}\)</td><td>la bomboletta vicino al fuoco può esplodere</td></tr>
+    </table>
+    <img src="/lezioni/termodinamica/leggi-gas.svg" alt="Grafici delle leggi di Boyle e di Gay-Lussac" style="width:100%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb tip"><div class="cb-label">L'equazione di stato</div><p>Le tre leggi sono casi particolari di un'unica relazione:</p><div class="math-block hero-formula">\[ pV = nRT \tag{4} \]</div><p>con \(n\) numero di moli e \(R = 8{,}31\) J/(mol·K), costante universale dei gas.</p></div>
+    <div class="cb"><div class="cb-label">Che cosa succede dentro</div><p>La pressione è l'effetto di miliardi di <strong>urti</strong> delle molecole contro le pareti. Molecole più veloci (temperatura alta) urtano più forte; meno spazio (volume piccolo) vuol dire urti più frequenti. La temperatura misura l'energia cinetica media delle molecole.</p></div>
+    <div class="cb purple"><div class="cb-label">Approfondimento · Liceo Scientifico</div><p>Dalla teoria cinetica: \(pV = \tfrac{2}{3}N\,\overline{E}_c\), da cui \(\overline{E}_c = \tfrac32 k_B T\), con \(k_B = R/N_A = 1{,}38\times10^{-23}\) J/K. Velocità quadratica media: \(v_{qm} = \sqrt{3RT/M}\) (circa \(500\) m/s per l'azoto a temperatura ambiente). L'<strong>energia interna</strong> di un gas perfetto monoatomico è \(U = \tfrac32 nRT\): dipende <strong>solo</strong> dalla temperatura.</p></div>
+    <div class="cb success"><div class="cb-label">Spunto · Scienze Umane</div><p>Il gas perfetto non esiste, eppure funziona. È un esempio perfetto di che cosa sia un <strong>modello</strong> scientifico: non una copia della realtà, ma una sua semplificazione utile, da giudicare per quanto bene descrive i fenomeni.</p></div>
+    ${acc([
+      { t:"Esercizio — la gomma della bicicletta", h:String.raw`<p>Una gomma è gonfiata a \(3{,}0\times10^5\) Pa a \(17\,^\circ\)C. Al sole raggiunge \(47\,^\circ\)C. Che pressione ha, supponendo il volume costante? <em>Traccia</em>: \(p_1/T_1 = p_2/T_2\), con le temperature in kelvin.</p>` },
+      { t:"Esercizio — quante moli in una stanza?", h:String.raw`<p>Una stanza di \(5\times4\times3\) m contiene aria a pressione atmosferica e \(20\,^\circ\)C. Quante moli d'aria ci sono? <em>Traccia</em>: \(n = pV/(RT)\).</p>` }
+    ])}`
+},
+
+{
+  part:"Parte II — Gas e primo principio: l'energia non sparisce",
+  tag:"LA CONSERVAZIONE DELL'ENERGIA, ESTESA",
+  title:"Il <em>primo principio</em>",
+  nav:"Primo principio",
+  body: String.raw`
+    <p>Nella <a href="/post/conservazione-energia/">lezione sulla conservazione dell'energia</a> abbiamo visto che l'attrito sembra "far sparire" energia meccanica. In realtà quell'energia non sparisce: diventa energia interna, e i corpi si scaldano. Il primo principio della termodinamica è la conservazione dell'energia che finalmente tiene conto anche di questo.</p>
+    <div class="cb"><div class="cb-label">Energia interna</div><p>L'<strong>energia interna</strong> \(U\) di un sistema è la somma delle energie di tutte le sue particelle. È una <strong>funzione di stato</strong>: dipende solo dallo stato in cui si trova il sistema, non da come ci è arrivato.</p></div>
+    <p>Un sistema (per esempio un gas chiuso in un cilindro con un pistone) può scambiare energia con l'ambiente in due modi: ricevendo o cedendo <strong>calore</strong> \(Q\), oppure compiendo o subendo <strong>lavoro</strong> \(L\).</p>
+    <div class="cb tip"><div class="cb-label">L'enunciato</div><div class="math-block hero-formula">\[ \Delta U = Q - L \tag{5} \]</div><p>La variazione di energia interna è uguale al calore assorbito meno il lavoro compiuto dal sistema.</p></div>
+    <table class="ct">
+      <tr><th></th><th>positivo</th><th>negativo</th></tr>
+      <tr><td>\(Q\)</td><td>il sistema <strong>assorbe</strong> calore</td><td>il sistema <strong>cede</strong> calore</td></tr>
+      <tr><td>\(L\)</td><td>il sistema <strong>compie</strong> lavoro (si espande)</td><td>il sistema <strong>subisce</strong> lavoro (viene compresso)</td></tr>
+    </table>
+    <div class="cb warn"><div class="cb-label">Attenzione alla convenzione</div><p>Alcuni libri (soprattutto di chimica) scrivono \(\Delta U = Q + L\), intendendo con \(L\) il lavoro <em>subito</em>. La fisica è la stessa, cambia solo il segno: controlla sempre la convenzione del tuo libro.</p></div>
+    <div class="cb"><div class="cb-label">Il lavoro di un gas</div><p>Se il gas si espande a pressione costante, spingendo il pistone, compie il lavoro</p><div class="math-block hero-formula">\[ L = p\,\Delta V \tag{6} \]</div></div>
+    <img src="/lezioni/termodinamica/lavoro-area.svg" alt="Il lavoro come area nel piano p-V" style="width:100%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb success"><div class="cb-label">Spunto · Scienze Umane</div><p>Il primo principio vieta il <strong>moto perpetuo</strong>: una macchina che produca lavoro dal nulla. Per secoli inventori e truffatori hanno proposto ruote "magiche"; già nel 1775 l'Accademia delle Scienze di Parigi decise di non esaminarne più i progetti.</p></div>
+    ${acc([
+      { t:"Esercizio — il bilancio", h:String.raw`<p>Un gas assorbe \(500\) J di calore e, espandendosi, compie un lavoro di \(200\) J. Di quanto varia la sua energia interna? La sua temperatura aumenta o diminuisce?</p>` },
+      { t:"Esercizio — il pistone", h:String.raw`<p>Un gas a pressione costante \(p = 1{,}0\times10^5\) Pa si espande da \(2{,}0\) L a \(5{,}0\) L. Quanto lavoro compie? <em>Traccia</em>: \(1\) L \(= 10^{-3}\) m³.</p>` }
+    ])}`
+},
+
+{
+  part:"Parte II — Gas e primo principio: l'energia non sparisce",
+  tag:"ISOCORA, ISOBARA, ISOTERMA, ADIABATICA",
+  title:"Le <em>trasformazioni</em> di un gas",
+  nav:"Trasformazioni",
+  body: String.raw`
+    <p>Il primo principio diventa molto concreto quando lo si applica a trasformazioni in cui una grandezza resta costante.</p>
+    <table class="ct">
+      <tr><th>Trasformazione</th><th>Condizione</th><th>Il primo principio diventa</th></tr>
+      <tr><td><strong>Isocora</strong></td><td>\(V\) costante \(\Rightarrow L = 0\)</td><td>\(\Delta U = Q\): tutto il calore scalda il gas</td></tr>
+      <tr><td><strong>Isobara</strong></td><td>\(p\) costante</td><td>\(Q = \Delta U + p\Delta V\)</td></tr>
+      <tr><td><strong>Isoterma</strong></td><td>\(T\) costante \(\Rightarrow \Delta U = 0\)</td><td>\(Q = L\): tutto il calore diventa lavoro</td></tr>
+      <tr><td><strong>Adiabatica</strong></td><td>nessuno scambio di calore, \(Q = 0\)</td><td>\(\Delta U = -L\): se il gas si espande, si raffredda</td></tr>
+      <tr><td><strong>Ciclo</strong></td><td>torna allo stato iniziale \(\Rightarrow \Delta U = 0\)</td><td>\(Q_{tot} = L_{tot}\)</td></tr>
+    </table>
+    <img src="/lezioni/termodinamica/trasformazioni-pv.svg" alt="Isocora, isobara, isoterma e adiabatica nel piano p-V" style="width:85%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb tip"><div class="cb-label">Adiabatiche quotidiane</div><p>Gonfiando la bici, la pompa si scalda: la compressione è rapida, il calore non fa in tempo a uscire, e il lavoro fatto sul gas ne aumenta l'energia interna. Al contrario, la bomboletta spray si raffredda mentre la usiamo: il gas che si espande compie lavoro a spese della propria energia interna.</p></div>
+    <div class="cb purple"><div class="cb-label">Approfondimento · Liceo Scientifico</div><p><strong>Il lavoro è un'area</strong>: nel piano \(p\)-\(V\) il lavoro è l'area sotto la curva della trasformazione; in un ciclo è l'area racchiusa (positiva se percorso in senso orario). Isoterma: \(L = nRT\ln\dfrac{V_f}{V_i}\). Calori specifici molari: \(Q = nc_V\Delta T\) a volume costante, \(Q = nc_p\Delta T\) a pressione costante, con la <strong>relazione di Mayer</strong> \(c_p - c_V = R\); per un gas monoatomico \(c_V = \tfrac32R\). Poiché \(U\) dipende solo da \(T\), \(\Delta U = nc_V\Delta T\) per <strong>qualunque</strong> trasformazione. Adiabatica: \(pV^\gamma = \text{cost}\), con \(\gamma = c_p/c_V\).</p></div>
+    ${acc([
+      { t:"Esercizio — l'isocora", h:String.raw`<p>Una bombola rigida contiene un gas che riceve \(800\) J di calore. Quanto lavoro compie il gas? Di quanto varia la sua energia interna?</p>` },
+      { t:"Esercizio — il ciclo (Scientifico)", h:String.raw`<p>Un gas compie un ciclo rettangolare nel piano \(p\)-\(V\) tra \(p_1 = 1\times10^5\) Pa, \(p_2 = 3\times10^5\) Pa, \(V_1 = 1\) L, \(V_2 = 4\) L, in senso orario. Quanto lavoro compie in un ciclo? Quanto calore netto assorbe? <em>Traccia</em>: area del rettangolo; in un ciclo \(\Delta U = 0\).</p>` },
+      { t:"Domanda concettuale — le nuvole", h:String.raw`<p>L'aria calda che sale in quota si espande perché la pressione diminuisce. Perché si raffredda, anche senza cedere calore? E che cosa c'entra con la formazione delle nuvole?</p>` }
+    ])}`
+},
+
+{
+  part:"Parte III — Il secondo principio: perché il tempo ha una direzione",
+  tag:"DAL VAPORE AL MOTORE DELL'AUTO",
+  title:"Le <em>macchine termiche</em>",
+  nav:"Macchine termiche",
+  body: String.raw`
+    <p>Il primo principio non vieterebbe a una nave di muoversi raffreddando l'oceano, né al calore di passare da un cubetto di ghiaccio a una tazza di tè bollente: basterebbe che l'energia si conservasse. Eppure non succede mai. Per capire perché, la termodinamica è partita da un problema molto pratico: come funziona, e quanto può rendere, una macchina a vapore?</p>
+    <div class="cb"><div class="cb-label">Definizione</div><p>Una <strong>macchina termica</strong> lavora in ciclo: assorbe il calore \(Q_A\) da una sorgente calda (a temperatura \(T_A\)), ne trasforma una parte in lavoro \(L\) e cede il resto, \(|Q_C|\), a una sorgente fredda (a temperatura \(T_C\)). Dal primo principio, in un ciclo: \(L = Q_A - |Q_C|\).</p></div>
+    <img src="/lezioni/termodinamica/macchina-frigorifero.svg" alt="Schema di una macchina termica e di un frigorifero" style="width:100%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb tip"><div class="cb-label">Il rendimento</div><div class="math-block hero-formula">\[ \eta = \frac{L}{Q_A} = 1 - \frac{|Q_C|}{Q_A} \tag{7} \]</div><p>Il motore di un'automobile ha un rendimento del \(25\)–\(35\%\): due terzi dell'energia della benzina finiscono in calore, nel radiatore e nello scarico. Una centrale termoelettrica moderna arriva al \(40\)–\(60\%\).</p></div>
+    <div class="cb"><div class="cb-label">Frigoriferi e pompe di calore</div><p>Una macchina termica al contrario: assorbe lavoro (elettricità), toglie calore alla sorgente fredda e lo cede a quella calda. Il <strong>frigorifero</strong> lo usa per raffreddare l'interno; la <strong>pompa di calore</strong> per scaldare la casa: con \(1\) kWh di elettricità può portare dentro \(3\)–\(4\) kWh di calore prelevati dall'aria esterna.</p></div>
+    <div class="cb success"><div class="cb-label">Spunto · Scienze Umane</div><p>La termodinamica è nata <strong>dalla tecnica</strong>, non dalla teoria: Sadi Carnot scrisse nel 1824 le <em>Riflessioni sulla potenza motrice del fuoco</em> per capire come migliorare le macchine a vapore che stavano trasformando l'Inghilterra. Rivoluzione industriale, fabbriche, urbanizzazione, nascita della classe operaia: lo stesso motore che studia la fisica cambiava la società.</p></div>
+    ${acc([
+      { t:"Esercizio — il rendimento", h:String.raw`<p>Un motore assorbe \(2000\) J di calore per ciclo e cede \(1400\) J all'ambiente. Quanto lavoro compie per ciclo? Qual è il suo rendimento?</p>` },
+      { t:"Domanda concettuale — il frigorifero aperto", h:String.raw`<p>In una giornata calda, lasciare aperto il frigorifero raffredda la cucina? <em>Traccia</em>: il calore tolto dall'interno viene ceduto dietro il frigorifero, nella stessa stanza, insieme al lavoro elettrico.</p>` }
+    ])}`
+},
+
+{
+  part:"Parte III — Il secondo principio: perché il tempo ha una direzione",
+  tag:"KELVIN, CLAUSIUS, CARNOT",
+  title:"Il <em>secondo principio</em>",
+  nav:"Secondo principio",
+  body: String.raw`
+    <p>Il secondo principio ha due enunciati classici. Sembrano dire cose diverse, ma si può dimostrare che sono <strong>equivalenti</strong>: se uno fosse falso, lo sarebbe anche l'altro.</p>
+    <div class="cb"><div class="cb-label">Enunciato di Kelvin–Planck</div><p>È impossibile realizzare una trasformazione il cui <strong>unico</strong> risultato sia trasformare in lavoro tutto il calore assorbito da una sola sorgente.</p></div>
+    <div class="cb"><div class="cb-label">Enunciato di Clausius</div><p>È impossibile realizzare una trasformazione il cui <strong>unico</strong> risultato sia far passare calore da un corpo più freddo a uno più caldo.</p></div>
+    <div class="cb warn"><div class="cb-label">La parola chiave è «unico»</div><p>Il frigorifero porta calore dal freddo al caldo, ma non è l'unico risultato: consuma lavoro. Un gas in espansione isoterma trasforma tutto il calore in lavoro, ma non è l'unico risultato: il gas cambia volume.</p></div>
+    <div class="cb tip"><div class="cb-label">Il limite di Carnot</div><p>Carnot dimostrò che il rendimento di una macchina termica ha un limite insuperabile, che dipende <strong>solo</strong> dalle temperature delle due sorgenti:</p><div class="math-block hero-formula">\[ \eta_{max} = 1 - \frac{T_C}{T_A} \tag{8} \]</div><p>Una macchina che lavora tra \(600\) K e \(300\) K non potrà mai superare il \(50\%\), per quanto sia ben costruita. Per avere un rendimento del \(100\%\) servirebbe una sorgente fredda allo zero assoluto.</p></div>
+    <img src="/lezioni/termodinamica/rendimento-carnot.svg" alt="Rendimento massimo di Carnot in funzione della temperatura della sorgente calda" style="width:100%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <img src="/lezioni/termodinamica/ciclo-carnot.svg" alt="Il ciclo di Carnot nel piano p-V" style="width:85%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb purple"><div class="cb-label">Approfondimento · Liceo Scientifico</div><p>Il <strong>ciclo di Carnot</strong> è formato da due isoterme e due adiabatiche reversibili. <strong>Teorema di Carnot</strong>: tutte le macchine reversibili che lavorano tra le stesse due sorgenti hanno lo stesso rendimento, e nessuna macchina irreversibile può superarlo. Per la macchina di Carnot vale \(\dfrac{|Q_C|}{Q_A} = \dfrac{T_C}{T_A}\): da qui nasce l'entropia. Prova a dimostrare per assurdo l'equivalenza dei due enunciati, accoppiando una macchina termica "impossibile" con un frigorifero.</p></div>
+    ${acc([
+      { t:"Esercizio — la centrale", h:String.raw`<p>Una centrale produce vapore a \(550\,^\circ\)C e lo raffredda con l'acqua di un fiume a \(20\,^\circ\)C. Qual è il rendimento massimo possibile? Il rendimento reale è \(38\%\): che frazione del massimo raggiunge?</p>` },
+      { t:"Domanda concettuale — l'inventore", h:String.raw`<p>Un inventore dichiara un motore che lavora tra \(400\) K e \(300\) K con rendimento del \(30\%\). Gli credi? <em>Traccia</em>: calcola \(\eta_{max}\).</p>` }
+    ])}`
+},
+
+{
+  part:"Parte III — Il secondo principio: perché il tempo ha una direzione",
+  tag:"REVERSIBILE E IRREVERSIBILE",
+  title:"L'<em>entropia</em>",
+  nav:"Entropia",
+  body: String.raw`
+    <p>Guarda il filmato di una tazza che cade e si rompe, poi guardalo al contrario: capisci subito che è al contrario. Lo stesso vale per il latte che si mescola al caffè o per un profumo che si diffonde nella stanza. Il primo principio non vieterebbe il film all'indietro; il secondo sì. La grandezza che misura questa direzione si chiama <strong>entropia</strong>.</p>
+    <div class="cb"><div class="cb-label">Reversibile e irreversibile</div><p>Una trasformazione è <strong>reversibile</strong> se può essere percorsa al contrario riportando allo stato iniziale sia il sistema sia l'ambiente: è un'idealizzazione (trasformazioni lentissime, senza attriti). Tutti i processi reali sono <strong>irreversibili</strong>.</p></div>
+    <div class="cb tip"><div class="cb-label">Definizione</div><p>Se un sistema scambia in modo reversibile il calore \(Q\) alla temperatura costante \(T\), la sua entropia varia di</p><div class="math-block hero-formula">\[ \Delta S = \frac{Q}{T} \tag{9} \]</div><p>L'entropia si misura in J/K ed è, come l'energia interna, una funzione di stato.</p></div>
+    <div class="cb"><div class="cb-label">Il secondo principio, in una riga</div><div class="math-block hero-formula">\[ \Delta S_{universo} \geq 0 \tag{10} \]</div><p>In un sistema isolato l'entropia non diminuisce mai: resta costante nei processi reversibili, aumenta in quelli irreversibili. L'entropia di una parte <em>può</em> diminuire (il congelatore che fa il ghiaccio), ma solo a prezzo di un aumento maggiore altrove.</p></div>
+    <div class="cb success"><div class="cb-label">Clausius ritrovato</div><p>Passano \(1000\) J da un corpo a \(400\) K a uno a \(300\) K:</p><div class="math-block result">\[ \Delta S = -\frac{1000}{400} + \frac{1000}{300} \approx -2{,}50 + 3{,}33 = +0{,}83\ \text{J/K} \]</div><p>L'entropia totale aumenta: il processo è permesso. Il passaggio inverso darebbe \(\Delta S < 0\): vietato. È l'enunciato di Clausius, scritto con i numeri.</p></div>
+    <div class="cb purple"><div class="cb-label">Approfondimento · Liceo Scientifico</div><p>Per trasformazioni non isoterme si somma su tratti piccoli: \(\Delta S = \int \dfrac{\delta Q_{rev}}{T}\). Riscaldamento a calore specifico costante: \(\Delta S = mc\ln\dfrac{T_f}{T_i}\). Espansione libera di un gas nel vuoto (irreversibile, \(Q = 0\)!): si calcola \(\Delta S\) lungo un'isoterma reversibile con gli stessi stati estremi, \(\Delta S = nR\ln\dfrac{V_f}{V_i} > 0\).</p></div>
+    ${acc([
+      { t:"Esercizio — il ghiaccio che fonde", h:String.raw`<p>\(0{,}2\) kg di ghiaccio fondono a \(0\,^\circ\)C. Di quanto aumenta l'entropia del ghiaccio? <em>Traccia</em>: \(Q = L_f m\), \(T = 273\) K.</p>` },
+      { t:"Domanda concettuale — la stanza in ordine", h:String.raw`<p>Riordinando la camera, la sua entropia (in senso figurato) diminuisce. Stai violando il secondo principio? <em>Traccia</em>: che cosa succede all'entropia del tuo corpo e dell'ambiente mentre lavori?</p>` }
+    ])}`
+},
+
+{
+  part:"Parte III — Il secondo principio: perché il tempo ha una direzione",
+  tag:"BOLTZMANN, PROBABILITÀ, FRECCIA DEL TEMPO",
+  title:"Entropia e <em>disordine</em>",
+  nav:"Disordine",
+  body: String.raw`
+    <p>Perché l'entropia aumenta? La risposta di Ludwig Boltzmann, alla fine dell'Ottocento, è sorprendente: per pura <strong>probabilità</strong>.</p>
+    <div class="cb"><div class="cb-label">L'interpretazione di Boltzmann</div><p>L'entropia misura il <strong>numero di modi</strong> \(W\) in cui le particelle possono disporsi realizzando lo stesso stato macroscopico:</p><div class="math-block hero-formula">\[ S = k_B \ln W \tag{11} \]</div><p>È la formula incisa sulla sua tomba, a Vienna.</p></div>
+    <div class="cb tip"><div class="cb-label">Quattro molecole in una scatola</div><p>Dividiamo una scatola in due metà e mettiamoci \(4\) molecole. In quanti modi possono distribuirsi?</p>
+    <table class="ct">
+      <tr><th>sinistra – destra</th><th>numero di modi \(W\)</th></tr>
+      <tr><td>4 – 0</td><td>1</td></tr>
+      <tr><td>3 – 1</td><td>4</td></tr>
+      <tr><td>2 – 2</td><td>6</td></tr>
+      <tr><td>1 – 3</td><td>4</td></tr>
+      <tr><td>0 – 4</td><td>1</td></tr>
+    </table>
+    <p>La distribuzione "metà e metà" è la più probabile. Con \(4\) molecole, trovarle tutte a sinistra capita una volta su \(16\). Con le \(10^{23}\) molecole di una stanza, la probabilità è così piccola che non succederà mai nella storia dell'universo.</p></div>
+    <img src="/lezioni/termodinamica/distribuzione-molecole.svg" alt="Distribuzione delle molecole tra le due metà di una scatola per N = 4, 10, 50" style="width:100%;max-width:100%;height:auto;display:block;margin:1.5rem auto;">
+    <div class="cb warn"><div class="cb-label">Una legge statistica</div><p>Il secondo principio non è assoluto come il primo: è una legge <strong>statistica</strong>. Ma con numeri di particelle così grandi, la sua "certezza pratica" è schiacciante.</p></div>
+    <div class="cb purple"><div class="cb-label">Approfondimento · Liceo Scientifico</div><p>Il numero di modi è un coefficiente binomiale: con \(N\) molecole, \(W = \binom{N}{k}\) per \(k\) molecole a sinistra. Collega questa sezione al calcolo combinatorio e alla distribuzione binomiale: perché la distribuzione diventa sempre più "stretta" attorno a \(N/2\) quando \(N\) cresce?</p></div>
+    <div class="cb success"><div class="cb-label">Spunto · Scienze Umane</div><p><strong>La freccia del tempo</strong>: perché ricordiamo il passato e non il futuro? Molti fisici legano la direzione del tempo all'aumento dell'entropia. <strong>La morte termica</strong>: Clausius e Kelvin immaginarono un universo che finisce in uno stato uniforme, senza più differenze di temperatura né lavoro possibile; l'idea alimentò il pessimismo culturale di fine Ottocento. <strong>La vita</strong>: un essere vivente mantiene il proprio ordine interno aumentando il disordine dell'ambiente (Schrödinger, <em>Che cos'è la vita?</em>, 1944). <strong>L'informazione</strong>: Claude Shannon chiamò entropia anche la misura dell'incertezza di un messaggio.</p></div>
+    <h3>Riepilogo dei principi</h3>
+    <table class="ct">
+      <tr><th>Principio</th><th>In una frase</th></tr>
+      <tr><td><strong>Zero</strong></td><td>esiste la temperatura: l'equilibrio termico è transitivo</td></tr>
+      <tr><td><strong>Primo</strong></td><td>l'energia si conserva: \(\Delta U = Q - L\)</td></tr>
+      <tr><td><strong>Secondo</strong></td><td>il calore va dal caldo al freddo; \(\eta < 1\); \(\Delta S_{universo} \geq 0\)</td></tr>
+      <tr><td><strong>Terzo</strong></td><td>lo zero assoluto non si raggiunge in un numero finito di passi</td></tr>
+    </table>
+    ${acc([
+      { t:"Esercizio — sei molecole", h:String.raw`<p>Ripeti la tabella con \(6\) molecole. Qual è la probabilità di trovarle tutte nella metà sinistra? E di trovarle \(3\) e \(3\)? <em>Traccia</em>: i casi totali sono \(2^6 = 64\).</p>` },
+      { t:"Per chi vuole andare oltre il programma", h:String.raw`<p>Cerca il "diavoletto di Maxwell": un essere che, aprendo e chiudendo una porticina, separa le molecole veloci da quelle lente senza compiere lavoro. Sembra violare il secondo principio. Perché, secondo la fisica moderna, non ci riesce? (Parola chiave: Landauer, costo energetico della cancellazione dell'informazione.)</p>` }
+    ])}`
+},
+{
+  part:"Parte IV — Esercizi risolti: i classici",
+  tag:"CALORIMETRO, GHIACCIO, BOLLITORE",
+  title:"Esercizi di <em>calorimetria</em>",
+  nav:"Es. calorimetria",
+  body: String.raw`
+    <p>Gli esercizi classici, svolti passo per passo. Prima di aprire la soluzione prova a risolverli da solo: scrivi i dati, scegli la legge, controlla le unità di misura. Gli esercizi segnati «Liceo Scientifico» usano gli strumenti degli approfondimenti.</p>
+    <div class="cb warn"><div class="cb-label">Metodo</div><p>1. Elenca i dati e convertili nel SI (kg, m³, Pa, K). 2. Individua la trasformazione o il fenomeno. 3. Scrivi la legge in forma letterale. 4. Solo alla fine sostituisci i numeri. 5. Controlla che il risultato sia ragionevole.</p></div>
+    ${es(1, "Il blocco di ferro nell'acqua", "Entrambi gli indirizzi",
+      String.raw`<p>Un blocco di ferro di \(200\) g a \(200\,^\circ\)C viene immerso in \(500\) g di acqua a \(20\,^\circ\)C, in un recipiente isolato. Calcola la temperatura di equilibrio. (\(c_{Fe} = 450\) J/(kg·K), \(c_{acqua} = 4186\) J/(kg·K))</p>`,
+      String.raw`<p><strong>Idea.</strong> Il recipiente è isolato: il calore ceduto dal ferro è uguale a quello assorbito dall'acqua, quindi la somma dei calori scambiati è zero.</p>
+      <div class="math-block">\[ c_{Fe}\,m_{Fe}\,(T_e - 200) + c_a\,m_a\,(T_e - 20) = 0 \]</div>
+      <p><strong>Capacità termiche.</strong> \(c_{Fe}m_{Fe} = 450 \cdot 0{,}2 = 90\) J/K; \(\;c_a m_a = 4186 \cdot 0{,}5 = 2093\) J/K.</p>
+      <div class="math-block">\[ T_e = \frac{90 \cdot 200 + 2093 \cdot 20}{90 + 2093} = \frac{18\,000 + 41\,860}{2183} \]</div>
+      <div class="math-block result">\[ T_e \approx 27{,}4\,^\circ\text{C} \]</div>
+      <p><strong>Controllo.</strong> Il risultato è molto più vicino a \(20\) che a \(200\): l'acqua ha una capacità termica più di \(20\) volte maggiore di quella del ferro, e "pesa" molto di più nella media.</p>`)}
+    ${es(2, "Il ghiaccio nel tè", "Entrambi gli indirizzi",
+      String.raw`<p>In una tazza con \(250\) g di tè a \(80\,^\circ\)C si mette un cubetto di ghiaccio di \(50\) g a \(0\,^\circ\)C. Supponendo che non ci siano scambi con l'esterno, quale sarà la temperatura finale? (Il tè ha lo stesso calore specifico dell'acqua; \(L_f = 334\) kJ/kg.)</p>`,
+      String.raw`<p><strong>Passo 1: il ghiaccio fonde tutto?</strong> Per fondere il ghiaccio servono \(Q_f = L_f m = 334\,000 \cdot 0{,}05 = 16\,700\) J. Il tè, raffreddandosi fino a \(0\,^\circ\)C, potrebbe cedere al massimo \(4186 \cdot 0{,}25 \cdot 80 \approx 83\,700\) J. Basta e avanza: il ghiaccio fonde completamente.</p>
+      <p><strong>Passo 2: bilancio.</strong> Calore ceduto dal tè = calore per fondere il ghiaccio + calore per scaldare l'acqua di fusione da \(0\) a \(T_e\):</p>
+      <div class="math-block">\[ 4186 \cdot 0{,}25\,(80 - T_e) = 16\,700 + 4186 \cdot 0{,}05\,T_e \]</div>
+      <div class="math-block">\[ 83\,720 - 1046{,}5\,T_e = 16\,700 + 209{,}3\,T_e \quad\Rightarrow\quad 1255{,}8\,T_e = 67\,020 \]</div>
+      <div class="math-block result">\[ T_e \approx 53{,}4\,^\circ\text{C} \]</div>
+      <p><strong>Osservazione.</strong> Se avessimo aggiunto \(50\) g di acqua a \(0\,^\circ\)C invece del ghiaccio, la temperatura finale sarebbe stata \(66{,}7\,^\circ\)C: il calore latente "costa" più di \(13\) gradi.</p>`)}
+    ${es(3, "Quanto ci mette il bollitore?", "Entrambi gli indirizzi",
+      String.raw`<p>Un bollitore elettrico da \(2000\) W contiene \(1{,}5\) L di acqua a \(15\,^\circ\)C. Supponendo che tutta l'energia elettrica vada all'acqua, quanto tempo serve per portarla a ebollizione?</p>`,
+      String.raw`<p><strong>Dati.</strong> \(1{,}5\) L di acqua \(\to m = 1{,}5\) kg; \(\Delta T = 100 - 15 = 85\) K; potenza \(P = 2000\) W \(= 2000\) J/s.</p>
+      <div class="math-block">\[ Q = c\,m\,\Delta T = 4186 \cdot 1{,}5 \cdot 85 \approx 5{,}34 \times 10^5\ \text{J} \]</div>
+      <div class="math-block">\[ \Delta t = \frac{Q}{P} = \frac{5{,}34\times10^5}{2000} \]</div>
+      <div class="math-block result">\[ \Delta t \approx 267\ \text{s} \approx 4{,}5\ \text{minuti} \]</div>
+      <p><strong>Controllo con la realtà.</strong> Un bollitore vero ci mette un po' di più: parte dell'energia scalda il bollitore stesso e l'aria. Il rendimento tipico è attorno all'\(80\)–\(90\%\).</p>`)}`
+},
+
+{
+  part:"Parte IV — Esercizi risolti: i classici",
+  tag:"EQUAZIONE DI STATO, PRIMO PRINCIPIO, CICLI",
+  title:"Esercizi su gas e <em>primo principio</em>",
+  nav:"Es. gas",
+  body: String.raw`
+    ${es(4, "La bombola riscaldata", "Entrambi gli indirizzi",
+      String.raw`<p>Una bombola rigida da \(10\) L contiene \(0{,}50\) mol di gas perfetto a \(27\,^\circ\)C. (a) Qual è la pressione del gas? (b) La bombola viene scaldata fino a \(177\,^\circ\)C: qual è la nuova pressione?</p>`,
+      String.raw`<p><strong>Conversioni.</strong> \(V = 10\) L \(= 1{,}0\times10^{-2}\) m³; \(T_1 = 27 + 273 = 300\) K; \(T_2 = 177 + 273 = 450\) K.</p>
+      <p><strong>(a)</strong> Dall'equazione di stato:</p>
+      <div class="math-block">\[ p_1 = \frac{nRT_1}{V} = \frac{0{,}50 \cdot 8{,}31 \cdot 300}{1{,}0\times10^{-2}} \]</div>
+      <div class="math-block result">\[ p_1 \approx 1{,}25\times10^5\ \text{Pa} \]</div>
+      <p><strong>(b)</strong> La bombola è rigida: trasformazione isocora, \(p/T\) costante.</p>
+      <div class="math-block">\[ p_2 = p_1\,\frac{T_2}{T_1} = 1{,}25\times10^5 \cdot \frac{450}{300} \]</div>
+      <div class="math-block result">\[ p_2 \approx 1{,}87\times10^5\ \text{Pa} \]</div>
+      <div class="cb danger"><div class="cb-label">L'errore classico</div><p>Usando i gradi Celsius si otterrebbe \(p_2 = p_1 \cdot 177/27\), cioè una pressione più di \(6\) volte maggiore. Completamente sbagliato: nelle leggi dei gas la temperatura va <strong>sempre</strong> in kelvin.</p></div>`)}
+    ${es(5, "Riscaldamento a pressione costante", "Liceo Scientifico",
+      String.raw`<p>\(2{,}0\) mol di gas perfetto monoatomico vengono scaldate a pressione costante da \(300\) K a \(400\) K. Calcola la variazione di energia interna, il lavoro compiuto dal gas e il calore assorbito.</p>`,
+      String.raw`<p><strong>Energia interna.</strong> Per un gas monoatomico \(\Delta U = \tfrac32 nR\Delta T\), qualunque sia la trasformazione:</p>
+      <div class="math-block result">\[ \Delta U = \tfrac32 \cdot 2{,}0 \cdot 8{,}31 \cdot 100 = 2493\ \text{J} \]</div>
+      <p><strong>Lavoro.</strong> A pressione costante \(L = p\Delta V\), e dall'equazione di stato \(p\Delta V = nR\Delta T\):</p>
+      <div class="math-block result">\[ L = nR\Delta T = 2{,}0 \cdot 8{,}31 \cdot 100 = 1662\ \text{J} \]</div>
+      <p><strong>Calore.</strong> Dal primo principio:</p>
+      <div class="math-block result">\[ Q = \Delta U + L = 2493 + 1662 = 4155\ \text{J} \]</div>
+      <p><strong>Controllo.</strong> Con il calore specifico molare a pressione costante \(c_p = \tfrac52 R\): \(Q = nc_p\Delta T = \tfrac52 \cdot 2{,}0 \cdot 8{,}31 \cdot 100 = 4155\) J. Torna. Nota che solo il \(60\%\) del calore ha aumentato l'energia interna: il resto è servito a spingere il pistone.</p>`)}
+    ${es(6, "Il ciclo rettangolare", "Entrambi gli indirizzi",
+      String.raw`<p>Un gas compie in senso orario il ciclo rettangolare \(A \to B \to C \to D \to A\) della figura «Il lavoro come area», con \(p_A = p_B = 3{,}0\times10^5\) Pa, \(p_C = p_D = 1{,}0\times10^5\) Pa, \(V_A = V_D = 1{,}0\) L, \(V_B = V_C = 4{,}0\) L. Calcola il lavoro compiuto in un ciclo e il calore netto assorbito.</p>`,
+      String.raw`<p><strong>Lavoro tratto per tratto.</strong></p>
+      <table class="ct">
+        <tr><th>Tratto</th><th>Tipo</th><th>Lavoro</th></tr>
+        <tr><td>\(A\to B\)</td><td>isobara, espansione</td><td>\(3{,}0\times10^5 \cdot 3{,}0\times10^{-3} = +900\) J</td></tr>
+        <tr><td>\(B\to C\)</td><td>isocora</td><td>\(0\)</td></tr>
+        <tr><td>\(C\to D\)</td><td>isobara, compressione</td><td>\(1{,}0\times10^5 \cdot (-3{,}0\times10^{-3}) = -300\) J</td></tr>
+        <tr><td>\(D\to A\)</td><td>isocora</td><td>\(0\)</td></tr>
+      </table>
+      <div class="math-block result">\[ L_{ciclo} = 900 - 300 = 600\ \text{J} \]</div>
+      <p>È proprio l'area del rettangolo: \((3{,}0 - 1{,}0)\times10^5 \cdot 3{,}0\times10^{-3} = 600\) J.</p>
+      <p><strong>Calore.</strong> In un ciclo il gas torna allo stato iniziale, quindi \(\Delta U = 0\) e</p>
+      <div class="math-block result">\[ Q_{netto} = L_{ciclo} = 600\ \text{J} \]</div>`)}`
+},
+
+{
+  part:"Parte IV — Esercizi risolti: i classici",
+  tag:"RENDIMENTO, POMPE DI CALORE, ENTROPIA",
+  title:"Esercizi su macchine ed <em>entropia</em>",
+  nav:"Es. entropia",
+  body: String.raw`
+    ${es(7, "Il motore e l'inventore", "Entrambi gli indirizzi",
+      String.raw`<p>Un motore lavora tra una sorgente a \(500\) K e una a \(300\) K. In ogni ciclo assorbe \(1000\) J e compie un lavoro di \(250\) J. (a) Quanto calore cede alla sorgente fredda? (b) Qual è il suo rendimento? (c) Un inventore sostiene di aver costruito, tra le stesse sorgenti, un motore con rendimento del \(45\%\). È possibile?</p>`,
+      String.raw`<p><strong>(a)</strong> Primo principio sul ciclo: \(|Q_C| = Q_A - L = 1000 - 250 = 750\) J.</p>
+      <p><strong>(b)</strong></p>
+      <div class="math-block result">\[ \eta = \frac{L}{Q_A} = \frac{250}{1000} = 25\% \]</div>
+      <p><strong>(c)</strong> Il rendimento massimo tra queste sorgenti è quello di Carnot:</p>
+      <div class="math-block">\[ \eta_{max} = 1 - \frac{T_C}{T_A} = 1 - \frac{300}{500} = 40\% \]</div>
+      <p>Il \(45\%\) supera il limite di Carnot: <strong>impossibile</strong>, viola il secondo principio. Il motore del punto (a), con il suo \(25\%\), è invece del tutto plausibile.</p>`)}
+    ${es(8, "La pompa di calore", "Entrambi gli indirizzi",
+      String.raw`<p>Una pompa di calore scalda una casa a \(20\,^\circ\)C prelevando calore dall'aria esterna a \(0\,^\circ\)C. Per ogni kWh di energia elettrica consumata porta in casa \(3{,}5\) kWh di calore. (a) Quanto calore preleva dall'esterno per ogni kWh? (b) <em>Per lo Scientifico</em>: quanto calore porterebbe in casa una pompa di calore ideale (di Carnot) per ogni kWh?</p>`,
+      String.raw`<p><strong>(a)</strong> Bilancio energetico: \(Q_A = Q_C + L\), quindi</p>
+      <div class="math-block result">\[ Q_C = Q_A - L = 3{,}5 - 1 = 2{,}5\ \text{kWh} \]</div>
+      <p>Il riscaldamento "costa" solo \(1\) kWh su \(3{,}5\): gli altri \(2{,}5\) sono energia presa gratis dall'aria fredda. Non c'è nessuna violazione: il calore va dal freddo al caldo, ma non è l'unico risultato, perché si consuma lavoro.</p>
+      <p><strong>(b)</strong> Per una macchina di Carnot \(Q_A/Q_C = T_A/T_C\), da cui</p>
+      <div class="math-block">\[ \frac{Q_A}{L} = \frac{T_A}{T_A - T_C} = \frac{293}{293 - 273} \]</div>
+      <div class="math-block result">\[ \frac{Q_A}{L} \approx 14{,}7 \]</div>
+      <p>La pompa reale (\(3{,}5\)) è lontana dal limite ideale, ma il limite spiega perché le pompe di calore rendono di più quando fuori non fa troppo freddo: più piccola è la differenza \(T_A - T_C\), meglio funzionano.</p>`)}
+    ${es(9, "Il ghiaccio che fonde nella stanza", "Entrambi gli indirizzi",
+      String.raw`<p>Un blocco di ghiaccio di \(1{,}0\) kg a \(0\,^\circ\)C fonde lentamente in una stanza a \(20\,^\circ\)C. Calcola la variazione di entropia del ghiaccio, della stanza e dell'universo. (\(L_f = 334\) kJ/kg)</p>`,
+      String.raw`<p><strong>Calore scambiato.</strong> \(Q = L_f m = 334\,000\) J, assorbito dal ghiaccio e ceduto dalla stanza.</p>
+      <p><strong>Ghiaccio</strong> (a temperatura costante \(273\) K):</p>
+      <div class="math-block">\[ \Delta S_{ghiaccio} = +\frac{334\,000}{273} \approx +1223\ \text{J/K} \]</div>
+      <p><strong>Stanza</strong> (talmente grande da restare a \(293\) K):</p>
+      <div class="math-block">\[ \Delta S_{stanza} = -\frac{334\,000}{293} \approx -1140\ \text{J/K} \]</div>
+      <div class="math-block result">\[ \Delta S_{universo} \approx +83\ \text{J/K} > 0 \]</div>
+      <p>L'entropia della stanza diminuisce, ma quella del ghiaccio aumenta di più: il processo è irreversibile e avviene spontaneamente. Il contrario (acqua che congela da sola in una stanza a \(20\,^\circ\)C) darebbe \(\Delta S_{universo} < 0\): non lo vedremo mai.</p>`)}
+    ${es(10, "Acqua calda più acqua fredda", "Liceo Scientifico",
+      String.raw`<p>Si mescolano \(1{,}0\) kg di acqua a \(80\,^\circ\)C e \(1{,}0\) kg di acqua a \(20\,^\circ\)C in un recipiente isolato. Calcola la temperatura finale e la variazione di entropia dell'universo.</p>`,
+      String.raw`<p><strong>Temperatura finale.</strong> Masse e calori specifici uguali: è la media, \(T_e = 50\,^\circ\)C \(= 323\) K.</p>
+      <p><strong>Entropia.</strong> La temperatura non è costante, quindi si usa \(\Delta S = mc\ln(T_f/T_i)\), con le temperature in kelvin:</p>
+      <div class="math-block">\[ \Delta S_{calda} = 4186 \cdot \ln\frac{323{,}15}{353{,}15} \approx -372\ \text{J/K} \]</div>
+      <div class="math-block">\[ \Delta S_{fredda} = 4186 \cdot \ln\frac{323{,}15}{293{,}15} \approx +408\ \text{J/K} \]</div>
+      <div class="math-block result">\[ \Delta S_{universo} \approx +36\ \text{J/K} > 0 \]</div>
+      <p><strong>Perché è positiva?</strong> Il calore scambiato è lo stesso, ma la parte fredda lo riceve a temperatura più bassa, e dividere per una \(T\) più piccola dà un'entropia più grande. Il recipiente isolato non scambia nulla con l'esterno, eppure l'entropia è cresciuta: il mescolamento è irreversibile.</p>`)}`
+}
+
+];
+
+let currentIdx = 0;
+
+function render() {
+  const s = S[currentIdx];
+  const html = '<div class="hero">' +
+    '<div class="part-label">' + s.part + '</div>' +
+    '<div class="hero-tag">' + s.tag + '</div>' +
+    '<h1>' + s.title + '</h1></div>' +
+    '<div class="section-body">' + s.body + '</div>' +
+    '<div class="bottom-nav">' +
+    '<button class="bb" onclick="prev()" ' + (currentIdx === 0 ? 'disabled' : '') + '>← Indietro</button>' +
+    '<div class="page-info">' + (currentIdx + 1) + ' / ' + S.length + '</div>' +
+    '<button class="bb" onclick="next()" ' + (currentIdx === S.length - 1 ? 'disabled' : '') + '>Avanti →</button>' +
+    '</div>';
+
+  document.getElementById('app').innerHTML = html;
+
+  let pills = '';
+  let lastPart = null;
+  S.forEach((sec, i) => {
+    if (sec.part !== lastPart) {
+      const m = sec.part.match(/Parte\s+(\S+)/);
+      pills += '<span class="nav-group">' + (m ? m[1] : '') + '</span>';
+      lastPart = sec.part;
+    }
+    pills += '<button class="nav-pill ' + (i === currentIdx ? 'active' : '') + '" onclick="go(' + i + ')">' + sec.nav + '</button>';
+  });
+  document.getElementById('topNav').innerHTML = pills;
+
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+function prev() { if (currentIdx > 0) { currentIdx--; render(); window.scrollTo(0, 0); } }
+function next() { if (currentIdx < S.length - 1) { currentIdx++; render(); window.scrollTo(0, 0); } }
+function go(i) { currentIdx = i; render(); window.scrollTo(0, 0); }
+
+function renderAll() {
+  document.querySelector('.topbar').style.display = 'none';
+  const html = S.map(s =>
+    '<div class="section active">' +
+      '<div class="hero">' +
+        '<div class="part-label">' + s.part + '</div>' +
+        '<div class="hero-tag">' + s.tag + '</div>' +
+        '<h1>' + s.title + '</h1></div>' +
+      '<div class="section-body">' + s.body + '</div>' +
+    '</div>'
+  ).join('');
+  document.getElementById('app').innerHTML = html;
+  document.querySelectorAll('.acc-item').forEach(el => el.classList.add('open'));
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+if (new URLSearchParams(location.search).get('print') === '1') {
+  renderAll();
+} else {
+  render();
+}
+</script>
+<script data-goatcounter="https://mathofthings.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
