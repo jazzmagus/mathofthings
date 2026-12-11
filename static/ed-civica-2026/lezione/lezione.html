@@ -95,7 +95,13 @@ h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem;
 .bb:disabled { opacity:.35; cursor:not-allowed; }
 .page-info { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--text-dim); }
 mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
-@media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.7rem; } .acc-inner { padding:4px 0 16px 14px; } }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0 6px; }
+.duo svg, .fig svg { width:100%; height:auto; display:block; }
+.fig { margin:18px 0; }
+.ad { border:2px solid var(--gold); border-radius:var(--radius); background:var(--surface); padding:22px; margin:18px 0; text-align:center; }
+.ad-big { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:800; color:var(--accent); line-height:1.3; }
+.ad-small { font-size:.75rem; color:var(--text-dim); }
+@media(max-width:640px) { .duo { grid-template-columns:1fr; } body { font-size:16px; } .hero h1 { font-size:1.7rem; } .acc-inner { padding:4px 0 16px 14px; } }
 </style>
 </head>
 <body>
@@ -136,10 +142,10 @@ const S = [
   nav:"Perché",
   body:
     '<p>Ogni giorno vi arrivano numeri da tutte le parti: il telegiornale, una pubblicità, un post sui social, un sondaggio politico, un\'etichetta al supermercato. Nessuno vi ha mai insegnato, a scuola, come leggerli con occhio critico — perché la statistica, di solito, si studia solo all\'università o in corsi molto specifici.</p>' +
-    '<div class="cb"><div class="cb-label">Non serve diventare matematici</div><p>Questa lezione non vi insegna a <em>calcolare</em> statistiche complicate. Vi dà pochi concetti — quattro, in tutto — che bastano per capire quando un numero vi sta dicendo la verità, e quando vi sta prendendo in giro.</p></div>' +
+    '<div class="cb"><div class="cb-label">Non serve diventare matematici</div><p>Questa lezione non vi insegna a <em>calcolare</em> statistiche complicate. Vi dà quattro concetti di base, più qualche trucco da riconoscere nei grafici e nei titoli: bastano per capire quando un numero vi sta dicendo la verità, e quando vi sta prendendo in giro.</p></div>' +
     '<p>Sono gli stessi concetti che userete tra poco per smontare una statistica reale che avete visto voi (una pubblicità, un titolo, un post): questa lezione vi dà gli strumenti per farlo con cognizione di causa, non a intuito.</p>' +
     acc([
-      { t:"Perché proprio questi quattro concetti", h:'<p>Non sono scelti a caso: sono quelli che, da soli, spiegano la maggior parte dei modi in cui una statistica può ingannare — un valore anomalo che sposta la media, un campione poco rappresentativo, una percentuale confusa con un\'altra, due situazioni che sembrano uguali "in media" ma non lo sono affatto.</p>' }
+      { t:"Perché si parte da quattro concetti", h:'<p>Non sono scelti a caso: sono quelli che, da soli, spiegano la maggior parte dei modi in cui una statistica può ingannare — un valore anomalo che sposta la media, un campione poco rappresentativo, una percentuale confusa con un\'altra, due situazioni che sembrano uguali "in media" ma non lo sono affatto.</p>' }
     ])
 },
 {
@@ -150,10 +156,10 @@ const S = [
     '<p>Quando si parla di "quello che pensano gli italiani" o del "reddito medio delle famiglie", nessuno ha davvero intervistato o misurato <strong>tutti</strong>. È fisicamente impossibile: costerebbe troppo, ci vorrebbe troppo tempo.</p>' +
     '<div class="cb"><div class="cb-label">Due parole chiave</div><p><strong>Popolazione</strong>: l\'insieme completo di tutte le persone (o cose) su cui vorremmo sapere qualcosa — ad esempio, tutti gli elettori italiani.</p><p><strong>Campione</strong>: il piccolo sottoinsieme che viene effettivamente osservato o intervistato, e da cui si prova a "indovinare" cosa succede in tutta la popolazione.</p></div>' +
     '<p>L\'idea alla base è ragionevole: se il campione è scelto bene — abbastanza grande, e rappresentativo di tutte le fasce della popolazione — le sue caratteristiche assomigliano a quelle della popolazione intera. Il problema è che, spesso, il campione <strong>non</strong> è scelto bene.</p>' +
-    '<div class="cb warn"><div class="cb-label">Le domande da farsi sempre</div><ul><li>Quante persone sono state intervistate? (10? 100? 10.000?)</li><li>Come sono state scelte? A caso, o solo tra chi era disponibile a rispondere?</li><li>Rappresentano davvero "tutti", o solo un gruppo particolare (età, zona geografica, chi segue una certa pagina social)?</li></ul></div>' +
+    '<div class="cb warn"><div class="cb-label">Le domande da farsi sempre</div><ul><li>Quante persone sono state intervistate? (10? 100? 10.000?)</li><li>Come sono state scelte? Estratte a sorte tra tutti, o solo tra chi era comodo da raggiungere o aveva voglia di rispondere?</li><li>Rappresentano davvero "tutti", o solo un gruppo particolare (età, zona geografica, chi segue una certa pagina social)?</li></ul></div>' +
     acc([
-      { t:"Esempio — Il sondaggio online", h:'<p>Un sito di cucina fa un sondaggio tra i suoi lettori: "Preferite la pizza margherita o quella ai quattro formaggi?" Il 70% risponde margherita. Possiamo dire che "il 70% degli italiani preferisce la margherita"?</p><p>No: il campione è composto solo da persone che leggono quel sito — un gruppo che potrebbe avere gusti molto diversi dalla popolazione generale. Non è rappresentativo di "tutti gli italiani".</p>' },
-      { t:"Esempio — Quanti bastano?", h:'<p>Un sondaggio politico nazionale serio intervista di solito circa 1.000-2.000 persone, scelte con criteri statistici precisi (età, regione, genere, ecc. in proporzione alla popolazione reale). Con questi accorgimenti, un campione anche "piccolo" può dare una stima abbastanza affidabile — ma solo se è stato costruito con cura, non a caso.</p>' }
+      { t:"Esempio — Il sondaggio online", h:'<p>Un sito di cucina fa un sondaggio tra i suoi lettori: "Preferite la pizza margherita o quella ai quattro formaggi?" Il 70% risponde margherita. Possiamo dire che "il 70% degli italiani preferisce la margherita"?</p><p>No: il campione è composto solo da persone che leggono quel sito — un gruppo che potrebbe avere gusti molto diversi dalla popolazione generale. Non è rappresentativo di "tutti gli italiani".</p><p>In più, ha risposto solo chi ne aveva voglia: questo si chiama <strong>bias di selezione</strong>, ed è l\'allarme 7 del kit.</p>' },
+      { t:"Esempio — Quanti bastano?", h:'<p>Un sondaggio politico nazionale serio intervista di solito circa 1.000-2.000 persone, scelte con criteri statistici precisi (età, regione, genere, ecc. in proporzione alla popolazione reale). Con questi accorgimenti, un campione anche "piccolo" può dare una stima abbastanza affidabile.</p><p>Attenzione alle parole: "a caso" in statistica è un <strong>pregio</strong>. Significa <em>estratto a sorte</em>, così che tutti abbiano la possibilità di essere scelti. Il problema è il campione <strong>di comodo</strong>: gli amici, i passanti, chi segue una certa pagina.</p>' }
     ])
 },
 {
@@ -164,13 +170,13 @@ const S = [
     '<p>Quando si parla di "un valore tipico" per descrivere un insieme di dati, il primo strumento a cui si pensa è la <strong>media</strong>. Ma la media può essere ingannevole — ed esiste un\'alternativa, la <strong>mediana</strong>, che spesso descrive meglio la realtà.</p>' +
     '<div class="cb"><div class="cb-label">Media aritmetica</div><p>Si somma tutti i valori e si divide per quanti sono:</p><div class="math-block hero-formula">\\[ \\text{media} = \\frac{\\text{somma di tutti i valori}}{\\text{numero di valori}} \\]</div></div>' +
     '<div class="cb tip"><div class="cb-label">Mediana</div><p>Si ordinano tutti i valori dal più piccolo al più grande, e si prende <strong>quello che sta esattamente nel mezzo</strong>. Metà dei valori sono più piccoli di lui, metà più grandi.</p></div>' +
-    '<div class="cb warn"><div class="cb-label">Il problema della media: un solo valore la stravolge</div><p>Immaginate 5 persone in una stanza, con questi stipendi mensili: 1.300 €, 1.400 €, 1.500 €, 1.600 €, e poi arriva il titolare dell\'azienda con 20.000 €.</p><div class="math-block">\\[ \\text{media} = \\frac{1300+1400+1500+1600+20000}{5} = \\frac{25800}{5} = 5160\\text{ €} \\]</div><p>La "media" degli stipendi nella stanza è 5.160 €. Ma <strong>nessuno</strong> di quei 5 guadagna una cifra vicina a 5.160 €: quattro guadagnano circa 1.400-1.600 €, e uno 20.000 €. La media, qui, non descrive bene "la situazione tipica".</p></div>' +
+    '<div class="cb warn"><div class="cb-label">Il problema della media: un solo valore la stravolge</div><p>Immaginate 5 persone in una stanza, con questi stipendi mensili: 1.300 €, 1.400 €, 1.500 €, 1.600 €, e poi arriva il titolare dell\'azienda con 20.000 €.</p><div class="math-block">\\[ \\text{media} = \\frac{1300+1400+1500+1600+20000}{5} = \\frac{25800}{5} = 5160\\text{ €} \\]</div><p>La "media" degli stipendi nella stanza è 5.160 €. Ma <strong>nessuno</strong> di quei 5 guadagna una cifra vicina a 5.160 €: quattro guadagnano tra 1.300 e 1.600 €, e uno 20.000 €. La media, qui, non descrive bene "la situazione tipica".</p></div>' +
     '<div class="cb success"><div class="cb-label">La mediana, nello stesso esempio</div><p>Ordinati i valori — 1.300, 1.400, 1.500, 1.600, 20.000 — quello centrale è <strong>1.500 €</strong>. Questo numero rappresenta molto meglio "lo stipendio tipico" in quella stanza: non si lascia influenzare dal valore fuori scala.</p></div>' +
     '<h3>Quando usare l\'una o l\'altra</h3>' +
     '<p>La media è utile quando i dati sono abbastanza omogenei, senza valori estremi. La mediana è più affidabile quando ci sono valori molto lontani dagli altri (i cosiddetti <strong>outlier</strong>) — è per questo che, per esempio, si parla quasi sempre di "reddito <strong>mediano</strong>" delle famiglie italiane, non di reddito medio: pochi redditi altissimi alzerebbero troppo la media, dando un\'idea sbagliata della situazione della maggioranza.</p>' +
     acc([
       { t:"Esempio — Calcolate voi la mediana", h:'<p>Voti a una verifica: 5, 6, 6, 7, 9. Qual è la mediana?</p><p>Sono già in ordine crescente, 5 valori: quello centrale (il terzo) è <strong>6</strong>.</p>' },
-      { t:"Esempio — Quando media e mediana coincidono quasi", h:'<p>Altezze di 5 amici: 168, 172, 175, 178, 180 cm. Media: \\((168+172+175+178+180)/5 = 173{,}6\\) cm. Mediana: 175 cm. Sono vicine: nessun valore "fuori scala" a distorcere la media.</p>' }
+      { t:"Esempio — Quando media e mediana coincidono quasi", h:'<p>Altezze di 5 amici: 168, 172, 175, 178, 180 cm. Media: \\((168+172+175+178+180)/5 = 174{,}6\\) cm. Mediana: 175 cm. Sono vicine: nessun valore "fuori scala" a distorcere la media.</p>' }
     ])
 },
 {
@@ -194,9 +200,9 @@ const S = [
   title:"Due gruppi, stessa <em>media</em>, storie diverse",
   nav:"Variabilità",
   body:
-    '<p>L\'ultimo concetto è forse il più sottile: due insiemi di dati possono avere <strong>esattamente la stessa media</strong>, eppure raccontare situazioni molto diverse.</p>' +
+    '<p>L\'ultimo dei quattro concetti di base è forse il più sottile: due insiemi di dati possono avere <strong>esattamente la stessa media</strong>, eppure raccontare situazioni molto diverse.</p>' +
     '<div class="cb"><div class="cb-label">Un esempio concreto: temperature</div><p>Due città hanno la stessa temperatura media annua di 15°C.</p><ul><li><strong>Città A</strong> (clima "oceanico"): quasi tutti i giorni tra 12°C e 18°C — mite e stabile tutto l\'anno.</li><li><strong>Città B</strong> (clima "continentale"): -5°C in inverno, 35°C in estate — la media è ancora 15°C, ma la vita quotidiana è completamente diversa.</li></ul></div>' +
-    '<div class="cb tip"><div class="cb-label">Il concetto: variabilità (o dispersione)</div><p>Non basta chiedersi "qual è il valore medio?": bisogna chiedersi anche <strong>quanto i dati sono sparsi</strong> attorno a quella media. Un dato è tanto più affidabile quanto più i valori si assomigliano tra loro; se sono molto dispersi, la media da sola nasconde informazioni importanti.</p></div>' +
+    '<div class="cb tip"><div class="cb-label">Il concetto: variabilità (o dispersione)</div><p>Non basta chiedersi "qual è il valore medio?": bisogna chiedersi anche <strong>quanto i dati sono sparsi</strong> attorno a quella media. La media è tanto più <strong>rappresentativa</strong> quanto più i valori si assomigliano tra loro; se sono molto dispersi, la media da sola nasconde informazioni importanti.</p></div>' +
     '<div class="cb warn"><div class="cb-label">Dove si nasconde nella vita reale</div><p>"Lo stipendio medio in azienda è di 2.000 €" non vi dice se <strong>tutti</strong> guadagnano circa 2.000 €, oppure se metà guadagna 1.000 € e l\'altra metà 3.000 €. Stessa media, situazioni completamente diverse per chi ci lavora davvero.</p></div>' +
     '<p class="dim">Non serve calcolare nulla: basta abituarsi a chiedersi, ogni volta che vedete una media, "sì, ma quanto sono simili tra loro i dati che la compongono?"</p>' +
     acc([
@@ -204,17 +210,99 @@ const S = [
     ])
 },
 {
+  tag:"GRAFICI",
+  title:"Grafici che <em>ingannano</em>",
+  nav:"Grafici",
+  body:
+    `<p>Un grafico si guarda prima di leggerlo: l'occhio si fa un'idea in un secondo, i numeri arrivano dopo. Per questo è il posto migliore dove nascondere un trucco. Guardate questi due: quale marca soddisfa di più i clienti, e di quanto?</p>
+    <div class="duo"><svg viewBox="0 0 300 245" role="img" aria-label="Asse da 95"><text x="150" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">Asse da 95</text><line x1="44" x2="290" y1="200.0" y2="200.0" stroke="#e4ddd4"/><text x="38" y="204.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">95</text><line x1="44" x2="290" y1="157.5" y2="157.5" stroke="#e4ddd4"/><text x="38" y="161.5" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">96</text><line x1="44" x2="290" y1="115.0" y2="115.0" stroke="#e4ddd4"/><text x="38" y="119.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">97</text><line x1="44" x2="290" y1="72.5" y2="72.5" stroke="#e4ddd4"/><text x="38" y="76.5" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">98</text><line x1="44" x2="290" y1="30.0" y2="30.0" stroke="#e4ddd4"/><text x="38" y="34.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">99</text><rect x="80" y="157.5" width="64" height="42.5" fill="#3a6b8c"/><text x="112" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">Marca A</text><text x="112" y="237" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">96%</text><rect x="185" y="72.5" width="64" height="127.5" fill="#c2185b"/><text x="217" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">Marca B</text><text x="217" y="237" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">98%</text></svg><svg viewBox="0 0 300 245" role="img" aria-label="Asse da 0"><text x="150" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">Asse da 0</text><line x1="44" x2="290" y1="200.0" y2="200.0" stroke="#e4ddd4"/><text x="38" y="204.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0</text><line x1="44" x2="290" y1="157.5" y2="157.5" stroke="#e4ddd4"/><text x="38" y="161.5" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">25</text><line x1="44" x2="290" y1="115.0" y2="115.0" stroke="#e4ddd4"/><text x="38" y="119.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">50</text><line x1="44" x2="290" y1="72.5" y2="72.5" stroke="#e4ddd4"/><text x="38" y="76.5" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">75</text><line x1="44" x2="290" y1="30.0" y2="30.0" stroke="#e4ddd4"/><text x="38" y="34.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">100</text><rect x="80" y="36.8" width="64" height="163.2" fill="#3a6b8c"/><text x="112" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">Marca A</text><text x="112" y="237" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">96%</text><rect x="185" y="33.4" width="64" height="166.6" fill="#c2185b"/><text x="217" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">Marca B</text><text x="217" y="237" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">98%</text></svg></div>
+    <p class="dim">Dati inventati: percentuale di clienti soddisfatti di due marche.</p>
+    <div class="cb danger"><div class="cb-label">Allarme 5 · La scala truccata</div><p>I dati nei due grafici sono <strong>identici</strong>: 96% e 98%. Nel primo grafico l'asse verticale parte da 95, quindi la barra B è alta il <strong>triplo</strong> della A. Nel secondo l'asse parte da 0 e le due barre sono quasi uguali, come i numeri che rappresentano.</p></div>
+    <div class="cb tip"><div class="cb-label">La regola, e la sua eccezione</div><p>Nei grafici <strong>a barre</strong> l'asse deve partire da zero, perché l'occhio confronta le altezze. Nei grafici <strong>a linea</strong> può partire da un altro valore, perché lì si guarda l'andamento: basta che la scala sia scritta in modo chiaro.</p></div>
+    <h3>Scegliere il periodo che fa comodo</h3>
+    <p>Secondo trucco: il grafico è corretto, ma mostra solo il pezzo che conviene. Questi sono dati veri, la temperatura media della Terra.</p>
+    <div class="duo"><svg viewBox="0 0 300 245" role="img" aria-label="1998-2008: "si raffredda""><text x="150" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1998-2008: "si raffredda"</text><line x1="48" x2="288" y1="200.0" y2="200.0" stroke="#e4ddd4"/><text x="43" y="204.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,50</text><line x1="48" x2="288" y1="158.7" y2="158.7" stroke="#e4ddd4"/><text x="43" y="162.7" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,54</text><line x1="48" x2="288" y1="117.5" y2="117.5" stroke="#e4ddd4"/><text x="43" y="121.5" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,58</text><line x1="48" x2="288" y1="76.3" y2="76.3" stroke="#e4ddd4"/><text x="43" y="80.3" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,62</text><line x1="48" x2="288" y1="35.0" y2="35.0" stroke="#e4ddd4"/><text x="43" y="39.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,66</text><line x1="48.0" y1="86.6" x2="288.0" y2="148.4" stroke="#c2185b" stroke-width="2.2"/><circle cx="48.0" cy="86.6" r="5" fill="#c2185b"/><circle cx="288.0" cy="148.4" r="5" fill="#c2185b"/><text x="48.0" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1998</text><text x="298" y="220" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">2008</text></svg><svg viewBox="0 0 300 245" role="img" aria-label="1975-2025"><text x="150" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1975-2025</text><line x1="48" x2="288" y1="200.0" y2="200.0" stroke="#e4ddd4"/><text x="43" y="204.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">−0,20</text><line x1="48" x2="288" y1="158.8" y2="158.8" stroke="#e4ddd4"/><text x="43" y="162.8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,20</text><line x1="48" x2="288" y1="117.5" y2="117.5" stroke="#e4ddd4"/><text x="43" y="121.5" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">0,60</text><line x1="48" x2="288" y1="76.2" y2="76.2" stroke="#e4ddd4"/><text x="43" y="80.2" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1,00</text><line x1="48" x2="288" y1="35.0" y2="35.0" stroke="#e4ddd4"/><text x="43" y="39.0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1,40</text><rect x="158.4" y="35" width="48.0" height="165" fill="#c2185b" opacity=".13"/><polyline fill="none" stroke="#3a6b8c" stroke-width="2.2" points="48.0,180.4 52.8,189.7 57.6,160.8 62.4,172.2 67.2,162.9 72.0,152.6 76.8,146.4 81.6,164.9 86.4,147.4 91.2,162.9 96.0,167.0 100.8,160.8 105.6,146.4 110.4,139.2 115.2,151.5 120.0,133.0 124.8,137.1 129.6,156.7 134.4,155.7 139.2,147.4 144.0,133.0 148.8,145.3 153.6,130.9 158.4,116.5 163.2,140.2 168.0,139.2 172.8,123.7 177.6,114.4 182.4,115.4 187.2,123.7 192.0,109.2 196.8,113.4 201.6,110.3 206.4,122.7 211.2,111.3 216.0,104.1 220.8,116.5 225.6,112.3 230.4,109.2 235.2,102.0 240.0,86.6 244.8,75.2 249.6,84.5 254.4,91.7 259.2,78.3 264.0,75.2 268.8,91.7 273.6,87.6 278.4,58.7 283.2,47.4 288.0,56.7"/><text x="48.0" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1975</text><text x="158.4" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">1998</text><text x="206.4" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">2008</text><text x="298" y="220" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">2025</text></svg></div>
+    <p class="dim">Differenza in °C rispetto alla media 1951-1980. Fonte: NASA GISS, GISTEMP v4.</p>
+    <div class="cb danger"><div class="cb-label">Allarme 9 · Cherry-picking del periodo</div><p>"Il 2008 è stato più freddo del 1998" è <strong>vero</strong>. Ma il 1998 era stato un anno eccezionalmente caldo: partendo proprio da lì, e guardando solo due punti, sembra che la Terra si raffreddi. Il grafico completo mostra il contrario (la fascia rosa è il periodo scelto nel primo grafico).</p></div>
+    <div class="cb warn"><div class="cb-label">Le domande da farsi sempre</div><ul><li>Da che numero parte l'asse verticale?</li><li>Perché il grafico comincia proprio da quell'anno? Cosa c'era prima?</li><li>Ci sono le unità di misura e la fonte?</li></ul></div>`
+},
+{
+  tag:"INTERPRETARE",
+  title:"Coincidenze e <em>incertezza</em>",
+  nav:"Cause/Margine",
+  body:
+    `<p>Qui il buon senso non basta, anzi: il nostro cervello cerca una causa dappertutto, e prende ogni numero come se fosse esatto.</p>
+    <h3>Crescono insieme, ma uno causa l'altro?</h3>
+    <p>Nei mesi in cui si vendono più gelati ci sono anche più annegamenti in mare. Vietiamo i gelati?</p>
+    <div class="cb danger"><div class="cb-label">Allarme 4 · Correlazione vs causazione</div><p>Due cose che variano insieme sono <strong>correlate</strong>. Non vuol dire che una <strong>causi</strong> l'altra. Nel nostro caso c'è una terza causa, il caldo, che fa aumentare sia i gelati sia i bagni in mare.</p></div>
+    <p>Davanti a "A fa aumentare B", provate sempre quattro spiegazioni:</p>
+    <table class="ct"><tr><th>Spiegazione</th><th>Esempio</th></tr>
+    <tr><td>A causa davvero B</td><td>Più pioggia, più ombrelli aperti</td></tr>
+    <tr><td>È B che causa A</td><td>Chi prende più medicine sta peggio: è la malattia che fa prendere le medicine, non il contrario</td></tr>
+    <tr><td>Una terza causa muove entrambi</td><td>Gelati e annegamenti: il caldo</td></tr>
+    <tr><td>È una coincidenza</td><td>Confrontando migliaia di dati, due che si somigliano per caso si trovano sempre</td></tr></table>
+    <h3>Ogni sondaggio ha un "più o meno"</h3>
+    <p>Un sondaggio dà il partito A al 31% e il partito B al 29%, con margine d'errore di ±3 punti. Titolo: "A supera B". È vero?</p>
+    <div class="fig"><svg viewBox="0 0 500 150" role="img" aria-label="Intervalli di due partiti con margine di 3 punti"><rect x="193" y="18" width="133" height="92" fill="#b8860b" opacity=".15"/><line x1="60" x2="60" y1="18" y2="110" stroke="#e4ddd4"/><text x="60" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">24%</text><line x1="127" x2="127" y1="18" y2="110" stroke="#e4ddd4"/><text x="127" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">26%</text><line x1="193" x2="193" y1="18" y2="110" stroke="#e4ddd4"/><text x="193" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">28%</text><line x1="260" x2="260" y1="18" y2="110" stroke="#e4ddd4"/><text x="260" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">30%</text><line x1="327" x2="327" y1="18" y2="110" stroke="#e4ddd4"/><text x="327" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">32%</text><line x1="393" x2="393" y1="18" y2="110" stroke="#e4ddd4"/><text x="393" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">34%</text><line x1="460" x2="460" y1="18" y2="110" stroke="#e4ddd4"/><text x="460" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">36%</text><line x1="193" x2="393" y1="42" y2="42" stroke="#c2185b" stroke-width="5" stroke-linecap="round"/><circle cx="293" cy="42" r="8" fill="#c2185b"/><text x="22" y="47" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">A</text><line x1="127" x2="327" y1="86" y2="86" stroke="#3a6b8c" stroke-width="5" stroke-linecap="round"/><circle cx="227" cy="86" r="8" fill="#3a6b8c"/><text x="22" y="91" font-family="JetBrains Mono,monospace" font-size="12" fill="#5a524a">B</text></svg></div>
+    <div class="cb danger"><div class="cb-label">Allarme 8 · Il margine d'errore</div><p>Il valore vero di A sta, con buona probabilità, tra 28% e 34%; quello di B tra 26% e 32%. I due intervalli si <strong>sovrappongono</strong> (zona gialla): B potrebbe essere davanti. Il titolo onesto è "A e B quasi pari".</p></div>
+    <p>Il margine dipende da quante persone si intervistano. Per un campione casuale di \\(n\\) persone, una stima approssimata è:</p>
+    <div class="math-block hero-formula">\\[ \\text{margine} \\approx \\frac{1}{\\sqrt{n}} \\]</div>
+    <table class="ct"><tr><th>Intervistati</th><th>Margine (circa)</th></tr>
+    <tr><td>100</td><td>±10 punti</td></tr><tr><td>1.000</td><td>±3 punti</td></tr><tr><td>10.000</td><td>±1 punto</td></tr></table>
+    <div class="cb warn"><div class="cb-label">Attenzione</div><p>Il margine d'errore misura solo l'effetto del caso. Se il campione è scelto male, intervistare più persone non lo corregge: un milione di risposte raccolte solo tra i tifosi di una squadra resta l'opinione di quei tifosi.</p></div>`
+},
+{
+  tag:"CASO SVOLTO",
+  title:"Un caso smontato <em>insieme</em>",
+  nav:"Caso svolto",
+  body:
+    `<p>Ecco il lavoro che farete voi, dall'inizio alla fine. La pubblicità è <strong>inventata</strong> per l'esercizio: la vostra statistica, invece, dovrà essere reale.</p>
+    <div class="ad"><div class="ad-big">9 clienti su 10 hanno più energia!</div><p>Con l'integratore Energix, dopo un mese si vede la differenza.</p><p class="ad-small">Questionario online inviato ai clienti dall'azienda produttrice. 30 risposte ricevute.</p></div>
+    <h3>Passo 1. Cosa sembra dire</h3>
+    <p>Che Energix funziona, e che funziona per quasi tutti: se lo compro, ho il 90% di probabilità di sentirmi meglio.</p>
+    <h3>Passo 2. Quali allarmi si accendono</h3>
+    <ul>
+    <li><strong>Campione (3)</strong>: 9 su 10 sembra un numero grande, ma le risposte sono 30. I clienti soddisfatti sono 27.</li>
+    <li><strong>Bias di selezione (7)</strong>: ha risposto solo chi ne aveva voglia. Chi è rimasto deluso probabilmente ha smesso di comprarlo e ha ignorato il questionario.</li>
+    <li><strong>Correlazione/causazione (4)</strong>: si sentono meglio <em>dopo</em> un mese, ma <em>per merito</em> dell'integratore? Forse hanno anche dormito di più, o è finito un periodo pesante. Manca il confronto con un gruppo che non lo ha preso.</li>
+    </ul>
+    <h3>Passo 3. La fonte è affidabile?</h3>
+    <div class="cb warn"><div class="cb-label">Quattro domande sulla fonte</div><ul><li><strong>Chi</strong> ha prodotto il dato? Qui, l'azienda stessa.</li><li><strong>Che interesse</strong> ha? Vendere il prodotto.</li><li><strong>Dov'è</strong> il dato originale? Non c'è un link né uno studio da consultare.</li><li><strong>Qualcun altro</strong>, indipendente, lo conferma? Bisogna cercarlo. Se non si trova nulla, anche questo va scritto.</li></ul></div>
+    <h3>Passo 4. Cosa dice davvero</h3>
+    <p>Che 27 clienti, tra i 30 che hanno scelto di rispondere, dichiarano di sentirsi più energici. Non dice quanti clienti non hanno risposto, e non dimostra che il merito sia dell'integratore.</p>
+    <h3>Passo 5. Come scriverlo in modo corretto</h3>
+    <div class="cb success"><div class="cb-label">Versione onesta</div><p>"In un questionario online dell'azienda, 27 clienti su 30 che hanno risposto dicono di sentirsi più energici dopo un mese. Non c'è stato un confronto con chi non usa il prodotto."</p></div>
+    <p>La ricetta vale per qualsiasi dato: <strong>numeri assoluti</strong> accanto alle percentuali, <strong>chi</strong> è stato interrogato e <strong>come</strong>, cosa <strong>non</strong> si può concludere.</p>
+    <table class="ct"><tr><th>Classe</th><th>Passi da svolgere</th></tr>
+    <tr><td>Terze</td><td>1, 2 (almeno 1 allarme), 4</td></tr>
+    <tr><td>Quarte</td><td>1, 2 (almeno 2 allarmi), 4, 5</td></tr>
+    <tr><td>Quinte</td><td>tutti, con almeno 3 allarmi, più l'orale</td></tr></table>
+    <h3>Ora provate voi: quale allarme si accende?</h3>
+    <p class="dim">Titoli inventati. Discutetene in gruppo, poi aprite la risposta.</p>` +
+    acc([
+      { t:'"Furti nel quartiere: +100% in un anno!"', h:`<p><strong>Allarme 6, relativo vs assoluto.</strong> Manca il numero di partenza. Se i furti sono passati da 1 a 2, il "+100%" è vero, ma si tratta di un solo furto in più.</p>` },
+      { t:'"Da noi lo stipendio medio è di 3.200 €"', h:`<p><strong>Allarme 1, media vs mediana.</strong> Bastano pochi dirigenti con stipendi altissimi per alzare la media. La domanda giusta è: qual è lo stipendio mediano?</p>` },
+      { t:'"Sorpasso! Rossi al 26%, Bianchi al 25%"', h:`<p><strong>Allarme 8, margine d'errore.</strong> Con circa 1.000 intervistati il margine è di ±3 punti: un punto di distacco non permette di parlare di sorpasso.</p>` },
+      { t:'"Chi fa colazione ha voti più alti: la colazione migliora il rendimento"', h:`<p><strong>Allarme 4, correlazione vs causazione.</strong> Potrebbe esserci una terza causa: chi fa colazione magari dorme di più, o ha orari più regolari. Il legame c'è, la causa non è dimostrata.</p>` },
+      { t:'"Il tasso del prestito sale solo del 2%" (dal 4% al 6%)', h:`<p><strong>Allarme 2, percentuale vs punto percentuale.</strong> L'aumento è di 2 <em>punti percentuali</em>. In termini relativi è \\(2/4 = 0{,}5 = 50\\%\\): il tasso è cresciuto della metà.</p>` }
+    ])
+},
+{
   tag:"VERSO IL PROGETTO",
   title:"Ora tocca a <em>voi</em>",
   nav:"Sintesi",
   body:
-    '<p>Con questi quattro concetti avete già gli strumenti per riconoscere buona parte degli allarmi del kit che userete nel progetto:</p>' +
+    '<p>Ora avete visto tutti e nove gli allarmi del kit che userete nel progetto:</p>' +
     '<table class="ct"><tr><th>Concetto di oggi</th><th>Allarme del kit collegato</th></tr>' +
     '<tr><td>Media e mediana</td><td>Allarme 1 — Media vs Mediana</td></tr>' +
     '<tr><td>Percentuale e punto percentuale</td><td>Allarme 2 — Percentuale vs punto percentuale</td></tr>' +
     '<tr><td>Popolazione e campione</td><td>Allarme 3 — Campione vs popolazione, Allarme 7 — Bias di selezione</td></tr>' +
+    '<tr><td>Coincidenze e cause</td><td>Allarme 4 — Correlazione vs causazione</td></tr>' +
+    '<tr><td>Grafici</td><td>Allarme 5 — La scala truccata, Allarme 9 — Cherry-picking del periodo</td></tr>' +
+    '<tr><td>Rischio raddoppiato (sezione Percentuali)</td><td>Allarme 6 — Relativo vs assoluto</td></tr>' +
+    '<tr><td>Incertezza nei sondaggi</td><td>Allarme 8 — Il margine d\'errore</td></tr>' +
     '<tr><td>Variabilità/dispersione</td><td>Aiuta a capire perché una "media" da sola non basta mai</td></tr></table>' +
-    '<div class="cb success"><div class="cb-label">Il resto del kit</div><p>Gli altri allarmi (correlazione/causazione, scala truccata, relativo/assoluto, margine d\'errore, cherry-picking del periodo) non richiedono altro che buon senso critico: li vedrete direttamente nella presentazione del progetto, con esempi concreti.</p></div>' +
+    '<div class="cb success"><div class="cb-label">Da tenere sottomano</div><p>Non serve impararli a memoria: li trovate riassunti nella <a href="../kit-terminologia.html" style="color:var(--accent)">scheda del kit</a>. Per il metodo di lavoro, seguite i cinque passi del caso svolto.</p></div>' +
     '<p>Ora siete pronti per la parte pratica: trovare una statistica reale che avete visto voi, e smontarla con questi strumenti.</p>'
 }
 ];
@@ -238,7 +326,10 @@ function render() {
   const pills = S.map((s, i) =>
     '<button class="nav-pill ' + (i === currentIdx ? 'active' : '') + '" onclick="go(' + i + ')">' + s.nav + '</button>'
   ).join('');
-  document.getElementById('topNav').innerHTML = pills;
+  const nav = document.getElementById('topNav');
+  nav.innerHTML = pills;
+  const active = nav.querySelector('.active');
+  nav.scrollLeft = active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
 
   if (typeof MathJax !== 'undefined') {
     MathJax.typesetPromise([document.getElementById('app')]);
