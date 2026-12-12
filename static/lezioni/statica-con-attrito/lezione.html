@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statica con attrito — Terzo anno</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']],
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --surface-alt: #f5f0e8;
+  --border: #e4ddd4; --border-light: #ece7de;
+  --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760;
+  --accent: #3a6b8c; --accent-light: #e8f0f5;
+  --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
+  --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Georgia',serif; background:var(--bg); color:var(--text);
+  line-height:1.75; font-size:17px; opacity:0; transition:opacity .3s;
+}
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(250,247,242,.96); border-bottom:1px solid var(--border-light);
+  height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
+}
+.topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; white-space:nowrap; }
+.topbar-nav { display:flex; gap:2px; overflow-x:auto; flex:1; align-items:center; }
+.nav-pill {
+  background:none; border:none; font-family:'JetBrains Mono',monospace;
+  font-size:.78rem; color:var(--text-dim); padding:6px 11px;
+  cursor:pointer; white-space:nowrap; transition:all .2s; border-bottom:2px solid transparent;
+}
+.nav-pill:hover { color:var(--text); }
+.nav-pill.active { color:var(--accent); font-weight:600; border-bottom:2px solid var(--accent); }
+.nav-group {
+  font-family:'Fira Code',monospace; font-size:.62rem; color:var(--text-dim);
+  padding:0 8px; letter-spacing:1px; border-left:1px solid var(--border); margin-left:4px;
+  white-space:nowrap;
+}
+.nav-group:first-child { border-left:none; margin-left:0; }
+.topbar-home {
+  font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+  color:var(--text-dim); text-decoration:none; white-space:nowrap;
+}
+.topbar-home:hover { color:var(--accent); }
+.container { max-width:780px; margin:0 auto; padding:84px clamp(20px,5vw,48px) 60px; }
+.section { display:none; animation:appear .4s ease; }
+.section.active { display:block; }
+@keyframes appear { from { opacity:0; transform:translateY(14px); } to { opacity:1; } }
+.hero { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--border-light); }
+.part-label { font-family:'Fira Code',monospace; font-size:.68rem; text-transform:uppercase; color:var(--purple); letter-spacing:1.5px; margin-bottom:6px; font-weight:600; }
+.hero-tag { font-family:'Fira Code',monospace; font-size:.73rem; text-transform:uppercase; color:var(--accent); letter-spacing:1px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:2.1rem; font-weight:800; margin:8px 0; }
+.hero h1 em { font-style:italic; color:var(--accent); }
+.cb { background:var(--surface-alt); padding:16px 0 16px 18px; margin:18px 0; border-left:3px solid var(--accent); }
+.cb-label { font-family:'Fira Code',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px; font-weight:600; color:var(--accent); }
+.cb.tip { border-left-color:var(--blue); } .cb.tip .cb-label { color:var(--blue); }
+.cb.warn { border-left-color:var(--gold); } .cb.warn .cb-label { color:var(--gold); }
+.cb.danger { border-left-color:var(--danger); } .cb.danger .cb-label { color:var(--danger); }
+.cb.success { border-left-color:var(--green); } .cb.success .cb-label { color:var(--green); }
+.cb.purple { border-left-color:var(--purple); } .cb.purple .cb-label { color:var(--purple); }
+.math-block { background:rgba(0,0,0,.02); padding:12px 16px; margin:10px 0; overflow-x:auto; }
+.math-block.hero-formula { background:var(--surface-alt); text-align:center; }
+.math-block.result { border-left:2px solid var(--green); background:rgba(74,124,89,.04); }
+p { margin:6px 0; }
+ul, ol { margin:8px 0 8px 20px; }
+li { margin:4px 0; }
+strong { font-weight:600; }
+h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem; }
+.dim { color:var(--text-dim); }
+.accordion { margin:16px 0; }
+.acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
+.acc-item:last-child { border-bottom:none; }
+.acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
+.acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
+.acc-item.open .acc-arrow { transform:rotate(180deg); }
+.acc-body { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.acc-item.open .acc-body { max-height:8000px; }
+.acc-inner { padding:4px 0 16px 36px; }
+.ct { width:100%; border-collapse:collapse; margin:14px 0; font-size:.87rem; }
+.ct th { text-align:left; padding:10px 12px; font-weight:600; color:var(--accent); border-bottom:1px solid var(--border-light); font-size:.72rem; letter-spacing:.5px; text-transform:uppercase; font-family:'Fira Code',monospace; }
+.ct td { padding:9px 12px; border-bottom:1px solid var(--border-light); vertical-align:top; }
+.ct tr:last-child td { border-bottom:none; }
+.bottom-nav { display:flex; justify-content:space-between; margin-top:52px; padding-top:26px; border-top:1px solid var(--border-light); }
+.bb { font-family:'JetBrains Mono',monospace; font-size:.85rem; background:none; border:none; color:var(--text); cursor:pointer; }
+.bb:hover { color:var(--accent); text-decoration:underline; }
+.bb:disabled { opacity:.35; cursor:not-allowed; }
+.page-info { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--text-dim); }
+mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.fig { margin:22px 0; text-align:center; }
+.fig .fig-box { background:#fff; border:1px solid var(--border-light); border-radius:var(--radius); padding:14px 10px; }
+.fig img { max-width:100%; height:auto; display:inline-block; }
+.fig-row { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-end; }
+.fig-row .fig-item { flex:1 1 220px; text-align:center; }
+.fig-item .sub { font-size:.85rem; margin-top:6px; }
+.fig figcaption { text-align:left; font-size:.85rem; line-height:1.55; color:var(--text-mid); margin-top:8px; }
+.fig figcaption b { font-family:'Fira Code',monospace; font-size:.68rem; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin-right:6px; font-weight:600; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-family:'JetBrains Mono',monospace; font-size:.78rem; margin:10px 0 4px; }
+.legend span::before { content:"■ "; }
+.ex-fig { margin:10px 0 4px; text-align:center; }
+.ex-fig img { max-width:100%; height:auto; }
+.quote { border-left:2px solid var(--border); padding:2px 0 2px 14px; margin:12px 0; font-style:italic; color:var(--text-mid); }
+@media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.6rem; } .acc-inner { padding:4px 0 16px 14px; } .ct { font-size:.8rem; } }
+@media print {
+  .topbar, .bottom-nav { display:none !important; }
+  .container { padding:20px 24px; max-width:100%; }
+  .section { display:block !important; page-break-after: always; }
+  .section:last-child { page-break-after: auto; }
+  .acc-body { max-height:none !important; }
+  .acc-arrow { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Terzo anno · Statica</div>
+  <div class="topbar-nav" id="topNav"></div>
+  <a href="/lezioni/statica-con-attrito/statica-con-attrito.pdf" class="topbar-home" target="_blank">PDF ↓</a>
+  <a href="/" class="topbar-home">← home</a>
+</div>
+<div class="container" id="app"></div>
+
+<script>
+const BASE = '/lezioni/statica-con-attrito/';
+
+function acc(items) {
+  return '<div class="accordion">' + items.map((it, i) =>
+    '<div class="acc-item">' +
+      '<div class="acc-header" onclick="toggleAcc(this)">' +
+        '<div class="acc-num">' + (i + 1) + '</div>' +
+        '<div class="acc-title">' + it.t + '</div>' +
+        '<svg class="acc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '</div>' +
+      '<div class="acc-body"><div class="acc-inner">' + it.h + '</div></div>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function toggleAcc(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+  if (item.classList.contains('open') && typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([item]);
+  }
+}
+
+function fig(name, alt, n, cap) {
+  return '<figure class="fig"><div class="fig-box"><img src="' + BASE + 'fig-' + name + '.svg" alt="' + alt + '"></div>' +
+    '<figcaption><b>Figura ' + n + '</b>' + cap + '</figcaption></figure>';
+}
+
+function exfig(name, alt) {
+  return '<div class="ex-fig"><img src="' + BASE + 'fig-' + name + '.svg" alt="' + alt + '"></div>';
+}
+
+const S = [
+
+{
+  part: "Parte I — Il metodo",
+  tag: "LO STESSO PROBLEMA, TRAVESTITO",
+  title: "Perché serve un <em>metodo</em>",
+  nav: "Perché un metodo",
+  body: String.raw`
+    <p>Una lezione breve per i problemi in cui qualcosa <strong>sta fermo</strong> (o sta per muoversi): piani inclinati, molle, funi e carrucole, attrito statico.</p>
+    <div class="cb"><div class="cb-label">Uno solo, sotto mentite spoglie</div>
+      <p>Questi problemi sembrano tutti diversi (un carrello su una rampa, una cassa tirata da una molla, due blocchi uniti da una fune), ma sono lo <strong>stesso problema</strong> travestito. Chi lo riconosce non ha bisogno di ricordare formule: ha bisogno di ripetere sempre gli stessi cinque passi.</p>
+    </div>
+    <div class="cb tip"><div class="cb-label">Un'abitudine da prendere subito</div>
+      <p>Prima di scrivere qualsiasi equazione, chiediti: il corpo sta fermo, sta per muoversi, o può stare fermo in un intervallo di casi? La risposta decide che cosa scrivere (lo vedremo nella sezione <em>Sta per muoversi</em>).</p>
+    </div>
+    <div class="cb"><div class="cb-label">Convenzione dei colori nei disegni</div>
+      <div class="legend">
+        <span style="color:#1a1a1a">peso</span>
+        <span style="color:#2f6690">normale</span>
+        <span style="color:#d4583f">attrito</span>
+        <span style="color:#2e7d4f">tensione</span>
+        <span style="color:#7b4b94">molla / forza applicata</span>
+      </div>
+    </div>`
+},
+
+{
+  part: "Parte I — Il metodo",
+  tag: "CINQUE PASSI, SEMPRE GLI STESSI",
+  title: "I cinque <em>passi</em>",
+  nav: "I cinque passi",
+  body: String.raw`
+    <div class="cb"><div class="cb-label">Il metodo</div>
+      <ol>
+        <li><strong>Disegna</strong> il corpo da solo (diagramma di corpo libero) e scegli <em>un</em> sistema di assi.</li>
+        <li><strong>Elenca le forze</strong> sul corpo: peso, normale, attrito, tensione, forza elastica, forza applicata.</li>
+        <li><strong>Scomponi</strong> lungo gli assi. Sul piano inclinato conviene ruotarli: un asse <strong>parallelo</strong> al piano, uno <strong>perpendicolare</strong>.</li>
+        <li><strong>Scrivi l'equilibrio</strong>: la somma delle forze lungo ogni asse è zero.</li>
+        <li><strong>Inserisci l'attrito per ultimo</strong>, e solo come disuguaglianza (vedi sotto).</li>
+      </ol>
+    </div>` +
+    fig('dcl', 'Diagramma di corpo libero di un corpo su un piano inclinato, con assi x parallelo e y perpendicolare al piano', 1, 'Il passo 1. Il corpo si stacca dalla situazione e si disegna da solo, con tutte le forze che agiscono <em>su di lui</em>. Gli assi \\(x\\) e \\(y\\) sono ruotati: \\(x\\) parallelo al piano, \\(y\\) perpendicolare. Così normale e attrito stanno già sugli assi e si scompone solo il peso.')
+},
+
+{
+  part: "Parte II — Le cose da sapere a memoria",
+  tag: "TRIGONOMETRIA E FORZE PERPENDICOLARI",
+  title: "Piano inclinato e <em>normale</em>",
+  nav: "Piano inclinato e normale",
+  body: String.raw`
+    <h3>Piano inclinato di angolo \(\theta\)</h3>
+    <p>Il peso \(mg\) si scompone in</p>
+    <div class="math-block hero-formula">\[ P_{\parallel} = mg\sin\theta \qquad\qquad P_{\perp} = mg\cos\theta \]</div>
+    <p>La Figura 2 mostra perché compare proprio \(\theta\): il peso è verticale, \(P_{\perp}\) è perpendicolare al piano; i due lati formano lo stesso angolo che il piano forma con l'orizzontale (angoli con i lati rispettivamente perpendicolari).</p>` +
+    fig('scomposizione', 'Scomposizione del peso sul piano inclinato nelle componenti parallela e perpendicolare', 2, 'Scomposizione del peso. La componente \\(P_{\\parallel}\\) tende a far scivolare il corpo lungo il piano; la componente \\(P_{\\perp}\\) lo preme contro il piano ed è bilanciata dalla normale. Il rettangolo tratteggiato verifica che \\(P_{\\parallel} + P_{\\perp} = P\\) (somma vettoriale).') +
+    String.raw`
+    <h3>Normale</h3>
+    <p>Non è sempre \(mg\). È quello che serve perché <em>non</em> ci sia moto perpendicolare al piano. Sul piano inclinato \(N = mg\cos\theta\). Se una molla o una fune tira verso l'alto con una componente verticale, \(N\) <strong>diminuisce</strong>:</p>
+    <div class="math-block hero-formula">\[ N = mg - F\sin\alpha \]</div>` +
+    fig('normale', 'Due casi: la normale bilancia tutto il peso (a), oppure meno del peso perché una molla inclinata solleva la cassa (b)', 3, 'La normale si adatta. In (a) bilancia tutto il peso. In (b) la molla solleva in parte la cassa con la componente \\(F\\sin\\alpha\\), e al piano resta da sostenere solo \\(mg - F\\sin\\alpha\\). Le frecce sono in scala con i dati dell\'esercizio 2.') +
+    acc([
+      { t: "Verifica rapida — i due casi limite", h: String.raw`<p>Controlla la scomposizione con due angoli noti. Per \(\theta = 0°\) (piano orizzontale): \(P_{\parallel} = 0\) e \(N = mg\), come ci si aspetta. Per \(\theta = 90°\) (parete): \(P_{\perp} = 0\), cioè nessuna normale, e il peso scorre tutto lungo la parete. Se la tua formula non rispetta questi due casi, seno e coseno sono scambiati.</p>` }
+    ])
+},
+
+{
+  part: "Parte II — Le cose da sapere a memoria",
+  tag: "UN MASSIMO, NON UN VALORE FISSO",
+  title: "Attrito statico e <em>molla</em>",
+  nav: "Attrito statico e molla",
+  body: String.raw`
+    <h3>Attrito statico</h3>
+    <p>Non vale sempre \(\mu_s N\). Quel valore è un <strong>massimo</strong>:</p>
+    <div class="math-block hero-formula">\[ F_a \le \mu_s N \]</div>
+    <p>L'attrito statico si adatta: è grande quanto serve per tenere fermo il corpo, fino al limite \(\mu_s N\). Oltre, il corpo si muove.</p>` +
+    fig('attrito', 'Grafico dell\'attrito in funzione della forza applicata: retta a 45 gradi fino al limite mu_s N, poi il corpo si muove', 4, 'Attrito in funzione della forza che tenta di muovere il corpo. Finché il corpo è fermo l\'attrito è uguale e opposto alla forza applicata (retta a 45°); il punto pieno è la situazione "sta per muoversi", l\'unica in cui si scrive \\(F_a = \\mu_s N\\). Superato il limite il corpo parte e l\'attrito diventa dinamico, di solito un po\' minore: questo appartiene alla dinamica.') +
+    String.raw`
+    <div class="cb warn"><div class="cb-label">L'errore più frequente</div>
+      <p>Scrivere \(F_a = \mu_s N\) sempre, anche quando il corpo è fermo e non al limite. Se il corpo è fermo, l'attrito è quello che serve per equilibrare le altre forze, e basta che non superi \(\mu_s N\).</p>
+    </div>
+    <h3>Molla</h3>
+    <p>\(F = k\,\Delta x\), diretta verso la posizione di riposo. Due molle affiancate (in parallelo) hanno lo stesso \(\Delta x\) e le forze si sommano.</p>`
+},
+
+{
+  part: "Parte II — Le cose da sapere a memoria",
+  tag: "LE PAROLE DEL TESTO DICONO COSA SCRIVERE",
+  title: "La frase che cambia tutto: <em>\"sta per muoversi\"</em>",
+  nav: "Sta per muoversi",
+  body: String.raw`
+    <p>Le parole del testo dicono quale caso studiare.</p>
+    <table class="ct">
+      <tr><th>Il testo dice</th><th>Significa</th><th>Cosa scrivere</th></tr>
+      <tr><td>"rimane in equilibrio"</td><td>tutto è fermo</td><td>\(F_a \le \mu_s N\) è soddisfatta?</td></tr>
+      <tr><td>"sta per scivolare", "inizia a muoversi"</td><td>siamo <strong>al limite</strong></td><td>\(F_a = \mu_s N\)</td></tr>
+      <tr><td>"valore minimo / massimo di..."</td><td>due casi limite</td><td>si scrivono entrambi</td></tr>
+      <tr><td>"intervallo di valori"</td><td>il corpo può essere tirato da una parte o dall'altra</td><td><strong>due</strong> equazioni, con l'attrito che cambia verso</td></tr>
+    </table>
+    <p class="dim" style="font-size:.85rem">Tabella 1. Dalla frase del testo all'equazione.</p>
+    <div class="cb warn"><div class="cb-label">Regola dell'attrito</div>
+      <p>Si oppone sempre al moto <em>che ci sarebbe senza di lui</em>. Se il corpo tende a scendere, l'attrito punta verso l'alto del piano; se tende a salire, verso il basso.</p>
+    </div>`
+},
+
+{
+  part: "Parte III — Alla prova",
+  tag: "IL PROBLEMA \"PIÙ DIFFICILE\", PASSO PER PASSO",
+  title: "Un esempio <em>guidato</em>",
+  nav: "Esempio guidato",
+  body: String.raw`
+    <div class="quote">Il blocco A (\(m_A = 4{,}0\ \text{kg}\)) è su un piano inclinato di \(\theta = 35°\), con \(\mu_s = 0{,}20\). È collegato con una fune e una carrucola ideale al blocco B, appeso. Trova l'intervallo di \(m_B\) per cui il sistema resta in equilibrio.</div>` +
+    fig('esempio', 'Blocco A su un piano inclinato collegato con una fune e una carrucola al blocco B appeso', 5, 'La situazione dell\'esempio. La fune è parallela al piano e la tensione è la stessa ai due capi.') +
+    String.raw`
+    <p><strong>Passi 1-2.</strong> Sul blocco A: peso, normale, tensione \(T\) (lungo il piano, verso l'alto), attrito. Sul blocco B: peso \(m_B g\) e tensione \(T\). In equilibrio \(T = m_B g\).</p>
+    <p><strong>Passo 3.</strong> Lungo il piano agiscono \(P_{\parallel} = m_A g\sin\theta\) e \(T\). Perpendicolarmente:</p>
+    <div class="math-block">\[ N = m_A g\cos\theta \approx 32{,}1\ \text{N} \qquad\qquad F_{a,\max} = \mu_s N \approx 6{,}4\ \text{N} \]</div>
+    <p><strong>Passi 4-5. Due casi limite.</strong> La Figura 6 mostra i due diagrammi di corpo libero di A, disegnati in scala: cambia solo la tensione e il verso dell'attrito.</p>
+    <figure class="fig"><div class="fig-box"><div class="fig-row">
+      <div class="fig-item"><img src="${BASE}fig-caso1.svg" alt="Diagramma di corpo libero di A nel caso in cui sta per scendere"><div class="sub"><strong>Caso 1:</strong> A sta per scendere</div></div>
+      <div class="fig-item"><img src="${BASE}fig-caso2.svg" alt="Diagramma di corpo libero di A nel caso in cui sta per salire"><div class="sub"><strong>Caso 2:</strong> A sta per salire</div></div>
+    </div></div>
+    <figcaption><b>Figura 6</b>Il verso dell'attrito dipende dalla <em>tendenza</em> al moto (freccia grigia). Nel caso 1 la fune non basta a trattenere A, e l'attrito aiuta la tensione; nel caso 2 la fune tira troppo, e l'attrito si oppone. La componente tratteggiata \(P_{\parallel}\) è quella del peso lungo il piano.</figcaption></figure>` +
+    String.raw`
+    <p><em>Caso 1: A sta per scendere.</em> B è leggero, \(T\) è piccola. L'attrito punta verso l'alto:</p>
+    <div class="math-block">\[ T + F_{a,\max} = m_A g\sin\theta \quad\Rightarrow\quad m_B = m_A(\sin\theta - \mu_s\cos\theta) \approx 1{,}64\ \text{kg} \]</div>
+    <p><em>Caso 2: A sta per salire.</em> B è pesante. L'attrito punta verso il basso:</p>
+    <div class="math-block">\[ T = m_A g\sin\theta + F_{a,\max} \quad\Rightarrow\quad m_B = m_A(\sin\theta + \mu_s\cos\theta) \approx 2{,}95\ \text{kg} \]</div>
+    <div class="cb success"><div class="cb-label">Risposta</div>
+      <div class="math-block result">\[ 1{,}64\ \text{kg} \le m_B \le 2{,}95\ \text{kg} \]</div>
+    </div>` +
+    fig('intervallo', 'Retta dei valori di m_B compatibili con l\'equilibrio, tra 1,64 kg e 2,95 kg', 7, 'I valori di \\(m_B\\) compatibili con l\'equilibrio. Gli estremi sono i due casi limite, e sono inclusi: al limite il blocco è ancora fermo.') +
+    String.raw`
+    <p><strong>Controllo.</strong> Se \(\mu_s = 0\) i due valori coincidono in \(m_A\sin\theta\): ha senso, perché senza attrito c'è un solo valore di equilibrio. L'attrito apre l'intervallo (Figura 8).</p>` +
+    fig('ventaglio', 'Rapporto m_B su m_A di equilibrio in funzione di mu_s: due rette che si aprono a ventaglio', 8, 'Il rapporto \\(m_B / m_A\\) di equilibrio in funzione di \\(\\mu_s\\), per \\(\\theta = 35°\\). Le due rette \\(\\sin\\theta \\pm \\mu_s\\cos\\theta\\) partono dallo stesso punto e si aprono a ventaglio. Quando \\(\\mu_s \\ge \\tan\\theta\\) la retta inferiore tocca lo zero: l\'attrito da solo basta a tenere fermo A (è il caso dell\'esercizio 1).')
+},
+
+{
+  part: "Parte III — Alla prova",
+  tag: "DOVE SI SBAGLIA DI SOLITO",
+  title: "Gli errori più comuni, e la <em>sintesi</em>",
+  nav: "Errori e sintesi",
+  body: String.raw`
+    <div class="cb danger"><div class="cb-label">Gli errori più comuni</div>
+      <ul>
+        <li>Scrivere \(F_a = \mu_s N\) sempre, anche quando il corpo è fermo e non al limite.</li>
+        <li>Usare \(N = mg\) sul piano inclinato, o quando c'è una molla inclinata.</li>
+        <li>Mettere l'attrito dalla parte sbagliata (non chiedersi dove <em>tenderebbe</em> a muoversi il corpo).</li>
+        <li>Dimenticare che in un sistema di due corpi la tensione è la <strong>stessa</strong> ai due capi (fune ideale, carrucola ideale).</li>
+        <li>Mescolare unità (\(\Delta x\) in cm con \(k\) in N/m).</li>
+      </ul>
+    </div>
+    <div class="cb success"><div class="cb-label">In sintesi</div>
+      <p>Disegna, elenca, scomponi, equilibra, e <strong>l'attrito per ultimo e come disuguaglianza</strong>. La frase del testo ("sta per muoversi", "intervallo") decide se scrivere \(=\) o \(\le\), e quante equazioni servono.</p>
+    </div>`
+},
+
+{
+  part: "Parte III — Alla prova",
+  tag: "SEI PROBLEMI, DAL PIÙ FACILE AL PIÙ DIFFICILE",
+  title: "Gli <em>esercizi</em>",
+  nav: "Esercizi",
+  body: String.raw`
+    <p>Svolgi con i cinque passi. Per ognuno, prima scrivi <strong>che cosa dice il testo</strong> (equilibrio? limite? intervallo?), poi apri la soluzione per confrontare. Usa \(g = 9{,}8\ \text{m/s}^2\).</p>` +
+    acc([
+      { t: "Esercizio 1 — Carrello su rampa", h:
+        String.raw`<p>\(m = 5{,}0\ \text{kg}\), \(\theta = 15°\). Trova il valore massimo di \(\mu_s\) affinché scivoli giù spontaneamente.</p>` +
+        exfig('ex1', 'Carrello su una rampa inclinata di 15 gradi') +
+        String.raw`<div class="cb success"><div class="cb-label">Soluzione</div><p>\(\mu_s \lt \tan 15° \approx 0{,}27\) (la massa non serve).</p></div>` },
+      { t: "Esercizio 2 — Cassa e molla", h:
+        String.raw`<p>\(m = 12{,}0\ \text{kg}\) su un piano orizzontale, \(\mu_s = 0{,}50\). Una molla (\(k = 600\ \text{N/m}\), allungata di \(0{,}15\ \text{m}\), inclinata di \(30°\)) la tira. Calcola \(N\) e verifica se la cassa resta in equilibrio.</p>` +
+        exfig('ex2', 'Cassa su un piano orizzontale tirata da una molla inclinata di 30 gradi') +
+        String.raw`<div class="cb success"><div class="cb-label">Soluzione</div><p>\(F = 90\ \text{N}\), \(N = mg - F\sin 30° \approx 72{,}6\ \text{N}\), \(F_{a,\max} \approx 36{,}3\ \text{N}\). La componente orizzontale è \(F\cos 30° \approx 77{,}9\ \text{N}\): <strong>la cassa si muove</strong>.</p></div>` },
+      { t: "Esercizio 3 — Spingere in salita", h:
+        String.raw`<p>\(m = 50\ \text{kg}\) su una rampa di \(20°\), \(\mu_s = 0{,}30\). Calcola \(F_{a,\max}\) e la forza minima parallela alla rampa per farlo salire.</p>` +
+        exfig('ex3', 'Corpo su una rampa di 20 gradi spinto verso l\'alto') +
+        String.raw`<div class="cb success"><div class="cb-label">Soluzione</div><p>\(N \approx 460{,}5\ \text{N}\), \(F_{a,\max} \approx 138\ \text{N}\); \(F_{\min} = mg\sin\theta + F_{a,\max} \approx 306\ \text{N}\).</p></div>` },
+      { t: "Esercizio 4 — Insegna e molle in parallelo", h:
+        String.raw`<p>\(k_A = 600\ \text{N/m}\), \(k_B = 900\ \text{N/m}\), \(\Delta x = 4{,}0\ \text{cm}\). Trova \(F_A\), \(F_B\), il peso e la massa.</p>` +
+        exfig('ex4', 'Insegna appesa a due molle in parallelo') +
+        String.raw`<div class="cb success"><div class="cb-label">Soluzione</div><p>\(F_A = 24\ \text{N}\), \(F_B = 36\ \text{N}\), \(P = 60\ \text{N}\), \(m \approx 6{,}1\ \text{kg}\).</p></div>` },
+      { t: "Esercizio 5 — Due piani inclinati", h:
+        String.raw`<p>\(m_1 = 5{,}0\ \text{kg}\) a \(30°\), \(m_2\) a \(60°\), senza attrito. Trova \(m_2\) e la tensione.</p>` +
+        exfig('ex5', 'Due blocchi su due piani inclinati collegati da una fune su una carrucola') +
+        String.raw`<div class="cb success"><div class="cb-label">Soluzione</div><p>\(m_2 = m_1\sin 30° / \sin 60° \approx 2{,}9\ \text{kg}\); \(T = m_1 g\sin 30° = 24{,}5\ \text{N}\).</p></div>` },
+      { t: "Esercizio 6 — Il più difficile", h:
+        String.raw`<p>Il problema dell'esempio guidato (Figura 5), con altri dati: \(m_A = 6{,}0\ \text{kg}\), \(\theta = 25°\), \(\mu_s = 0{,}30\).</p>
+        <div class="cb success"><div class="cb-label">Soluzione</div><p>\(m_B = m_A(\sin\theta \mp \mu_s\cos\theta)\): da \(\approx 0{,}90\ \text{kg}\) a \(\approx 4{,}17\ \text{kg}\).</p></div>` }
+    ])
+}
+
+];
+
+let currentIdx = 0;
+
+function render() {
+  const s = S[currentIdx];
+  const html = '<div class="hero">' +
+    '<div class="part-label">' + s.part + '</div>' +
+    '<div class="hero-tag">' + s.tag + '</div>' +
+    '<h1>' + s.title + '</h1></div>' +
+    '<div class="section-body">' + s.body + '</div>' +
+    '<div class="bottom-nav">' +
+    '<button class="bb" onclick="prev()" ' + (currentIdx === 0 ? 'disabled' : '') + '>← Indietro</button>' +
+    '<div class="page-info">' + (currentIdx + 1) + ' / ' + S.length + '</div>' +
+    '<button class="bb" onclick="next()" ' + (currentIdx === S.length - 1 ? 'disabled' : '') + '>Avanti →</button>' +
+    '</div>';
+
+  document.getElementById('app').innerHTML = html;
+
+  let pills = '';
+  let lastPart = null;
+  S.forEach((sec, i) => {
+    if (sec.part !== lastPart) {
+      const m = sec.part.match(/Parte\s+(\S+)/);
+      pills += '<span class="nav-group">' + (m ? m[1] : '') + '</span>';
+      lastPart = sec.part;
+    }
+    pills += '<button class="nav-pill ' + (i === currentIdx ? 'active' : '') + '" onclick="go(' + i + ')">' + sec.nav + '</button>';
+  });
+  document.getElementById('topNav').innerHTML = pills;
+
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+function prev() { if (currentIdx > 0) { currentIdx--; render(); window.scrollTo(0, 0); } }
+function next() { if (currentIdx < S.length - 1) { currentIdx++; render(); window.scrollTo(0, 0); } }
+function go(i) { currentIdx = i; render(); window.scrollTo(0, 0); }
+
+function renderAll() {
+  document.querySelector('.topbar').style.display = 'none';
+  const html = S.map(s =>
+    '<div class="section active">' +
+      '<div class="hero">' +
+        '<div class="part-label">' + s.part + '</div>' +
+        '<div class="hero-tag">' + s.tag + '</div>' +
+        '<h1>' + s.title + '</h1></div>' +
+      '<div class="section-body">' + s.body + '</div>' +
+    '</div>'
+  ).join('');
+  document.getElementById('app').innerHTML = html;
+  document.querySelectorAll('.acc-item').forEach(el => el.classList.add('open'));
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+if (new URLSearchParams(location.search).get('print') === '1') {
+  renderAll();
+} else {
+  render();
+}
+</script>
+<script data-goatcounter="https://mathofthings.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
