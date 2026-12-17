@@ -216,13 +216,22 @@ slides:
   </aside>
 </section>
 
-<section>
+<section id="caffe-live">
   <div id="particles-ef-content9" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
   <p class="mot-kicker">1961, MIT, un pomeriggio noioso</p>
-  <h2>Edward Lorenz e la <em>scorciatoia fatale</em></h2>
-  <p class="mot-def fragment">Lorenz sta rifacendo una simulazione meteo già girata. Per risparmiare tempo digita <b>0.506</b> invece di <b>0.506127</b>: pensa che 3 decimali in meno non cambino nulla.</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Va a farsi un caffè. Un'ora dopo torna e il "meteo" del suo computer è impazzito.</p>
+  <h2 style="font-size: 1.25em; margin-bottom: 0;">Edward Lorenz e la <em>scorciatoia fatale</em></h2>
+  <canvas id="caffe-canvas" style="display: block; width: 84%; margin: 0.2rem auto 0;"></canvas>
+  <p class="fragment mot-def" id="caffe-1" style="font-size: 0.6em; margin: 0.35rem auto;">Lorenz rifà una simulazione meteo, ma digita <b>0.506</b> invece di <b>0.506127</b>.</p>
+  <p class="fragment" style="font-size: 0.6em; margin: 0.35rem auto;">Secondo voi le due previsioni resteranno insieme?</p>
+  <p class="fragment mot-joke" id="caffe-2" style="font-size: 0.6em; margin: 0.35rem auto;">Va a farsi un caffè. Quando torna, il "meteo" del suo computer è impazzito.</p>
+  <p class="fragment" style="font-size: 0.6em; margin: 0.35rem auto;">Nessun errore di calcolo: è una proprietà <em>delle equazioni stesse</em>.</p>
   <aside class="notes">
+    <ul>
+      <li>Al primo clic partono le due curve, sovrapposte. Al secondo fai scommettere il pubblico. Al terzo si separano.</li>
+      <li>Il grafico usa il modello di Lorenz a 3 equazioni (1963), non quello a 12 del 1961: illustra lo stesso fenomeno, non è la sua stampa originale.</li>
+      <li>La frase sul demone di Laplace: la prima vittima della scoperta è la fiducia di Lorenz nel demone, la seconda quella dei meteorologi.</li>
+    </ul>
+
     <ol>
       <li>La macchina è un Royal McBee LGP-30, lentissimo per gli standard odierni.</li>
       <li>Lorenz studia un modello semplificato di convezione atmosferica (12 equazioni).</li>
@@ -235,18 +244,7 @@ slides:
     <ul>
       <li>Pausa comica: "e no, non aveva sbagliato lui i calcoli. Aveva scoperto il caos".</li>
     </ul>
-  </aside>
-</section>
-
-<section>
-  <div id="particles-ef-content10" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <!-- SFONDO SUGGERITO: nessuno, qui probabilmente meglio uno screenshot/grafico live delle due curve che divergono -->
-  <p class="mot-kicker">stesso punto di partenza, futuro diverso</p>
-  <h2>La sensibilità alle <em>condizioni iniziali</em></h2>
-  <p class="mot-def fragment">Due simulazioni, quasi identiche all'inizio (differenza: 1 su 10.000). Dopo poche settimane simulate, sono <b>completamente diverse</b>.</p>
-  <p class="fragment" style="margin-top: 1.5rem;">Non è un errore del computer. Non è nemmeno un errore di Lorenz. È una proprietà <em>delle equazioni stesse</em>.</p>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">La prima vittima di questa scoperta è la fiducia di Lorenz nel demone di Laplace &mdash; e la seconda, qualche anno dopo, è quella di tutti i meteorologi del mondo.</p>
-  <aside class="notes">
+  
     <ul>
       <li>Concetto centrale della serata: scandirlo bene.</li>
       <li>La differenza tra le due traiettorie non resta piccola: cresce esponenzialmente nel tempo (base dell'"esponente di Lyapunov positivo").</li>
@@ -254,7 +252,7 @@ slides:
       <li>Il problema: "quasi identici" non è mai "identici", e in questi sistemi un errore minimo nella misura di partenza esplode.</li>
       <li>Frase che regge il resto della conferenza: "il caos non è assenza di leggi, è un eccesso di sensibilità alle leggi che già conosciamo".</li>
     </ul>
-  </aside>
+    </aside>
 </section>
 
 <section>
@@ -493,17 +491,14 @@ slides:
 </section>
 
 <section id="mandelbrot-live">
-  <div id="particles-ef-content26" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
-  <p class="mot-kicker">la firma visiva del caos</p>
-  <h2><em>Frattali</em>: infinito dentro il finito</h2>
-  <div style="display: flex; align-items: center; gap: 1.5rem; margin-top: 0.4rem;">
-    <div style="flex: 1; text-align: left; font-size: 0.8em;">
-      <p class="mot-def fragment">Il set di Mandelbrot: un'equazione di 7 caratteri, $z_{n+1} = z_n^2 + c$, generatrice di un contorno che, per quanto tu zoomi, <b>non smette mai</b> di rivelare nuovi dettagli.</p>
-      <p class="fragment" style="margin-top: 1rem; font-size: 0.75em;">Gli attrattori strani (come quello di Lorenz visto prima) sono frattali. Il confine tra "ordinato" e "caotico", in moltissimi sistemi, ha proprio questa struttura infinitamente dettagliata.</p>
-      <p class="fragment mot-joke" style="margin-top: 1rem;">È l'unico oggetto matematico che, più lo guardi da vicino, più ti fa sentire piccolo. Complimenti a $z_{n+1} = z_n^2 + c$, la formula più economica e più inquietante della matematica.</p>
-    </div>
-    <canvas id="mandelbrot-canvas" style="flex: none; width: 380px; height: 380px;"></canvas>
+  <div id="mandelbrot-testo">
+    <p class="mot-kicker">la firma visiva del caos</p>
+    <h2><em>Frattali</em>: infinito dentro il finito</h2>
+    <p class="mot-def fragment">Il set di Mandelbrot: $z_{n+1} = z_n^2 + c$. Per quanto tu zoomi, il suo contorno <b>non smette mai</b> di rivelare nuovi dettagli.</p>
+    <p class="fragment" style="font-size: 0.75em;">Anche l'attrattore di Lorenz è un frattale: il confine tra ordine e caos ha spesso questa struttura.</p>
+    <p class="fragment mot-joke">La formula più economica e più inquietante della matematica.</p>
   </div>
+  <span class="fragment" id="mandelbrot-immersione"></span>
   <aside class="notes">
     <ul>
       <li>Il set di Mandelbrot (Benoît Mandelbrot, 1980) nasce da un'iterazione semplicissima nel piano complesso.</li>
@@ -514,7 +509,7 @@ slides:
       <li>Si colora il punto c: nero se la sequenza resta limitata (appartiene al set), altrimenti si disegnano le curve di livello della velocità con cui diverge (le linee del disegno).</li>
     </ol>
     <ul>
-      <li>L'immagine è calcolata dal vivo sulla scheda grafica e fa uno zoom continuo verso la "valle dei cavallucci marini" (circa 7000 volte), poi torna indietro. Più in là la precisione dei numeri a 32 bit non basta.</li>
+      <li>Ultimo clic: il testo sparisce e il frattale diventa nitido a tutto schermo (freccia indietro per tornare). L'immagine è calcolata dal vivo sulla scheda grafica e fa uno zoom continuo verso la "valle dei cavallucci marini" (circa 7000 volte), poi torna indietro. Più in là la precisione dei numeri a 32 bit non basta.</li>
       <li>Proprietà sorprendente: autosimilarità a tutte le scale. Zoomando sul bordo si trovano infinite repliche in miniatura della forma principale, mai identiche ma sempre riconoscibili.</li>
       <li>Collegamento con Lorenz (Atto II): anche l'attrattore è un frattale (dimensione non intera, circa 2.06), ed è questa struttura a far restare le traiettorie in una regione finita senza ripetersi mai.</li>
       <li>Se c'è tempo, gancio filosofico: i confini tra ordine e caos tendono ad avere questa granularità infinita. Coste, nuvole, vasi sanguigni, fulmini sono esempi di geometria frattale "naturale".</li>
@@ -548,11 +543,28 @@ slides:
   </aside>
 </section>
 
+<section id="gatto-live">
+  <p class="mot-kicker">rimescolare senza perdere nulla</p>
+  <h2>La farfalla che <em>ritorna</em></h2>
+  <canvas id="gatto-canvas" style="display: block; width: 400px; height: 400px; margin: 0.2rem auto;"></canvas>
+  <p id="gatto-passo" class="mono" style="font-size: 0.55em; margin: 0;">passo 0</p>
+  <p class="fragment" id="gatto-1" style="font-size: 0.6em; margin: 0.3rem 0;">Stessa regola a ogni passo: ogni pixel cambia posto. Sembra distrutta.</p>
+  <p class="fragment mot-joke" id="gatto-2" style="font-size: 0.6em; margin: 0.3rem 0;">E se andiamo avanti ancora?</p>
+  <aside class="notes">
+    <ul>
+      <li>Mappa del gatto di Arnold: il pixel (x, y) va in (2x+y, x+y), modulo 521. Nessun pixel si perde, si sposta soltanto.</li>
+      <li>Primo clic: 6 passi, la farfalla diventa rumore. Fermati e chiedi se si può recuperare. Secondo clic: al passo 13 ritorna identica.</li>
+      <li>Onestà: illustra il rimescolamento caotico e reversibile. Non è la crittografia usata davvero: una mappa periodica così si romperebbe subito.</li>
+      <li>Arnold la illustrava con il disegno di un gatto, da cui il nome.</li>
+    </ul>
+  </aside>
+</section>
+
 <section>
   <div id="particles-ef-pqc1" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
   <p class="mot-kicker">la cassaforte ha una data di scadenza</p>
   <h2>Il problema <em>quantistico</em></h2>
-  <ul>
+  <ul class="lista-fitta">
     <li class="fragment">RSA e curve ellittiche reggono perché fattorizzare numeri enormi è, per un computer classico, impraticabile.</li>
     <li class="fragment">1994: Peter Shor mostra che un computer quantistico sufficientemente grande lo farebbe in tempi ragionevoli. Quel computer oggi non esiste.</li>
     <li class="fragment">Dicembre 2026: entra in gioco l'IA. Le aziende di IA di frontiera dichiarano scoperte che toccano la sicurezza di una parte della crittografia in uso.</li>
@@ -575,7 +587,7 @@ slides:
   <div id="particles-ef-pqc2" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
   <p class="mot-kicker">la risposta è già standard</p>
   <h2>Crittografia <em>post-quantistica</em></h2>
-  <ul>
+  <ul class="lista-fitta">
     <li class="fragment">Agosto 2024: il NIST pubblica i primi standard (ML-KEM, ML-DSA, SLH-DSA).</li>
     <li class="fragment">Si basano su problemi difficili anche per i computer quantistici: reticoli in dimensione altissima, funzioni hash.</li>
     <li class="fragment">Gira su computer normali: non serve hardware quantistico per difendersi.</li>
@@ -595,14 +607,13 @@ slides:
   <div id="particles-ef-asteroide" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
   <p class="mot-kicker">l'effetto farfalla, a fin di bene</p>
   <h2>La spinta che <em>cambia il destino</em></h2>
-  <ul>
-    <li class="fragment">26 settembre 2022: la sonda DART della NASA colpisce Dimorphos, piccola luna dell'asteroide Didymos.</li>
-    <li class="fragment">L'orbita di Dimorphos passa da 11 h 55 min a 11 h 23 min: circa 32 minuti di differenza.</li>
-    <li class="fragment">Prima volta che l'umanità modifica il moto di un corpo celeste. Nel 2026 la sonda europea Hera è arrivata sul posto a misurare i risultati da vicino.</li>
-  </ul>
-  <p class="fragment mot-joke" style="margin-top: 1.5rem;">Halley prevedeva le comete. Oggi, se serve, possiamo spostarle: una piccola spinta data con anni di anticipo diventa migliaia di chilometri.</p>
+  <canvas id="dart-canvas" style="display: block; width: 80%; margin: 0 auto;"></canvas>
+  <p class="fragment" id="dart-1" style="font-size: 0.6em; margin: 0.3rem 0;">26 settembre 2022: la sonda DART della NASA colpisce Dimorphos, piccola luna dell'asteroide Didymos.</p>
+  <p class="fragment" style="font-size: 0.6em; margin: 0.3rem 0;">Un giro passa da 11 h 55 min a 11 h 23 min: 32 minuti, che si sommano giro dopo giro.</p>
+  <p class="fragment mot-joke" style="font-size: 0.6em; margin: 0.3rem 0;">Halley prevedeva le comete. Oggi, se serve, possiamo spingere un asteroide.</p>
   <aside class="notes">
     <ul>
+      <li>Animazione: la luna gira già. Spiega che è in orbita, poi primo clic: la sonda la colpisce in corsa. Il cerchio tratteggiato è dove sarebbe la luna senza urto; in circa 5 giorni si ritrova dalla parte opposta. Dimensioni e distanze non in scala, tempi reali. Nel 2026 la sonda europea Hera è arrivata sul posto a misurare i risultati.</li>
       <li>Chiude l'arco con l'Atto I: dalla previsione (Halley) all'intervento.</li>
       <li>Legame col caos: orbite di asteroidi hanno un tempo di Lyapunov finito, quindi la previsione a lungo termine è incerta, ma una correzione piccola e precoce ha effetti enormi.</li>
       <li>Precisione: Dimorphos orbita attorno a Didymos, non attorno al Sole. È una dimostrazione di principio; deviare un asteroide sulla sua orbita eliocentrica è un passo ulteriore.</li>
@@ -1255,106 +1266,515 @@ slides:
 })();
 </script>
 
+<style>
+.reveal .slides ul.lista-fitta li { font-size: 0.75em !important; line-height: 1.35 !important; }
+#mandelbrot-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 1.5s ease; }
+#mandelbrot-bg.velato { opacity: 0.22; transition-duration: 4s; }
+#mandelbrot-bg.pieno { opacity: 1; transition-duration: 12s; }
+#mandelbrot-testo { transition: opacity 4s ease; }
+#mandelbrot-testo.via { opacity: 0; }
+</style>
+
 <script>
 (function () {
   var sec = document.getElementById('mandelbrot-live');
-  var cv = document.getElementById('mandelbrot-canvas');
-  if (!sec || !cv) return;
+  var deck = document.querySelector('.reveal');
+  if (!sec || !deck) return;
+  var testo = document.getElementById('mandelbrot-testo');
+  var finale = document.getElementById('mandelbrot-immersione');
 
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = Math.round(380 * dpr);
-  cv.height = Math.round(380 * dpr);
-  var gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
+  var cv = document.createElement('canvas');
+  cv.id = 'mandelbrot-bg';
+  deck.insertBefore(cv, deck.querySelector('.slides'));
+  var gl = cv.getContext('webgl2', { antialias: false });
   if (!gl) return;
 
   var vs = '#version 300 es\n' +
-    'void main() {\n' +
-    '  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));\n' +
-    '  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);\n' +
-    '}\n';
-
+    'void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }';
   var fs = '#version 300 es\n' +
     'precision highp float;\n' +
-    'uniform vec2 uRes;\n' +
-    'uniform vec2 uCenter;\n' +
-    'uniform float uScale;\n' +
-    'uniform float uMax;\n' +
-    'uniform vec3 uInk;\n' +
-    'uniform vec3 uCoral;\n' +
+    'uniform vec2 uRes, uCenter;\n' +
+    'uniform float uScale, uMax, uTime;\n' +
     'out vec4 o;\n' +
-    'vec4 shade(vec2 frag) {\n' +
-    '  vec2 c = uCenter + (frag - 0.5 * uRes) / uRes.y * uScale;\n' +
+    'void main() {\n' +
+    '  vec2 c = uCenter + (gl_FragCoord.xy - 0.5 * uRes) / uRes.y * uScale;\n' +
     '  vec2 z = vec2(0.0);\n' +
-    '  float it = 0.0;\n' +
-    '  bool inside = true;\n' +
-    '  for (int i = 0; i < 1200; i++) {\n' +
+    '  for (int i = 0; i < 900; i++) {\n' +
     '    if (float(i) >= uMax) break;\n' +
     '    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c;\n' +
-    '    if (dot(z, z) > 1024.0) { inside = false; it = float(i); break; }\n' +
+    '    if (dot(z, z) > 256.0) {\n' +
+    '      float mu = float(i) + 1.0 - log2(log2(dot(z, z)) * 0.5);\n' +
+    '      float t = 2.2 * log(max(mu, 1.0)) - 0.12 * uTime;\n' +
+    '      vec3 col = 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));\n' +
+    '      o = vec4(col * smoothstep(1.0, 12.0, mu), 1.0);\n' +
+    '      return;\n' +
+    '    }\n' +
     '  }\n' +
-    '  if (inside) return vec4(uInk * 0.92, 0.92);\n' +
-    '  float mu = it + 1.0 - log2(log2(dot(z, z)) * 0.5);\n' +
-    '  float lm = log(max(mu, 1.0));\n' +
-    '  float tone = smoothstep(0.5, 1.0, lm / log(uMax));\n' +
-    '  float a = pow(tone, 1.2) * 0.9;\n' +
-    '  a *= 0.9 + 0.1 * sin(lm * 4.0);\n' +
-    '  vec3 col = mix(uCoral, uInk, smoothstep(0.3, 0.85, tone));\n' +
-    '  return vec4(col * a, a);\n' +
-    '}\n' +
-    'void main() {\n' +
-    '  vec4 s = shade(gl_FragCoord.xy + vec2(-0.25, -0.25)) + shade(gl_FragCoord.xy + vec2(0.25, -0.25)) +\n' +
-    '           shade(gl_FragCoord.xy + vec2(-0.25, 0.25)) + shade(gl_FragCoord.xy + vec2(0.25, 0.25));\n' +
-    '  o = s * 0.25;\n' +
-    '}\n';
-
-  function shader(type, src) {
-    var sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    return sh;
-  }
+    '  o = vec4(0.02, 0.01, 0.05, 1.0);\n' +
+    '}';
 
   var prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
-  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (d) {
+    var sh = gl.createShader(d[0]);
+    gl.shaderSource(sh, d[1]);
+    gl.compileShader(sh);
+    gl.attachShader(prog, sh);
+  });
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
   gl.useProgram(prog);
-  gl.viewport(0, 0, cv.width, cv.height);
 
   var U = {};
-  ['uRes', 'uCenter', 'uScale', 'uMax', 'uInk', 'uCoral'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  ['uRes', 'uCenter', 'uScale', 'uMax', 'uTime'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
   var TARGET = [-0.743643887037151, 0.13182590420533];
-  var START = [-0.5, 0], S0 = 3.2, S1 = 5e-4, PERIOD = 70;
-
-  function rgb(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
-
+  var START = [-0.5, 0], S0 = 3.2, S1 = 5e-4, PERIOD = 80;
   var wasOn = false, t0 = 0, lastDraw = 0;
 
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!sec.classList.contains('present')) { wasOn = false; return; }
+    var on = sec.classList.contains('present');
+    var pieno = on && finale.classList.contains('visible');
+    cv.classList.toggle('velato', on && !pieno);
+    cv.classList.toggle('pieno', pieno);
+    testo.classList.toggle('via', pieno);
+    if (!on) { wasOn = false; return; }
     if (!wasOn) { wasOn = true; t0 = now; }
     if (now - lastDraw < 30) return;
     lastDraw = now;
-    var tau = ((now - t0) / 1000) % PERIOD;
-    var e = 0.5 - 0.5 * Math.cos(2 * Math.PI * tau / PERIOD);
+    var k = Math.min(window.devicePixelRatio || 1, 1600 / deck.clientWidth);
+    var w = Math.round(deck.clientWidth * k), h = Math.round(deck.clientHeight * k);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    var secs = (now - t0) / 1000;
+    var e = 0.5 - 0.5 * Math.cos(2 * Math.PI * secs / PERIOD);
     var scale = Math.exp(Math.log(S0) + (Math.log(S1) - Math.log(S0)) * e);
     var v = (S0 - scale) / (S0 - S1);
-    var dark = document.body.classList.contains('dark');
-    var ink = rgb(dark ? '#d0d0d0' : '#1a1a1a'), coral = rgb(dark ? '#f08e7c' : '#ed6f5c');
-    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform2f(U.uRes, w, h);
     gl.uniform2f(U.uCenter, START[0] + (TARGET[0] - START[0]) * v, START[1] + (TARGET[1] - START[1]) * v);
     gl.uniform1f(U.uScale, scale);
-    gl.uniform1f(U.uMax, Math.min(1200, 150 + 70 * Math.log(S0 / scale) / Math.LN2));
-    gl.uniform3fv(U.uInk, ink);
-    gl.uniform3fv(U.uCoral, coral);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.uMax, Math.min(900, 150 + 60 * Math.log(S0 / scale) / Math.LN2));
+    gl.uniform1f(U.uTime, secs);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function () {
+  var sec = document.getElementById('caffe-live');
+  var cv = document.getElementById('caffe-canvas');
+  if (!sec || !cv) return;
+  var W = 1100, H = 290, T = 30, DT = 0.005, SPEED = 3.5;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  var ctx = cv.getContext('2d');
+
+  function f(s) { return [10 * (s[1] - s[0]), s[0] * (28 - s[2]) - s[1], s[0] * s[1] - 8 / 3 * s[2]]; }
+  function add(s, k, h) { return [s[0] + k[0] * h, s[1] + k[1] * h, s[2] + k[2] * h]; }
+  function serie(x0) {
+    var s = [x0, 1, 1], out = [], i, a, b, c, d;
+    for (i = 0; i <= T / DT; i++) {
+      out.push(s[0]);
+      a = f(s); b = f(add(s, a, DT / 2)); c = f(add(s, b, DT / 2)); d = f(add(s, c, DT));
+      s = add(add(add(add(s, a, DT / 6), b, DT / 3), c, DT / 3), d, DT / 6);
+    }
+    return out;
+  }
+  var A = serie(0.506127), B = serie(0.506);
+
+  function curva(dati, t, col, width) {
+    var n = Math.floor(t / DT), i;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    for (i = 0; i <= n; i += 3) ctx.lineTo(30 + (W - 60) * i * DT / T, H / 2 - dati[i] * 6);
+    ctx.stroke();
+  }
+
+  var t = 0, last = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!sec.classList.contains('present')) { t = 0; return; }
+    var fine = document.getElementById('caffe-2').classList.contains('visible') ? T
+      : document.getElementById('caffe-1').classList.contains('visible') ? 8 : 0;
+    t = Math.min(fine, t + SPEED * dt);
+    var dark = document.body.classList.contains('dark');
+    var ink = dark ? '#d0d0d0' : '#1a1a1a', coral = dark ? '#f08e7c' : '#ed6f5c';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.fillStyle = ink;
+    ctx.fillText('0.506127', 30, 24);
+    ctx.fillStyle = coral;
+    ctx.fillText('0.506', 160, 24);
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'right';
+    ctx.fillText('tempo →', W - 30, H - 8);
+    ctx.textAlign = 'left';
+    curva(A, t, ink, 5);
+    curva(B, t, coral, 2);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function () {
+  var sec = document.getElementById('gatto-live');
+  var cv = document.getElementById('gatto-canvas');
+  if (!sec || !cv) return;
+  var N = 521;
+  cv.width = cv.height = N;
+  var ctx = cv.getContext('2d');
+
+  var cielo = ctx.createRadialGradient(260, 250, 20, 260, 260, 380);
+  cielo.addColorStop(0, '#2c3566');
+  cielo.addColorStop(1, '#0b0d1f');
+  ctx.fillStyle = cielo;
+  ctx.fillRect(0, 0, N, N);
+
+  // Ala destra in coordinate con origine sul torace; la sinistra e speculare.
+  function anteriore() {
+    ctx.beginPath();
+    ctx.moveTo(6, -30);
+    ctx.bezierCurveTo(50, -130, 140, -215, 232, -190);
+    ctx.bezierCurveTo(256, -150, 215, -95, 196, -55);
+    ctx.bezierCurveTo(180, -10, 90, 8, 6, -2);
+    ctx.closePath();
+  }
+  function posteriore() {
+    ctx.beginPath();
+    ctx.moveTo(6, 0);
+    ctx.bezierCurveTo(90, -5, 185, 25, 172, 92);
+    ctx.bezierCurveTo(176, 140, 128, 158, 112, 172);
+    ctx.bezierCurveTo(92, 214, 42, 190, 30, 140);
+    ctx.bezierCurveTo(16, 100, 6, 55, 6, 0);
+    ctx.closePath();
+  }
+  function ala(forma, puntini, vene) {
+    var g = ctx.createRadialGradient(10, 0, 10, 10, 0, 240);
+    g.addColorStop(0, '#1b1340');
+    g.addColorStop(0.22, '#3b3fc4');
+    g.addColorStop(0.5, '#1fb6e8');
+    g.addColorStop(0.72, '#8ef0e0');
+    g.addColorStop(0.86, '#f5b942');
+    g.addColorStop(1, '#ed6f5c');
+    ctx.save();
+    forma();
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(10,8,30,0.75)';
+    ctx.lineCap = 'round';
+    vene.forEach(function (v) {
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(8, v[0]);
+      ctx.quadraticCurveTo(v[1], v[2], v[3], v[4]);
+      ctx.stroke();
+    });
+    forma();
+    ctx.lineWidth = 34;
+    ctx.strokeStyle = '#0d0a1c';
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#fbf6ea';
+    puntini.forEach(function (d) {
+      ctx.beginPath();
+      ctx.arc(d[0], d[1], d[2], 0, 2 * Math.PI);
+      ctx.fill();
+    });
+    forma();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0d0a1c';
+    ctx.stroke();
+  }
+  [1, -1].forEach(function (lato) {
+    ctx.save();
+    ctx.translate(260, 262);
+    ctx.scale(lato, 1);
+    ala(posteriore,
+      [[158, 66, 4], [161, 92, 5], [153, 118, 4], [133, 139, 4.5], [110, 157, 4], [92, 181, 3.5], [66, 182, 4], [46, 165, 3.5]],
+      [[8, 80, 20, 170, 60], [14, 80, 60, 160, 125], [22, 50, 90, 100, 185], [30, 30, 100, 45, 180]]);
+    ala(anteriore,
+      [[222, -178, 5.5], [227, -156, 4.5], [214, -134, 4], [200, -110, 4.5], [189, -86, 3.5], [183, -62, 4], [199, -188, 3.5], [172, -186, 3], [205, -163, 3], [194, -143, 2.5]],
+      [[-28, 80, -130, 210, -205], [-22, 100, -110, 240, -155], [-16, 100, -70, 215, -95], [-10, 100, -40, 195, -40], [-6, 70, -10, 120, 5]]);
+    ctx.strokeStyle = '#e9dcc3';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(4, -68);
+    ctx.quadraticCurveTo(22, -150, 66, -196);
+    ctx.stroke();
+    ctx.fillStyle = '#e9dcc3';
+    ctx.beginPath();
+    ctx.ellipse(68, -198, 9, 5, -0.8, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  });
+  var corpo = ctx.createLinearGradient(246, 0, 274, 0);
+  corpo.addColorStop(0, '#2a1c14');
+  corpo.addColorStop(0.5, '#a57b52');
+  corpo.addColorStop(1, '#2a1c14');
+  ctx.fillStyle = corpo;
+  [[262, 9, 92], [234, 13, 30], [196, 12, 12]].forEach(function (c, i) {
+    ctx.beginPath();
+    ctx.ellipse(260, i ? c[0] : 322, c[1], c[2], 0, 0, 2 * Math.PI);
+    ctx.fill();
+  });
+
+  var origine = ctx.getImageData(0, 0, N, N).data;
+  var stati = [new Uint32Array(origine.buffer)];
+  for (var k = 1; k <= 13; k++) {
+    var prima = stati[k - 1], dopo = new Uint32Array(N * N);
+    for (var y = 0; y < N; y++) {
+      for (var x = 0; x < N; x++) dopo[((x + y) % N) * N + (2 * x + y) % N] = prima[y * N + x];
+    }
+    stati.push(dopo);
+  }
+
+  var img = ctx.createImageData(N, N), vista = new Uint32Array(img.data.buffer);
+  var etichetta = document.getElementById('gatto-passo');
+  var passo = 0, ultimo = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!sec.classList.contains('present')) { passo = 0; return; }
+    var meta = document.getElementById('gatto-2').classList.contains('visible') ? 13
+      : document.getElementById('gatto-1').classList.contains('visible') ? 6 : 0;
+    if (now - ultimo > 750) {
+      ultimo = now;
+      if (passo < meta) passo++;
+      else if (passo > meta) passo = meta;
+    }
+    vista.set(stati[passo]);
+    ctx.putImageData(img, 0, 0);
+    etichetta.textContent = 'passo ' + passo;
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function () {
+  var sec = document.getElementById('dart-canvas');
+  if (!sec) return;
+  var cv = sec;
+  sec = cv.closest('section');
+  var W = 1000, H = 400, CX = 500, CY = 200, R = 160;
+  var P1 = 715, P2 = 683, TMAX = 0.5 / (1 / P2 - 1 / P1);
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  var ctx = cv.getContext('2d');
+
+  function disco(x, y, r, col) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  var seme = 7;
+  function caso() { seme = (seme * 16807) % 2147483647; return seme / 2147483647; }
+
+  // Asteroide pre-disegnato: profilo irregolare, crateri, luce da sinistra.
+  function roccia(r, profilo, chiaro) {
+    var c = document.createElement('canvas'), lato = Math.ceil(r * 2.6), k = 2 * dpr, i;
+    c.width = c.height = lato * k;
+    var q = c.getContext('2d');
+    q.scale(k, k);
+    q.translate(lato / 2, lato / 2);
+    q.beginPath();
+    for (i = 0; i < 48; i++) {
+      var a = i / 48 * 2 * Math.PI, rr = r * profilo(a) * (0.94 + 0.12 * caso());
+      q.lineTo(rr * Math.cos(a), rr * Math.sin(a));
+    }
+    q.closePath();
+    q.clip();
+    var g0 = q.createRadialGradient(-r * 0.5, -r * 0.4, r * 0.1, 0, 0, r * 1.3);
+    g0.addColorStop(0, chiaro);
+    g0.addColorStop(0.55, '#6f655a');
+    g0.addColorStop(1, '#2b2622');
+    q.fillStyle = g0;
+    q.fillRect(-lato / 2, -lato / 2, lato, lato);
+    for (i = 0; i < r * 7; i++) {
+      var x0 = (caso() * 2 - 1) * r, y0 = (caso() * 2 - 1) * r, d = 0.6 + Math.pow(caso(), 4) * r * 0.17;
+      q.fillStyle = 'rgba(20,16,12,0.38)';
+      q.beginPath(); q.arc(x0, y0, d, 0, 2 * Math.PI); q.fill();
+      q.strokeStyle = 'rgba(235,222,200,0.3)';
+      q.lineWidth = Math.max(0.5, d * 0.22);
+      q.beginPath(); q.arc(x0, y0, d, -0.8, 1.9); q.stroke();
+    }
+    return { img: c, lato: lato };
+  }
+  var didymos = roccia(58, function (a) { return 1 + 0.12 * Math.abs(Math.cos(2 * a)) - 0.08; }, '#cbbfae');
+  var dimorphos = roccia(19, function (a) { return 1 + 0.18 * Math.cos(2 * a); }, '#d8ccb8');
+  var stelle = [], k;
+  for (k = 0; k < 130; k++) stelle.push([caso() * W, caso() * H, 0.4 + caso() * 1.3, 0.2 + caso() * 0.6]);
+
+  function posa(o, x0, y0, ang) {
+    ctx.save();
+    ctx.translate(x0, y0);
+    ctx.rotate(ang);
+    ctx.drawImage(o.img, -o.lato / 2, -o.lato / 2, o.lato, o.lato);
+    ctx.restore();
+  }
+
+  // Sonda DART: corpo rivestito di film termico, pannelli a rotolo lunghi e scuri.
+  function sfuma(x0, y0, x1, y1, colori) {
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    colori.forEach(function (c, i) { g.addColorStop(i / (colori.length - 1), c); });
+    return g;
+  }
+  function sonda(x0, y0, ang) {
+    ctx.save();
+    ctx.translate(x0, y0);
+    ctx.rotate(ang);
+    [-1, 1].forEach(function (v) {
+      ctx.save();
+      ctx.scale(1, v);
+      ctx.fillStyle = sfuma(-8, 0, 8, 0, ['#0d1020', '#2a3358', '#141a30']);
+      ctx.fillRect(-7.5, 16, 15, 58);
+      ctx.strokeStyle = 'rgba(160,172,205,0.28)';
+      ctx.lineWidth = 0.4;
+      ctx.beginPath();
+      for (var m = 18.5; m < 74; m += 2.9) { ctx.moveTo(-7.5, m); ctx.lineTo(7.5, m); }
+      ctx.moveTo(0, 16); ctx.lineTo(0, 74);
+      ctx.stroke();
+      ctx.strokeStyle = '#b9bec7';
+      ctx.lineWidth = 0.9;
+      ctx.strokeRect(-7.5, 16, 15, 58);
+      ctx.beginPath(); ctx.moveTo(0, 8); ctx.lineTo(0, 16); ctx.moveTo(-6, 16); ctx.lineTo(0, 10); ctx.lineTo(6, 16); ctx.stroke();
+      ctx.restore();
+    });
+    // ugello del motore a ioni
+    ctx.fillStyle = sfuma(0, -5, 0, 5, ['#d5d8de', '#6d727c', '#2d3037']);
+    ctx.beginPath(); ctx.moveTo(-9, -3); ctx.lineTo(-14, -5.5); ctx.lineTo(-14, 5.5); ctx.lineTo(-9, 3); ctx.fill();
+    // corpo
+    ctx.fillStyle = sfuma(-9, -9, 9, 9, ['#e7d3a1', '#a8843f', '#6b5126', '#b8975a', '#3d2f17']);
+    ctx.fillRect(-9, -8.5, 17, 17);
+    ctx.strokeStyle = 'rgba(30,22,8,0.55)';
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(-9, -2); ctx.lineTo(8, -4); ctx.moveTo(-9, 4); ctx.lineTo(8, 2); ctx.moveTo(-2, -8.5); ctx.lineTo(0, 8.5);
+    ctx.stroke();
+    ctx.fillStyle = sfuma(0, -8, 0, 0, ['#eef0f3', '#9aa0aa']);
+    ctx.fillRect(-6, -8.5, 10, 4);
+    // fotocamera DRACO e antenna
+    ctx.fillStyle = sfuma(0, -4, 0, 4, ['#c9cdd4', '#555a64', '#24262c']);
+    ctx.fillRect(8, -3.5, 9, 7);
+    ctx.fillStyle = '#05060a';
+    ctx.beginPath(); ctx.ellipse(17, 0, 1.6, 3.5, 0, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = sfuma(-4, 8, 4, 13, ['#f1f2f4', '#7d828c']);
+    ctx.beginPath(); ctx.ellipse(-2, 10, 5, 2.6, 0, 0, 2 * Math.PI); ctx.fill();
+    ctx.restore();
+  }
+
+  function nome(testo, x0, y0) {
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#12121c';
+    ctx.strokeText(testo, x0, y0);
+    ctx.fillStyle = '#e8e4dc';
+    ctx.fillText(testo, x0, y0);
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  function punto(giri) {
+    var a = -Math.PI / 2 + 2 * Math.PI * giri;
+    return [CX + R * Math.cos(a), CY + R * Math.sin(a)];
+  }
+
+  // g: giri senza urto. La luna gira gia prima del lancio.
+  var V = 0.22, VOLO = 2, DURATA = 16, NMAX = TMAX / P1;
+  var g = 0, s = 0, gUrto = 0, last = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!sec.classList.contains('present')) { g = 0; s = 0; return; }
+    var lancio = document.getElementById('dart-1').classList.contains('visible');
+    if (!lancio) s = 0;
+    else { if (s === 0) gUrto = g + V * VOLO; s += dt; }
+    var colpita = s >= VOLO, n = 0;
+    if (colpita) {
+      var u = s - VOLO, v = Math.min(u, DURATA);
+      n = V * v + (NMAX - V * DURATA) * (v / DURATA) * (v / DURATA);
+      g = gUrto + n + V * (u - v);
+    } else g += V * dt;
+    var t = n * P1;
+    var ink = '#e8e4dc', coral = '#f08e7c';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#12121c';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(0, 0, W, H, 16); else ctx.rect(0, 0, W, H);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    stelle.forEach(function (p) { ctx.globalAlpha = p[3]; ctx.fillRect(p[0], p[1], p[2], p[2]); });
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.2;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    posa(didymos, CX, CY, now / 9000);
+
+    var senza = punto(g), con = punto(colpita ? g + n * (P1 / P2 - 1) : g);
+    if (colpita) {
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(senza[0], senza[1], 16, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    var ang = 2 * Math.PI * (colpita ? g + n * (P1 / P2 - 1) : g);
+    posa(dimorphos, con[0], con[1], ang);
+    if (colpita) {
+      ctx.strokeStyle = coral;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(con[0], con[1], 27, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+
+    nome('DIDYMOS', CX, CY + 76);
+    nome('DIMORPHOS', con[0] + (con[0] >= CX ? 86 : -86), con[1]);
+
+    if (lancio && !colpita) {
+      var w = s / VOLO, meta = punto(gUrto);
+      nome('DART', 80 + (meta[0] - 80) * w + 46, 350 + (meta[1] - 350) * w + 22);
+      sonda(80 + (meta[0] - 80) * w, 350 + (meta[1] - 350) * w, Math.atan2(meta[1] - 350, meta[0] - 80));
+    }
+    if (colpita && s < VOLO + 0.8) {
+      ctx.globalAlpha = 1 - (s - VOLO) / 0.8;
+      disco(con[0], con[1], 20 + 75 * (s - VOLO), '#f5b942');
+      ctx.globalAlpha = 1;
+    }
+    if (!colpita) return;
+
+    ctx.fillStyle = ink;
+    ctx.font = '600 20px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('- - senza urto', 30, 40);
+    ctx.fillStyle = coral;
+    ctx.fillText('● con urto', 30, 70);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = ink;
+    ctx.fillText('giorni: ' + (t / 1440).toFixed(1), W - 30, 40);
+    ctx.fillStyle = coral;
+    ctx.fillText('anticipo: ' + (t / P2 * 32 / 60).toFixed(1) + ' ore', W - 30, 70);
+  }
   requestAnimationFrame(frame);
 })();
 </script>
