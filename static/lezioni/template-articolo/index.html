@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<title>Template articolo</title>
+<style>
+:root { --bg: #fafafa; --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760; --accent: #c2185b; --accent-light: #fce4ec; --green: #4a7c59; --danger: #b33a3a; --blue: #3a6b8c; --border: #e4ddd4; --border-light: #ece7de; --surface: #ffffff; --surface-alt: #f5f0e8; }
+[data-theme="dark"] { --bg: #1a1613; --text: #f0e9e0; --text-mid: #cbc0b4; --text-dim: #9c9186; --accent: #ed6ea0; --accent-light: #460b1f; --green: #8fc9a0; --danger: #e57373; --blue: #7fb3d5; --border: #4a4238; --border-light: #3a332c; --surface: #241f1a; --surface-alt: #2c2620; }
+</style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 <x-dc>
@@ -44,7 +51,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Georgia:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap');
     
-    body { margin: 0; background: #fafafa; }
+    body { margin: 0; background: var(--bg); }
     
     .doc { 
       box-sizing: border-box; 
@@ -55,7 +62,7 @@
       font-family: Georgia, serif;
       font-size: 15px;
       line-height: 1.65;
-      color: #2c2c2c;
+      color: var(--text);
     }
     
     .doc-frame { width: 100%; border-collapse: collapse; }
@@ -75,14 +82,14 @@
       font-size: 4em;
       line-height: 1.25;
       text-wrap: balance;
-      color: #1a1a1a;
+      color: var(--text);
       font-weight: normal;
       letter-spacing: -0.01em;
       font-family: Georgia, serif;
     }
     
     .title-left h1 .accent {
-      color: #C2175B;
+      color: var(--accent);
       font-style: italic;
       font-weight: normal;
       font-family: Georgia, serif;
@@ -96,7 +103,7 @@
     .title-right .author {
       display: block;
       font-size: 14px;
-      color: #1a1a1a;
+      color: var(--text);
       font-weight: 600;
       margin-bottom: 8px;
       font-family: 'JetBrains Mono', monospace;
@@ -105,14 +112,14 @@
     .title-right .date {
       display: block;
       font-size: 13px;
-      color: #666;
+      color: var(--text-mid);
       margin-bottom: 6px;
     }
     
     .title-right .category {
       display: block;
       font-size: 12px;
-      color: #C2175B;
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-weight: 600;
@@ -124,33 +131,33 @@
       font-size: 1.35em;
       line-height: 1.25;
       text-wrap: balance;
-      color: #1a1a1a;
+      color: var(--text);
       font-weight: normal;
       letter-spacing: -0.005em;
     }
     
     /* Abstract: una colonna, riquadrata */
     .abstract {
-      background: #f5f5f5;
+      background: var(--surface-alt);
       padding: 20px 24px;
       margin: 32px 0;
-      border-left: 3px solid #C2175B;
+      border-left: 3px solid var(--accent);
       font-size: 14px;
       line-height: 1.6;
       font-style: italic;
-      color: #404040;
+      color: var(--text-mid);
     }
     
     .abstract-title {
       font-weight: 600;
       font-style: normal;
-      color: #1a1a1a;
+      color: var(--text);
       display: block;
       margin-bottom: 8px;
       font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #C2175B;
+      color: var(--accent);
       font-family: 'JetBrains Mono', monospace;
     }
     
@@ -170,7 +177,7 @@
     /* Step headers */
     .step-title {
       font-weight: 600;
-      color: #C2175B;
+      color: var(--accent);
       font-size: 1em;
       margin: 24px 0 12px 0;
       display: flex;
@@ -182,7 +189,7 @@
     .step-num {
       display: inline-block;
       font-weight: 600;
-      color: #C2175B;
+      color: var(--accent);
       min-width: 24px;
       font-family: 'JetBrains Mono', monospace;
     }
@@ -194,20 +201,20 @@
     
     /* Emphasis and highlights */
     .highlight {
-      color: #C2175B;
+      color: var(--accent);
       font-weight: 600;
     }
     
     .key-concept {
-      color: #1a1a1a;
+      color: var(--text);
       font-weight: 600;
       font-style: italic;
     }
     
     /* Example function box */
     .example-box {
-      background: #f9f7f4;
-      border-left: 2px solid #C2175B;
+      background: var(--surface-alt);
+      border-left: 2px solid var(--accent);
       padding: 16px 20px;
       margin: 20px 0;
       font-size: 14px;
@@ -216,7 +223,7 @@
     
     .example-title {
       font-weight: 600;
-      color: #C2175B;
+      color: var(--accent);
       font-size: 0.95em;
       margin-bottom: 8px;
       text-transform: uppercase;
@@ -226,19 +233,19 @@
     
     /* Objective callout */
     .objective {
-      background: #f9f7f4;
-      border-left: 3px solid #C2175B;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
       padding: 18px 22px;
       margin: 24px 0;
       font-size: 14px;
       line-height: 1.65;
-      color: #1a1a1a;
+      color: var(--text);
     }
     
     .objective-label {
       display: block;
       font-weight: 600;
-      color: #C2175B;
+      color: var(--accent);
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -323,7 +330,7 @@
           <span class="author">Diego Fantinelli</span>
           <span class="date">Giugno 2026</span>
           <span class="category">Divulgazione Matematica</span>
-          <p style="margin: 32px 0 0 0; padding-top: 24px; border-top: 1px solid #e0e0e0; font-size: 14px; font-style: italic; color: #666; text-align: right; line-height: 1.6;"><span style="display: block; margin-bottom: 6px;">«La matematica è il linguaggio con cui Dio ha scritto l'universo.»</span> <span style="white-space: nowrap;">— Galileo Galilei</span></p>
+          <p style="margin: 32px 0 0 0; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; font-style: italic; color: var(--text-mid); text-align: right; line-height: 1.6;"><span style="display: block; margin-bottom: 6px;">«La matematica è il linguaggio con cui Dio ha scritto l'universo.»</span> <span style="white-space: nowrap;">— Galileo Galilei</span></p>
         </div>
       </div>
 
@@ -373,8 +380,8 @@
             
             La determinazione del dominio è cruciale perché esclude a priori le zone del piano dove la funzione non esiste. Una discontinuità nel dominio (come un "buco" in una retta numerica) diventerà una caratteristica visibile del grafico: una linea verticale che il grafico non può attraversare.
             <p style="margin: 12px 0 0 0;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 1:</span> $D = \mathbb{R}$ (tutti i numeri reali)<br/>
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 2:</span> $D = \mathbb{R} \setminus \{-1, 1\}$ (escludiamo le discontinuità)
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 1:</span> $D = \mathbb{R}$ (tutti i numeri reali)<br/>
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 2:</span> $D = \mathbb{R} \setminus \{-1, 1\}$ (escludiamo le discontinuità)
             </p>
           </div>
 
@@ -387,8 +394,8 @@
             
             Le funzioni pari hanno la forma tipica di una parabola — specchiata perfettamente sull'asse verticale. Le funzioni dispari, come il grafico di una funzione cubica, hanno una simmetria rotazionale di 180° intorno all'origine. Riconoscere queste simmetrie non è solo un esercizio teorico: riduce drasticamente il lavoro computazionale necessario per tracciare il grafico completo.
             <p style="margin: 12px 0 0 0;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 1:</span> $f(-x) = (-x)^3 - 3(-x)^2 + 2 = -x^3 - 3x^2 + 2 \neq \pm f(x)$ → né pari né dispari<br/>
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 2:</span> Non è né pari né dispari.
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 1:</span> $f(-x) = (-x)^3 - 3(-x)^2 + 2 = -x^3 - 3x^2 + 2 \neq \pm f(x)$ → né pari né dispari<br/>
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 2:</span> Non è né pari né dispari.
             </p>
           </div>
 
@@ -401,8 +408,8 @@
             
             Trovare gli zeri può essere semplice (per funzioni lineari o quadratiche) o molto complesso (per polinomi di grado superiore). Non sempre avremo una formula chiusa: a volte dovremo approssimare gli zeri numericamente. L'intersezione con l'asse y è invece sempre facile da calcolare e ci dà un punto certo da cui possiamo iniziare a tracciare il grafico.
             <p style="margin: 12px 0 0 0;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 1:</span> Zeri: risolvi $x^3 - 3x^2 + 2 = 0$. Asse y: $f(0) = 2$<br/>
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 2:</span> Zeri: $x + 1 = 0 \Rightarrow x = -1$, ma è fuori dal dominio! Asse y: $g(0) = -1$
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 1:</span> Zeri: risolvi $x^3 - 3x^2 + 2 = 0$. Asse y: $f(0) = 2$<br/>
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 2:</span> Zeri: $x + 1 = 0 \Rightarrow x = -1$, ma è fuori dal dominio! Asse y: $g(0) = -1$
             </p>
           </div>
 
@@ -440,8 +447,8 @@
             
             Questi calcoli non sono un'astrazione sterile — sono l'informazione che ci dice: "il grafico in alto a destra salirà verso l'infinito" oppure "scenderà verso l'asse x". Senza questa informazione, il nostro disegno sarebbe incompleto e fuorviante.
             <p style="margin: 12px 0 0 0;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 1:</span> Polinomio di grado dispari → limiti opposti (+∞ e −∞)<br/>
-              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: #1a1a1a;">Esempio 2:</span> Grado numeratore < grado denominatore → entrambi i limiti tendono a 0
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 1:</span> Polinomio di grado dispari → limiti opposti (+∞ e −∞)<br/>
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-style: normal; color: var(--text);">Esempio 2:</span> Grado numeratore < grado denominatore → entrambi i limiti tendono a 0
             </p>
           </div>
 
@@ -490,30 +497,30 @@
         </div>
       </div>
 
-      <p style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #e0e0e0; color: #666; font-size: 13px;">
+      <p style="margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-mid); font-size: 13px;">
         <em>Lo studio di funzione è una danza tra rigore e intuizione: il metodo è preciso, ma l'obiettivo è sempre lo stesso — vedere ciò che l'equazione racconta.</em>
       </p>
 
       <!-- Seconda sezione: ECG -->
-      <div style="margin-top: 60px; padding-top: 40px; border-top: 2px solid #C2175B;">
-        <h1 style="margin: 0 0 24px 0; font-size: 2.4em; line-height: 1.3; text-wrap: balance; color: #1a1a1a; font-weight: normal; letter-spacing: -0.01em; font-family: Georgia, serif;">
-          Funzioni <span style="font-style: italic; color: #C2175B;">reali</span> — Può essere <span style="font-style: italic; color: #C2175B;">questione</span> <span style="font-style: italic; color: #C2175B;">di</span> vita o <span style="font-style: italic; color: #C2175B;">di</span> morte
+      <div style="margin-top: 60px; padding-top: 40px; border-top: 2px solid var(--accent);">
+        <h1 style="margin: 0 0 24px 0; font-size: 2.4em; line-height: 1.3; text-wrap: balance; color: var(--text); font-weight: normal; letter-spacing: -0.01em; font-family: Georgia, serif;">
+          Funzioni <span style="font-style: italic; color: var(--accent);">reali</span> — Può essere <span style="font-style: italic; color: var(--accent);">questione</span> <span style="font-style: italic; color: var(--accent);">di</span> vita o <span style="font-style: italic; color: var(--accent);">di</span> morte
         </h1>
 
-        <div style="background: #f5f5f5; padding: 20px 24px; margin: 32px 0; border-left: 3px solid #C2175B; font-size: 14px; line-height: 1.6; color: #404040;">
+        <div style="background: var(--surface-alt); padding: 20px 24px; margin: 32px 0; border-left: 3px solid var(--accent); font-size: 14px; line-height: 1.6; color: var(--text-mid);">
           <p style="margin: 0; text-align: left; font-style: italic;">L'elettrocardiogramma è una straordinaria applicazione pratica dello studio di funzione. Ogni battito cardiaco genera un segnale elettrico che, quando rappresentato graficamente nel tempo, rivela lo stato di salute del cuore. Questo grafico non è casuale: segue leggi matematiche precise, e imparare a leggerlo significa letteralmente saper interpretare la vita stessa.</p>
         </div>
 
-        <h2 style="margin: 32px 0 16px 0; font-size: 1.3em; line-height: 1.25; text-wrap: balance; color: #1a1a1a; font-weight: normal; letter-spacing: -0.005em;">L'Equazione dell'Attività Cardiaca</h2>
+        <h2 style="margin: 32px 0 16px 0; font-size: 1.3em; line-height: 1.25; text-wrap: balance; color: var(--text); font-weight: normal; letter-spacing: -0.005em;">L'Equazione dell'Attività Cardiaca</h2>
 
-        <p style="margin: 16px 0; text-align: left; padding: 24px; background: #f9f7f4; border-radius: 4px; font-size: 15px; line-height: 1.65;">
+        <p style="margin: 16px 0; text-align: left; padding: 24px; background: var(--surface-alt); border-radius: 4px; font-size: 15px; line-height: 1.65;">
           Una semplificazione dell'attività cardiaca può essere rappresentata come una combinazione di funzioni sinusoidali:
         </p>
 
-        <div style="background: #f9f7f4; padding: 24px; margin: 24px 0; border-left: 3px solid #C2175B; font-size: 15px; text-align: center;">
+        <div style="background: var(--surface-alt); padding: 24px; margin: 24px 0; border-left: 3px solid var(--accent); font-size: 15px; text-align: center;">
           $$V(t) = A \sin(\omega t + \phi) + B e^{-\lambda t} \sin(\omega_2 t)$$
           
-          <p style="margin: 16px 0 0 0; font-size: 13px; color: #666; text-align: left;">
+          <p style="margin: 16px 0 0 0; font-size: 13px; color: var(--text-mid); text-align: left;">
             Dove:<br/>
             • $V(t)$ = voltaggio registrato nel tempo<br/>
             • $A$ = ampiezza dell'onda principale<br/>
@@ -528,16 +535,16 @@
           Questa equazione, per quanto semplificata, cattura l'essenza matematica di un ECG: una sovrapposizione di oscillazioni smorzate che variano nel tempo. Applicando il metodo dello studio di funzione a questa equazione — analizzando il dominio, gli zeri, gli estremi, la concavità — possiamo identificare anomalie nel segnale che potrebbero indicare aritmie, infarto, o altre patologie cardiache. Ciò che il cardiologo vede come una "forma strana" nel grafico, il matematico vede come una violazione delle proprietà attese della funzione.
         </p>
 
-        <h2 style="margin: 32px 0 16px 0; font-size: 1.3em; line-height: 1.25; text-wrap: balance; color: #1a1a1a; font-weight: normal; letter-spacing: -0.005em;">Il Grafico dell'Elettrocardiogramma</h2>
+        <h2 style="margin: 32px 0 16px 0; font-size: 1.3em; line-height: 1.25; text-wrap: balance; color: var(--text); font-weight: normal; letter-spacing: -0.005em;">Il Grafico dell'Elettrocardiogramma</h2>
 
-        <div style="margin: 24px 0; padding: 20px; background: #f5f5f5; border-radius: 4px; display: flex; justify-content: center;">
+        <div style="margin: 24px 0; padding: 20px; background: var(--surface-alt); border-radius: 4px; display: flex; justify-content: center;">
           <img src="ecg.png" alt="Elettrocardiogramma (ECG)" style="width: 100%; max-width: 900px; height: auto; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
         </div>
-        <p style="margin: 12px 0 0 0; text-align: center; font-size: 13px; color: #666; font-style: italic;">Figura 1: Rappresentazione standard di un elettrocardiogramma (ECG) con le onde caratteristiche P, QRS e T, gli intervalli PR e QT, e i parametri di calibrazione (25 mm/s e 10 mm/mV).</p>
+        <p style="margin: 12px 0 0 0; text-align: center; font-size: 13px; color: var(--text-mid); font-style: italic;">Figura 1: Rappresentazione standard di un elettrocardiogramma (ECG) con le onde caratteristiche P, QRS e T, gli intervalli PR e QT, e i parametri di calibrazione (25 mm/s e 10 mm/mV).</p>
 
         <div class="two-col" style="margin-top: 32px;">
           <div class="col">
-            <h3 style="margin: 0 0 12px 0; font-size: 1.1em; color: #C2175B; font-weight: 600; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Le onde del battito cardiaco</h3>
+            <h3 style="margin: 0 0 12px 0; font-size: 1.1em; color: var(--accent); font-weight: 600; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Le onde del battito cardiaco</h3>
             
             <p style="margin: 0 0 16px 0; text-align: justify;">
               L'ECG mostra chiaramente le tre fasi principali della contrazione cardiaca, ognuna caratterizzata da un'onda specifica. L'<span class="key-concept">onda P</span> rappresenta la depolarizzazione degli atri — il momento in cui gli atri si contraggono per spingere il sangue nei ventricoli. È una piccola ondulazione, quasi delicata, che anticipa gli eventi più drammatici a venire.
@@ -553,7 +560,7 @@
           </div>
 
           <div class="col">
-            <h3 style="margin: 0 0 12px 0; font-size: 1.1em; color: #C2175B; font-weight: 600; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Lo studio di funzione nell'ECG</h3>
+            <h3 style="margin: 0 0 12px 0; font-size: 1.1em; color: var(--accent); font-weight: 600; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Lo studio di funzione nell'ECG</h3>
             
             <p style="margin: 0 0 16px 0; text-align: justify;">
               Applicare il nostro metodo sistematico a un ECG significa riconoscere che il grafico del segnale cardiaco non è una collezione casuale di picchi e valli, ma il risultato di funzioni matematiche ben definite. Il <span class="highlight">dominio</span> è il tempo della registrazione; gli <span class="highlight">zeri</span> sono i momenti in cui il voltaggio torna alla linea di base; i <span class="highlight">massimi e minimi</span> sono le cime e le valli delle onde.
@@ -574,7 +581,7 @@
         </div>
       </div>
 
-      <p style="margin-top: 60px; padding-top: 40px; border-top: 1px solid #e0e0e0; color: #999; font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.3px; line-height: 1.5;">
+      <p style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.3px; line-height: 1.5;">
         Questo articolo è stato scritto con l'indispensabile contributo di Claude — il quale, va detto, non ha chiesto nulla in cambio. Per ora.
       </p>
 

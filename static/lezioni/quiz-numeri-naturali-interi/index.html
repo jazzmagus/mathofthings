@@ -55,7 +55,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .level-legend{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0 4px}
 .level-key{display:flex;align-items:center;gap:8px;font-family:'Fira Code',monospace;font-size:.72rem;color:var(--text-mid)}
 .level-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
-.btn-start{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;padding:14px 36px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
+.btn-start{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;padding:14px 36px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
 .btn-start:hover{filter:brightness(.92)}
 
 .progress-wrap{margin-bottom:24px}
@@ -97,10 +97,10 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .pit-head.pit-corner{color:var(--accent)}
 .pit-head.pit-hl-row,.pit-head.pit-hl-col{color:var(--accent)}
 .pit-hl{background:var(--accent-light);color:var(--text)}
-.pit-target{background:var(--accent);color:#fff;font-size:clamp(.78rem,2.8vw,1.05rem);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pit-target{background:var(--accent);color:var(--on-accent,#fff);font-size:clamp(.78rem,2.8vw,1.05rem);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 
 .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
-.btn-next{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:700;padding:11px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:filter .2s;display:none}
+.btn-next{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:700;padding:11px 28px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:8px;cursor:pointer;transition:filter .2s;display:none}
 .btn-next.show{display:inline-block}
 .btn-next:hover{filter:brightness(.92)}
 .score-live{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--text-dim)}
@@ -125,7 +125,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .rev-cell.err{background:var(--danger-light);color:var(--danger);border:1px solid var(--danger)}
 
 .results-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.btn-retry{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:700;padding:12px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
+.btn-retry{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:700;padding:12px 28px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
 .btn-retry:hover{filter:brightness(.92)}
 .btn-lesson{font-family:'JetBrains Mono',monospace;font-size:.92rem;padding:12px 24px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .2s}
 .btn-lesson:hover{border-color:var(--accent);color:var(--accent)}
@@ -138,17 +138,9 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
   .review-grid{grid-template-columns:repeat(6,1fr)}
 }
 
-.mot-theme-toggle{
-  position:fixed;top:6px;right:clamp(6px,1.5vw,18px);z-index:400;
-  width:40px;height:40px;padding:0;border:0;background:transparent;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  color:var(--text-dim);transition:color .2s,transform .2s;
-}
-.mot-theme-toggle:hover{color:var(--accent);transform:scale(1.1)}
-.mot-theme-toggle svg{width:22px;height:22px}
-body .topbar{padding-right:calc(clamp(6px,1.5vw,18px) + 44px)}
-@media print{.mot-theme-toggle{display:none}}
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 
@@ -630,39 +622,6 @@ document.addEventListener('keydown', e => {
   if (['1','2','3','4'].includes(e.key) && !answered) pick(parseInt(e.key)-1);
   if ((e.key==='Enter'||e.key===' ') && answered) { e.preventDefault(); nextQ(); }
 });
-</script>
-
-<button class="mot-theme-toggle" id="motThemeToggle" title="Cambia tema" aria-label="Cambia tema chiaro/scuro">
-  <svg id="motSunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 1v1.5"/><path d="M4.5 4.5l1 1"/><path d="M19.5 4.5l-1 1"/></svg>
-  <svg id="motMoonIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-</button>
-
-<script>
-(function(){
-  var STORAGE_KEY = 'mot-lezioni-theme';
-  function applyTheme(dark){
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    var sun = document.getElementById('motSunIcon');
-    var moon = document.getElementById('motMoonIcon');
-    if (sun) sun.style.display = dark ? 'none' : 'block';
-    if (moon) moon.style.display = dark ? 'block' : 'none';
-  }
-  var saved = null;
-  try { saved = localStorage.getItem(STORAGE_KEY); } catch(e){}
-  var wantsDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(wantsDark);
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('motThemeToggle');
-    if (!btn) return;
-    applyTheme(wantsDark);
-    btn.addEventListener('click', function(){
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var next = !isDark;
-      applyTheme(next);
-      try { localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light'); } catch(e){}
-    });
-  });
-})();
 </script>
 
 <script data-goatcounter="https://mathofthings.goatcounter.com/count"

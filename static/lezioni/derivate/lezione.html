@@ -52,6 +52,30 @@ MathJax = {
   --radius: 8px;
   --shadow: 0 1px 3px rgba(44,37,32,.04);
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #ed6ea0;
+  --accent-light: #460b1f;
+  --blue: #7fb3d5;
+  --blue-light: #1a2e3a;
+  --green: #8fc9a0;
+  --green-light: #1a2e20;
+  --purple: #b57bd6;
+  --purple-light: #2a1a35;
+  --gold: #e0b34d;
+  --gold-light: #3a2e0f;
+  --teal: #8fb3c0;
+  --teal-light: #1c2a2f;
+  --danger: #e57373;
+  --shadow: 0 1px 3px rgba(0,0,0,.35);
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
@@ -67,7 +91,7 @@ body {
 /* ── TOPBAR ── */
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.96);
+  background:var(--bg);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--border-light);
   height:52px; display:flex; align-items:center;
@@ -169,7 +193,7 @@ body {
 .acc-item:last-child{border-bottom:none}
 .acc-header{display:flex;align-items:center;gap:12px;padding:14px 0;background:none;cursor:pointer;transition:all .2s;user-select:none}
 .acc-header:hover{background:none}
-.acc-num{width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.acc-num{width:24px;height:24px;background:var(--accent);color:var(--on-accent,#fff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0;font-family:'JetBrains Mono',monospace}
 .acc-title{font-weight:600;font-size:.95rem;flex:1;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .acc-arrow{width:16px;height:16px;color:var(--text-dim);transition:transform .3s;flex-shrink:0}
 .acc-item.open .acc-arrow{transform:rotate(180deg)}
@@ -238,6 +262,8 @@ mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   .math-block{padding:14px 16px}
 }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 

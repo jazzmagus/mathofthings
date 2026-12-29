@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,13 +19,13 @@
   * { box-sizing: border-box; }
 
   html, body { margin: 0; padding: 0; }
-  body { background: #fafafa; }
+  body { background: var(--bg); }
 
   .doc-header {
     position: sticky;
     top: 0;
-    background: #fafafa;
-    border-bottom: 1px solid #e4ddd4;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
     padding: 12px 24px;
     display: flex;
     justify-content: space-between;
@@ -36,7 +36,7 @@
   }
 
   .doc-header a, .doc-header button {
-    color: #2c2c2c;
+    color: var(--text);
     background: none;
     border: none;
     cursor: pointer;
@@ -48,7 +48,7 @@
   }
 
   .doc-header a:hover, .doc-header button:hover {
-    color: #C2175B;
+    color: var(--accent);
   }
 
   .doc {
@@ -60,7 +60,7 @@
     font-family: Georgia, serif;
     font-size: 15px;
     line-height: 1.5;
-    color: #2c2c2c;
+    color: var(--text);
   }
 
   /* Title section */
@@ -77,21 +77,21 @@
     font-size: 5.2em;
     line-height: 1.2;
     text-wrap: balance;
-    color: #1a1a1a;
+    color: var(--text);
     font-weight: normal;
     letter-spacing: -0.01em;
     font-family: Georgia, serif;
   }
 
   .title-left h1 .accent {
-    color: #C2175B;
+    color: var(--accent);
     font-style: italic;
     font-weight: normal;
     font-family: Georgia, serif;
   }
 
   .title-left h1 .accent-mono {
-    color: #1a1a1a;
+    color: var(--text);
     font-style: normal;
     font-weight: 600;
     font-family: 'JetBrains Mono', monospace;
@@ -105,7 +105,7 @@
   .title-right .author {
     display: block;
     font-size: 14px;
-    color: #1a1a1a;
+    color: var(--text);
     font-weight: 600;
     margin-bottom: 8px;
     font-family: 'JetBrains Mono', monospace;
@@ -114,7 +114,7 @@
   .title-right .date {
     display: block;
     font-size: 13px;
-    color: #666;
+    color: var(--text-mid);
     margin-bottom: 6px;
     font-family: 'JetBrains Mono', monospace;
   }
@@ -122,7 +122,7 @@
   .title-right .category {
     display: block;
     font-size: 12px;
-    color: #C2175B;
+    color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-weight: 600;
@@ -132,10 +132,10 @@
   .title-right blockquote {
     margin: 32px 0 0 0;
     padding-top: 24px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--border);
     font-size: 14px;
     font-style: italic;
-    color: #666;
+    color: var(--text-mid);
     text-align: right;
     line-height: 1.6;
   }
@@ -155,7 +155,7 @@
     font-size: 1.35em;
     line-height: 1.25;
     text-wrap: balance;
-    color: #1a1a1a;
+    color: var(--text);
     font-weight: normal;
     letter-spacing: -0.005em;
   }
@@ -164,31 +164,31 @@
     margin: 20px 0 12px 0;
     font-size: 1.1em;
     line-height: 1.25;
-    color: #1a1a1a;
+    color: var(--text);
     font-weight: normal;
   }
 
   h3 .accent {
-    color: #C2175B;
+    color: var(--accent);
     font-style: italic;
   }
 
   /* Abstract box */
   .abstract {
-    background: #f5f5f5;
+    background: var(--surface-alt);
     padding: 20px 24px;
     margin: 32px 0;
-    border-left: 3px solid #C2175B;
+    border-left: 3px solid var(--accent);
     font-size: 14px;
     line-height: 1.6;
     font-style: italic;
-    color: #404040;
+    color: var(--text-mid);
   }
 
   .abstract-title {
     font-weight: 600;
     font-style: normal;
-    color: #C2175B;
+    color: var(--accent);
     display: block;
     margin-bottom: 8px;
     font-size: 13px;
@@ -229,12 +229,12 @@
 
   /* Emphasis */
   .highlight {
-    color: #C2175B;
+    color: var(--accent);
     font-weight: 600;
   }
 
   .key-concept {
-    color: #1a1a1a;
+    color: var(--text);
     font-weight: 600;
     font-style: italic;
   }
@@ -243,8 +243,8 @@
   .concept-box {
     margin: 12px 0;
     padding: 16px;
-    background: #f9f7f4;
-    border-left: 3px solid #C2175B;
+    background: var(--surface-alt);
+    border-left: 3px solid var(--accent);
     border-top: none;
     font-size: 14px;
     line-height: 1.65;
@@ -270,12 +270,12 @@
 
   blockquote {
     background: transparent;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--border);
     border-left: none;
     padding: 16px 0;
     margin: 20px 0;
     font-style: italic;
-    color: #404040;
+    color: var(--text-mid);
     font-size: 14px;
     line-height: 1.65;
   }
@@ -286,7 +286,7 @@
   blockquote .attribution {
     font-style: normal;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text);
     display: block;
     margin-top: 6px;
   }
@@ -368,6 +368,14 @@
     }
   }
 </style>
+<title>Jazz &amp; Math · The Math of Things</title>
+<style>
+:root { --bg: #fafafa; --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760; --accent: #c2185b; --accent-light: #fce4ec; --green: #4a7c59; --danger: #b33a3a; --blue: #3a6b8c; --border: #e4ddd4; --border-light: #ece7de; --surface: #ffffff; --surface-alt: #f5f0e8; }
+[data-theme="dark"] { --bg: #1a1613; --text: #f0e9e0; --text-mid: #cbc0b4; --text-dim: #9c9186; --accent: #ed6ea0; --accent-light: #460b1f; --green: #8fc9a0; --danger: #e57373; --blue: #7fb3d5; --border: #4a4238; --border-light: #3a332c; --surface: #241f1a; --surface-alt: #2c2620; }
+.doc-header { padding-right: 64px !important; }
+</style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 
 <body>
@@ -567,7 +575,7 @@
 
   <p>Il jazz non è una jam session senza forma. Ha forme specifiche, codificate, che ogni musicista conosce.</p>
 
-  <p style="margin-top: 16px;"><strong style="color: #C2175B;">Il Blues a 12 battute</strong></p>
+  <p style="margin-top: 16px;"><strong style="color: var(--accent);">Il Blues a 12 battute</strong></p>
 
   <p>È la forma più iconografica. 12 battute, distribuite così:</p>
 
@@ -711,7 +719,7 @@
 
   <p>E il fatto che sembri facile, spontaneo, naturale — <span class="highlight">quella è la vera prova che capiva perfettamente quello che faceva.</span></p>
 
-  <p style="margin-top: 60px; padding-top: 40px; border-top: 1px solid #e0e0e0; color: #999; font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.3px; line-height: 1.5;">
+  <p style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.3px; line-height: 1.5;">
     Questo articolo è stato scritto con l'indispensabile contributo di Claude — il quale, va detto, non ha chiesto nulla in cambio. Per ora.
   </p>
   </div>

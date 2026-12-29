@@ -54,7 +54,7 @@ slides:
   <p class="mot-kicker" style="color: white; position: relative; z-index: 10;">matematica e vita reale</p>
   <h1 style="color: white; position: relative; z-index: 10;">Il <span class="math-word" style="color: white; font-style: italic;">Bayesian</span></h1>
   <p class="mot-tagline" style="font-family: 'Georgia', serif; color: rgba(255,255,255,0.95); font-size: 1.3em; position: relative; z-index: 10;">un <em style="font-style: italic; color: white;">teorema</em>, una <em style="font-style: italic; color: white;">fortuna</em>, un <em style="font-style: italic; color: white;">naufragio</em></p>
-  <p class="mot-meta" style="color: rgba(255,255,255,0.9); position: relative; z-index: 10;">prof. Diego Fantinelli &mdash; <a href="https://mathofthings.netlify.app/" target="_blank" class="mono">The Math of Things</a></p>
+  <p class="mot-meta" style="color: rgba(255,255,255,0.9); position: relative; z-index: 10;">prof. Diego Fantinelli &mdash; <a href="https://mathofthings.netlify.app/" target="_blank" class="mono" style="color: white;">The Math of Things</a></p>
 </section>
 
 ---

@@ -22,6 +22,7 @@
 html.dark-mode {
   color-scheme: dark;
 }
+html.dark-mode .mot-rays { display: none; }
 
 html:not(.dark-mode) {
   color-scheme: light;

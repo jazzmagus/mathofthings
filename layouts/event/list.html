@@ -24,11 +24,11 @@
         {{ $link := .Params.external_link | default .RelPermalink }}
         <a href="{{ $link }}" class="article-item-link" {{ if .Params.external_link }}target="_blank" rel="noopener"{{ end }}>
           <div class="article-content">
-            <h3 class="article-title">{{ $title }}{{ if .Params.is_reserved }} <svg class="reserved-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Protetto da password"><title>Protetto da password</title><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{{ end }}</h3>
+            <h3 class="article-title">{{ $title }}{{ if .Params.is_reserved }} <span class="reserved-lock" title="Protetto da password">{{ partial "icon.html" "lock" }}<span class="sr-only">Protetto da password</span></span>{{ end }}</h3>
             <p class="article-meta">
               <span class="article-summary">{{ .Params.summary | default .Summary }}</span>
               <span class="article-date">
-                {{ .Date.Format "2 Jan 2006" }}
+                {{ .Date | time.Format "2 Jan 2006" }}
                 {{ with .Params.location }} · {{ . }}{{ end }}
               </span>
             </p>
@@ -49,11 +49,11 @@
         {{ $link := .Params.external_link | default .RelPermalink }}
         <a href="{{ $link }}" class="article-item-link" {{ if .Params.external_link }}target="_blank" rel="noopener"{{ end }}>
           <div class="article-content">
-            <h3 class="article-title">{{ $title }}{{ if .Params.is_reserved }} <svg class="reserved-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Protetto da password"><title>Protetto da password</title><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{{ end }}</h3>
+            <h3 class="article-title">{{ $title }}{{ if .Params.is_reserved }} <span class="reserved-lock" title="Protetto da password">{{ partial "icon.html" "lock" }}<span class="sr-only">Protetto da password</span></span>{{ end }}</h3>
             <p class="article-meta">
               <span class="article-summary">{{ .Params.summary | default .Summary }}</span>
               <span class="article-date">
-                {{ .Date.Format "2 Jan 2006" }}
+                {{ .Date | time.Format "2 Jan 2006" }}
                 {{ with .Params.location }} · {{ . }}{{ end }}
               </span>
             </p>

@@ -28,11 +28,28 @@ MathJax = {
   --danger:#b33a3a; --danger-light:#fdf0f0;
   --radius:8px; --shadow:0 1px 3px rgba(44,37,32,.04);
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #ed6ea0;
+  --accent-light: #460b1f;
+  --green: #8fc9a0;
+  --green-light: #1a2e20;
+  --danger: #e57373;
+  --danger-light: #3a1f1f;
+  --shadow: 0 1px 3px rgba(0,0,0,.35);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16.5px;opacity:0;transition:opacity .3s}
 
-.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-light);height:52px;display:flex;align-items:center;padding:0 clamp(16px,4vw,40px);gap:16px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-light);height:52px;display:flex;align-items:center;padding:0 clamp(16px,4vw,40px);gap:16px}
 .topbar-brand{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--text);white-space:nowrap}
 .topbar-tag{font-family:'Fira Code',monospace;font-size:.68rem;color:var(--text-dim);letter-spacing:1px;flex:1}
 .topbar-home{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-dim);text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -94,16 +111,18 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .rev-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;cursor:pointer;text-decoration:none}
 .rev-cell.ok{background:var(--green-light);color:var(--green);border:1px solid var(--green)}
 .rev-cell.err{background:var(--danger-light);color:var(--danger);border:1px solid var(--danger)}
-.btn-retry{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;padding:11px 26px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
+.btn-retry{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;padding:11px 26px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
 .btn-retry:hover{filter:brightness(.92)}
 
-.submit-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(250,247,242,.97);backdrop-filter:blur(8px);border-top:1px solid var(--border-light);padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.submit-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--bg);backdrop-filter:blur(8px);border-top:1px solid var(--border-light);padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .submit-count{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--text-dim)}
 .submit-count b{color:var(--accent)}
-.btn-submit{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;padding:12px 30px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
+.btn-submit{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;padding:12px 30px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:8px;cursor:pointer;transition:filter .2s}
 .btn-submit:hover{filter:brightness(.92)}
 .btn-submit:disabled{opacity:.45;cursor:default}
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 

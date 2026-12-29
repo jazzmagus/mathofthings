@@ -59,7 +59,7 @@ gallery_item:
 
 Pari a un **petabyte** (un milione di gigabyte), l'equivalente di circa `156 milioni di smartphone moderni da 64 GB`: è questa la capacità di memoria del cervello umano, secondo una ricerca fondamentale pubblicata nel 2016 sulla rivista ["eLife"](https://elifesciences.org/articles/14489).
 
-Secondo lo studio condotto da Terry Sejnowski e il suo team presso il [Salk Institute for Biological Studies](http://www.salk.edu/) in California, la nostra mente sarebbe in grado di memorizzare una quantità di informazioni di almeno [10 volte superiore](https://www.quantamagazine.org/the-brain-is-not-what-it-seems-20160309/) rispetto a quanto creduto prima. "È una scoperta fondamentale nel campo delle neuroscienze", ha commentato lo stesso Sejnowski.
+Secondo lo studio condotto da Terry Sejnowski e il suo team presso il [Salk Institute for Biological Studies](https://www.salk.edu/) in California, la nostra mente sarebbe in grado di memorizzare una quantità di informazioni di almeno [10 volte superiore](https://www.salk.edu/news-release/memory-capacity-of-brain-is-10-times-more-than-previously-thought/) rispetto a quanto creduto prima. "È una scoperta fondamentale nel campo delle neuroscienze", ha commentato lo stesso Sejnowski.
 
 > "Le nuove misurazioni della capacità di memoria del cervello aumentano le stime conservative di un **fattore 10**. Siamo intorno almeno a **un petabyte** (un milione di GB), una dimensione approssimativamente simile all’intero World Wide Web."
 > 

@@ -24,26 +24,16 @@
   document.addEventListener('DOMContentLoaded', function() {
     const themeLink = document.querySelector('.theme-dropdown .nav-link');
 
-    function getCurrentTheme() {
-      // Check which menu item is active
-      if (document.querySelector('.theme-dropdown .js-set-theme-light.dropdown-item-active')) {
-        return 'light';
-      } else if (document.querySelector('.theme-dropdown .js-set-theme-dark.dropdown-item-active')) {
-        return 'dark';
-      }
-      return 'light'; // default
-    }
-
     if (themeLink) {
       themeLink.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
 
-        // Get current theme from active menu item
-        const currentTheme = getCurrentTheme();
+        // Con la preferenza "auto" conta il tema effettivo: serve un solo clic.
+        const newTheme = document.body.classList.contains('dark') ? 'light' : 'dark';
 
-        // Toggle theme
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        // Stessa scelta anche nelle lezioni e nelle altre pagine statiche (mot-theme.js).
+        try { localStorage.setItem('mot-lezioni-theme', newTheme); } catch (err) {}
 
         // Click the corresponding menu item
         const menuItemClass = newTheme === 'light' ? 'js-set-theme-light' : 'js-set-theme-dark';

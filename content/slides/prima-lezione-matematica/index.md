@@ -7,6 +7,7 @@ categories: [lesson]
 date: "2026-07-09T00:00:00Z"
 draft: false
 unlisted: true
+private: true
 slides:
   theme: mathofthings
   transition: convex

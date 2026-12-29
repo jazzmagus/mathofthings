@@ -305,17 +305,6 @@
       transform: translateY(-1px);
     }
 
-    .theme-toggle-btn .icon-sun { display: none; }
-
-    html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
-    html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
-
-    @media (prefers-color-scheme: dark) {
-      .theme-toggle-btn .icon-moon { display: none; }
-      .theme-toggle-btn .icon-sun { display: block; }
-      html[data-theme="light"] .theme-toggle-btn .icon-moon { display: block; }
-      html[data-theme="light"] .theme-toggle-btn .icon-sun { display: none; }
-    }
 
     .pdf-download-btn {
       display: inline-block;
@@ -396,21 +385,22 @@
       }
     }
   </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
   <div class="page-toolbar">
     <a href="/" class="back-link">← torna al sito</a>
     <div class="toolbar-actions">
-      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambia tema chiaro/scuro" title="Cambia tema chiaro/scuro">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 1v1.5"/><path d="M4.5 4.5l1 1"/><path d="M19.5 4.5l-1 1"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Cambia tema chiaro/scuro" title="Cambia tema chiaro/scuro">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 16.5c.2-.9.6-1.5 1.2-2.1.8-.8 1.3-1.9 1.3-3.4a5 5 0 0 0-10 0c0 1.5.5 2.6 1.3 3.4.6.6 1 1.2 1.2 2.1"/><path d="M9.5 19.5h5"/><path d="M10.5 22.5h3"/><g class="mot-rays"><path d="M12 1.5v1"/><path d="M4.6 3.6l.7.7"/><path d="M19.4 3.6l-.7.7"/><path d="M1.5 11h1"/><path d="M21.5 11h1"/></g></svg>
       </button>
       <a href="programma-quinta.pdf" class="pdf-download-btn" download>Scarica PDF</a>
     </div>
   </div>
 
   <header>
-    <h1 style="font-size: 4rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.2rem; font-family: Georgia, serif;">Programmazione</h1>
+    <h1 style="font-size: clamp(1.8rem, 8.4vw, 4rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.2rem; font-family: Georgia, serif;">Programmazione</h1>
     <h2 style="font-size: 3.8rem; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; font-family: Georgia, serif; border: none; padding-left: 0;">Classi <em style="color: var(--primary); font-style: italic;">Quinte</em></h2>
     <p style="font-size: 1.8rem; font-family: 'JetBrains Mono', monospace; font-weight: 600; margin-bottom: 1.2rem; color: var(--primary);">Matematica – Serale</p>
     <p class="meta">IIS "G. A. Remondini" — a.s. 2026/'27 — Prof. Diego Fantinelli</p>
@@ -607,32 +597,6 @@
 
     // Load state on page load
     loadCheckboxState();
-
-    // Tema chiaro/scuro manuale (indipendente dal sistema operativo)
-    (function () {
-      var THEME_KEY = 'programmi-theme';
-      var root = document.documentElement;
-      var btn = document.getElementById('themeToggleBtn');
-
-      function apply(theme) {
-        if (theme === 'light' || theme === 'dark') {
-          root.setAttribute('data-theme', theme);
-        } else {
-          root.removeAttribute('data-theme');
-        }
-      }
-
-      apply(localStorage.getItem(THEME_KEY));
-
-      btn.addEventListener('click', function () {
-        var current = root.getAttribute('data-theme');
-        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var effectiveDark = current ? current === 'dark' : systemDark;
-        var next = effectiveDark ? 'light' : 'dark';
-        apply(next);
-        localStorage.setItem(THEME_KEY, next);
-      });
-    })();
   </script>
 <script data-goatcounter="https://mathofthings.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

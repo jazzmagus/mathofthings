@@ -24,6 +24,23 @@ MathJax = {
   --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
   --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #7fb3d5;
+  --accent-light: #1a2e3a;
+  --blue: #7fb3d5;
+  --green: #8fc9a0;
+  --gold: #e0b34d;
+  --danger: #e57373;
+  --purple: #b57bd6;
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family:'Georgia',serif; background:var(--bg); color:var(--text);
@@ -31,7 +48,7 @@ body {
 }
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.96); border-bottom:1px solid var(--border-light);
+  background:var(--bg); border-bottom:1px solid var(--border-light);
   height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
 }
 .topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
@@ -85,7 +102,7 @@ h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem;
 .acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
 .acc-item:last-child { border-bottom:none; }
 .acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
-.acc-num { width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:var(--on-accent,#fff); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
 .acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
 .acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
 .acc-item.open .acc-arrow { transform:rotate(180deg); }
@@ -126,6 +143,8 @@ svg.fig { width:100%; height:auto; display:block; margin:14px 0; }
   .acc-arrow { display:none; }
 }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 
@@ -175,10 +194,10 @@ const SVG_MCU = R`<svg class="fig" viewBox="0 0 480 270" role="img" aria-label="
   <line x1="256.6" y1="90" x2="213.3" y2="115" stroke="#b33a3a" stroke-width="2.6" marker-end="url(#ah-a)"/>
   <text x="170" y="160" text-anchor="middle">centro</text>
   <text x="188" y="112" class="big">R</text>
-  <text x="236" y="30" style="fill:#3a6b8c;font-weight:600">v (tangente)</text>
-  <text x="268" y="134" style="fill:#b33a3a;font-weight:600">a_c (verso il centro)</text>
+  <text x="236" y="30" style="fill:var(--blue);font-weight:600">v (tangente)</text>
+  <text x="268" y="134" style="fill:var(--danger);font-weight:600">a_c (verso il centro)</text>
   <path d="M 296 180 A 100 100 0 0 1 270 222" fill="none" stroke="#3a6b8c" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <text x="306" y="216" style="fill:#5a524a">moto antiorario</text>
+  <text x="306" y="216" style="fill:var(--text-mid)">moto antiorario</text>
 </svg>`;
 
 const SVG_RAD = R`<svg class="fig" viewBox="0 0 400 230" role="img" aria-label="Definizione di radiante: arco uguale al raggio">
@@ -189,11 +208,11 @@ const SVG_RAD = R`<svg class="fig" viewBox="0 0 400 230" role="img" aria-label="
   <path d="M 170 120 A 30 30 0 0 0 164.8 102.6" fill="none" stroke="#5a524a" stroke-width="1.4"/>
   <circle cx="140" cy="120" r="3" fill="#2c2520"/>
   <text x="182" y="138" class="big">R</text>
-  <text x="152" y="76" class="big" style="fill:#2c2520">R</text>
-  <text x="238" y="86" style="fill:#3a6b8c;font-weight:600">arco = R</text>
+  <text x="152" y="76" class="big" style="fill:var(--text)">R</text>
+  <text x="238" y="86" style="fill:var(--blue);font-weight:600">arco = R</text>
   <text x="172" y="112" class="big">θ</text>
-  <text x="250" y="170" style="fill:#5a524a">θ = 1 rad</text>
-  <text x="250" y="188" style="fill:#5a524a">circa 57,3°</text>
+  <text x="250" y="170" style="fill:var(--text-mid)">θ = 1 rad</text>
+  <text x="250" y="188" style="fill:var(--text-mid)">circa 57,3°</text>
 </svg>`;
 
 const SVG_DV = R`<svg class="fig" viewBox="0 0 560 230" role="img" aria-label="Variazione del vettore velocità tra due istanti: differenza di vettori">
@@ -206,12 +225,12 @@ const SVG_DV = R`<svg class="fig" viewBox="0 0 560 230" role="img" aria-label="V
   <line x1="90" y1="190" x2="90" y2="80" stroke="#4a7c59" stroke-width="2.6" marker-end="url(#dv2)"/>
   <line x1="200" y1="190" x2="95" y2="85" stroke="#b33a3a" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#dv3)"/>
   <circle cx="90" cy="190" r="3.5" fill="#2c2520"/>
-  <text x="140" y="212" style="fill:#3a6b8c;font-weight:600">v₁</text>
-  <text x="62" y="140" style="fill:#4a7c59;font-weight:600">v₂</text>
-  <text x="176" y="158" style="fill:#b33a3a;font-weight:600">Δv = v₂ − v₁</text>
-  <text x="220" y="70" style="fill:#5a524a">Curva di 90°: v₁ e v₂ hanno lo stesso</text>
-  <text x="220" y="88" style="fill:#5a524a">modulo ma direzioni perpendicolari.</text>
-  <text x="220" y="116" style="fill:#5a524a">Per Pitagora: |Δv| = v·√2</text>
+  <text x="140" y="212" style="fill:var(--blue);font-weight:600">v₁</text>
+  <text x="62" y="140" style="fill:var(--green);font-weight:600">v₂</text>
+  <text x="176" y="158" style="fill:var(--danger);font-weight:600">Δv = v₂ − v₁</text>
+  <text x="220" y="70" style="fill:var(--text-mid)">Curva di 90°: v₁ e v₂ hanno lo stesso</text>
+  <text x="220" y="88" style="fill:var(--text-mid)">modulo ma direzioni perpendicolari.</text>
+  <text x="220" y="116" style="fill:var(--text-mid)">Per Pitagora: |Δv| = v·√2</text>
 </svg>`;
 
 const SVG_VR = R`<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Grafico della velocità tangenziale in funzione della distanza dal centro: una retta per l'origine">
@@ -225,7 +244,7 @@ const SVG_VR = R`<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="G
   <text x="56" y="16">v (m/s)</text>
   <text x="104" y="216">0,1</text><text x="164" y="216">0,2</text><text x="224" y="216">0,3</text><text x="284" y="216">0,4</text><text x="344" y="216">0,5</text>
   <text x="14" y="172">0,63</text><text x="14" y="44">3,14</text>
-  <text x="80" y="70" style="fill:#3a6b8c;font-weight:600">pendenza = ω = 6,28 rad/s</text>
+  <text x="80" y="70" style="fill:var(--blue);font-weight:600">pendenza = ω = 6,28 rad/s</text>
 </svg>`;
 
 const SVG_CINGHIA = R`<img class="fig" src="cinghia.jpg" alt="Due pulegge collegate da una cinghia: stessa velocità sul bordo, ω1R1 = ω2R2">`;

@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<title>Problema e modello · Equazioni di 2° grado</title>
+<style>
+:root { --off: #cfc6ba; --bg: #faf7f2; --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760; --accent: #c2185b; --accent-light: #fce4ec; --green: #4a7c59; --danger: #b33a3a; --blue: #3a6b8c; --border: #e4ddd4; --border-light: #ece7de; --surface: #ffffff; --surface-alt: #f5f0e8; }
+[data-theme="dark"] { --off: #6b6258; --bg: #1a1613; --text: #f0e9e0; --text-mid: #cbc0b4; --text-dim: #9c9186; --accent: #ed6ea0; --accent-light: #460b1f; --green: #8fc9a0; --danger: #e57373; --blue: #7fb3d5; --border: #4a4238; --border-light: #3a332c; --surface: #241f1a; --surface-alt: #2c2620; }
+header > div { padding-right: 64px !important; }
+@media (max-width: 640px) { header > div > div:nth-last-child(2) { display: none !important; } header > div { gap: 12px !important; } header > div > div { white-space: normal !important; } }
+</style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,27 +21,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#faf7f2;font-family:Georgia,'Times New Roman',serif;color:#2c2520;-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:var(--bg);font-family:Georgia,'Times New Roman',serif;color:var(--text);-webkit-font-smoothing:antialiased;}
   *{box-sizing:border-box;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-  ::selection{background:#fce4ec;}
+  ::selection{background:var(--accent-light);}
   button{font:inherit;}
 </style>
 </helmet>
 
 <div style="min-height:100vh;">
 
-  <header style="position:sticky;top:0;z-index:50;background:rgba(250,247,242,.93);backdrop-filter:blur(8px);border-bottom:1px solid #ece7de;">
+  <header style="position:sticky;top:0;z-index:50;background:var(--bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-light);">
     <div style="max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:14px 32px;">
-      <a href="https://mathofthings.netlify.app/" style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:#a89c8e;text-decoration:none;white-space:nowrap;transition:color .18s;" style-hover="color:#c2185b;"><span style="font-size:.9rem;line-height:1;">←</span> home</a>
-      <div style="width:1px;height:18px;background:#e4ddd4;flex:none;"></div>
-      <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.02rem;color:#2c2520;white-space:nowrap;">Modelli · Equazioni di 2° grado</div>
+      <a href="https://mathofthings.netlify.app/" style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--text-dim);text-decoration:none;white-space:nowrap;transition:color .18s;" style-hover="color:var(--accent);"><span style="font-size:.9rem;line-height:1;">←</span> home</a>
+      <div style="width:1px;height:18px;background:var(--border);flex:none;"></div>
+      <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.02rem;color:var(--text);white-space:nowrap;">Modelli · Equazioni di 2° grado</div>
       <div style="flex:1;display:flex;gap:5px;align-items:center;justify-content:center;">
         <sc-for list="{{ dots }}" as="d" hint-placeholder-count="11">
           <span style="{{ d.style }}"></span>
         </sc-for>
       </div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#6e6760;white-space:nowrap;">{{ counter }}</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text-dim);white-space:nowrap;">{{ counter }}</div>
     </div>
   </header>
 
@@ -43,48 +52,48 @@
 
         <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
           <div style="animation:fadeUp .5s ease;">
-            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:#c2185b;margin-bottom:16px;">Matematica · Modelli dal mondo reale</div>
-            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.12;margin:0 0 22px;color:#2c2520;">Un indovinello vero,<br>un'equazione di <em style="font-style:italic;color:#c2185b;">secondo grado</em></h1>
-            <p style="font-size:1.1rem;line-height:1.75;color:#5a524a;max-width:610px;margin:0 0 18px;">Si alza il livello. Stavolta l'incognita non se ne sta buona: si moltiplica per sé stessa. E quando appare quel piccolo <em style="font-style:italic">n²</em>, l'equazione smette di darti una sola risposta — te ne offre <strong>due</strong>.</p>
-            <p style="font-size:1.02rem;line-height:1.7;color:#6e6760;max-width:610px;margin:0;">Il bello viene dopo: una delle due risposte è giusta, l'altra è un fantasma algebrico. Tocca a te capire quale tenere e quale lasciare andare. Passo dopo passo, dalle parole al modello.</p>
+            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Matematica · Modelli dal mondo reale</div>
+            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.12;margin:0 0 22px;color:var(--text);">Un indovinello vero,<br>un'equazione di <em style="font-style:italic;color:var(--accent);">secondo grado</em></h1>
+            <p style="font-size:1.1rem;line-height:1.75;color:var(--text-mid);max-width:610px;margin:0 0 18px;">Si alza il livello. Stavolta l'incognita non se ne sta buona: si moltiplica per sé stessa. E quando appare quel piccolo <em style="font-style:italic">n²</em>, l'equazione smette di darti una sola risposta — te ne offre <strong>due</strong>.</p>
+            <p style="font-size:1.02rem;line-height:1.7;color:var(--text-dim);max-width:610px;margin:0;">Il bello viene dopo: una delle due risposte è giusta, l'altra è un fantasma algebrico. Tocca a te capire quale tenere e quale lasciare andare. Passo dopo passo, dalle parole al modello.</p>
           </div>
         </sc-if>
 
         <sc-if value="{{ isProblem }}" hint-placeholder-val="{{ false }}">
           <div style="animation:fadeUp .4s ease;">
-            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:#c2185b;margin-bottom:14px;">Il problema</div>
-            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.14;margin:0 0 18px;color:#2c2520;">Il mistero dei <em style="font-style:italic;color:#c2185b;">78 cin cin</em></h1>
-            <p style="font-size:1.05rem;line-height:1.75;color:#5a524a;margin:0 0 8px;">Cenone di Capodanno, casa di zia Wanda. A mezzanotte tutti si alzano e, come ogni anno, <strong>ognuno brinda una volta con ciascun altro</strong>: un solo, sacro «cin cin» per ogni coppia di invitati. Cugino Berto, che si annoia, li conta tutti uno per uno: <strong>78 tintinnii</strong> esatti.</p>
+            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">Il problema</div>
+            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.14;margin:0 0 18px;color:var(--text);">Il mistero dei <em style="font-style:italic;color:var(--accent);">78 cin cin</em></h1>
+            <p style="font-size:1.05rem;line-height:1.75;color:var(--text-mid);margin:0 0 8px;">Cenone di Capodanno, casa di zia Wanda. A mezzanotte tutti si alzano e, come ogni anno, <strong>ognuno brinda una volta con ciascun altro</strong>: un solo, sacro «cin cin» per ogni coppia di invitati. Cugino Berto, che si annoia, li conta tutti uno per uno: <strong>78 tintinnii</strong> esatti.</p>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0;">
-              <div style="background:#fff;border:1px solid #e4ddd4;border-radius:10px;padding:20px;">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:#c2185b;font-weight:700;margin-bottom:10px;">La regola</div>
-                <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:8px;color:#2c2520;">Tutti con tutti</div>
-                <p style="font-size:.92rem;color:#5a524a;margin:0;line-height:1.55;">Ogni invitato fa un cin cin con ciascuno degli altri. Una volta sola, mai con sé stesso.</p>
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;">La regola</div>
+                <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:8px;color:var(--text);">Tutti con tutti</div>
+                <p style="font-size:.92rem;color:var(--text-mid);margin:0;line-height:1.55;">Ogni invitato fa un cin cin con ciascuno degli altri. Una volta sola, mai con sé stesso.</p>
               </div>
-              <div style="background:#fff;border:1px solid #e4ddd4;border-radius:10px;padding:20px;">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:#3a6b8c;font-weight:700;margin-bottom:10px;">Il dato</div>
-                <div style="font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;margin-bottom:8px;color:#2c2520;">78 <span style="font-size:.92rem;font-weight:400;color:#6e6760;">cin cin contati</span></div>
-                <p style="font-size:.92rem;color:#5a524a;margin:0;line-height:1.55;">Berto giura di non averne perso nemmeno uno. È l'unico numero certo della serata.</p>
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:10px;">Il dato</div>
+                <div style="font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;margin-bottom:8px;color:var(--text);">78 <span style="font-size:.92rem;font-weight:400;color:var(--text-dim);">cin cin contati</span></div>
+                <p style="font-size:.92rem;color:var(--text-mid);margin:0;line-height:1.55;">Berto giura di non averne perso nemmeno uno. È l'unico numero certo della serata.</p>
               </div>
             </div>
 
-            <div style="background:#f5f0e8;border-left:2px solid #c2185b;padding:16px 20px;border-radius:0 8px 8px 0;">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#c2185b;font-weight:700;margin-bottom:6px;">La domanda</div>
-              <p style="font-size:1.06rem;color:#2c2520;margin:0;line-height:1.62;">Senza foto, senza lista, senza ricontare le sedie: <strong>quante persone</strong> erano sedute esattamente a quel tavolo?</p>
+            <div style="background:var(--surface-alt);border-left:2px solid var(--accent);padding:16px 20px;border-radius:0 8px 8px 0;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;">La domanda</div>
+              <p style="font-size:1.06rem;color:var(--text);margin:0;line-height:1.62;">Senza foto, senza lista, senza ricontare le sedie: <strong>quante persone</strong> erano sedute esattamente a quel tavolo?</p>
             </div>
-            <p style="font-family:'Fira Code',monospace;font-size:.82rem;color:#6e6760;margin:20px 0 0;">Sembra un rompicapo da cenone. È un'equazione di secondo grado travestita da brindisi.</p>
+            <p style="font-family:'Fira Code',monospace;font-size:.82rem;color:var(--text-dim);margin:20px 0 0;">Sembra un rompicapo da cenone. È un'equazione di secondo grado travestita da brindisi.</p>
           </div>
         </sc-if>
 
         <sc-if value="{{ isChoice }}" hint-placeholder-val="{{ false }}">
           <div style="animation:fadeUp .4s ease;">
-            <div style="font-family:'Fira Code',monospace;font-size:.7rem;letter-spacing:2.2px;text-transform:uppercase;color:#c2185b;margin-bottom:13px;">{{ tag }}</div>
-            <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.4rem,2.8vw,1.9rem);line-height:1.26;color:#2c2520;margin:0 0 10px;">{{ q }}</h2>
-            <p style="font-size:.96rem;color:#6e6760;margin:0 0 26px;line-height:1.6;">{{ hint }}</p>
+            <div style="font-family:'Fira Code',monospace;font-size:.7rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent);margin-bottom:13px;">{{ tag }}</div>
+            <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.4rem,2.8vw,1.9rem);line-height:1.26;color:var(--text);margin:0 0 10px;">{{ q }}</h2>
+            <p style="font-size:.96rem;color:var(--text-dim);margin:0 0 26px;line-height:1.6;">{{ hint }}</p>
             <div style="display:flex;flex-direction:column;gap:11px;">
               <sc-for list="{{ opts }}" as="opt" hint-placeholder-count="4">
-                <button onClick="{{ opt.onClick }}" style="{{ opt.card }}" style-hover="border-color:#c2185b;">
+                <button onClick="{{ opt.onClick }}" style="{{ opt.card }}" style-hover="border-color:var(--accent);">
                   <span style="{{ opt.letterStyle }}">{{ opt.letter }}</span>
                   <span style="{{ opt.labelStyle }}">{{ opt.label }}</span>
                   <span style="{{ opt.iconStyle }}">{{ opt.icon }}</span>
@@ -94,7 +103,7 @@
             <sc-if value="{{ feedback }}" hint-placeholder-val="{{ false }}">
               <div style="{{ feedbackStyle }}">
                 <div style="{{ feedbackLabelStyle }}">{{ feedbackLabel }}</div>
-                <p style="font-size:.98rem;line-height:1.62;color:#2c2520;margin:0;">{{ feedback }}</p>
+                <p style="font-size:.98rem;line-height:1.62;color:var(--text);margin:0;">{{ feedback }}</p>
               </div>
             </sc-if>
           </div>
@@ -102,57 +111,57 @@
 
         <sc-if value="{{ isReveal }}" hint-placeholder-val="{{ false }}">
           <div style="animation:fadeUp .4s ease;">
-            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:#c2185b;margin-bottom:14px;">La soluzione</div>
-            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.14;margin:0 0 14px;color:#2c2520;">Due strade, <em style="font-style:italic;color:#c2185b;">una formula</em></h1>
-            <p style="font-size:1.04rem;line-height:1.7;color:#5a524a;margin:0;">Per il secondo grado c'è un attrezzo universale: la formula risolutiva. Le diamo in pasto i tre coefficienti e lei sputa fuori le soluzioni.</p>
+            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">La soluzione</div>
+            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.14;margin:0 0 14px;color:var(--text);">Due strade, <em style="font-style:italic;color:var(--accent);">una formula</em></h1>
+            <p style="font-size:1.04rem;line-height:1.7;color:var(--text-mid);margin:0;">Per il secondo grado c'è un attrezzo universale: la formula risolutiva. Le diamo in pasto i tre coefficienti e lei sputa fuori le soluzioni.</p>
 
-            <div style="background:#fff;border:1px solid #e4ddd4;border-radius:10px;padding:6px 12px;margin:24px 0;">
-              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid #ece7de;animation:fadeUp .5s ease both;animation-delay:.04s;">
-                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:#6e6760;">La formula risolutiva</div>
-                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:#2c2520;">n = (−b ± √(b² − 4ac)) / 2a</div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 12px;margin:24px 0;">
+              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid var(--border-light);animation:fadeUp .5s ease both;animation-delay:.04s;">
+                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);">La formula risolutiva</div>
+                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--text);">n = (−b ± √(b² − 4ac)) / 2a</div>
               </div>
-              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid #ece7de;animation:fadeUp .5s ease both;animation-delay:.10s;">
-                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:#6e6760;">Sostituisco a=1, b=−1, c=−156</div>
-                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:#2c2520;">n = (1 ± √(1 + 624)) / 2</div>
+              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid var(--border-light);animation:fadeUp .5s ease both;animation-delay:.10s;">
+                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);">Sostituisco a=1, b=−1, c=−156</div>
+                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--text);">n = (1 ± √(1 + 624)) / 2</div>
               </div>
-              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid #ece7de;animation:fadeUp .5s ease both;animation-delay:.16s;">
-                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:#6e6760;">Il discriminante è un quadrato perfetto</div>
-                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:#2c2520;">√625 = 25</div>
+              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid var(--border-light);animation:fadeUp .5s ease both;animation-delay:.16s;">
+                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);">Il discriminante è un quadrato perfetto</div>
+                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--text);">√625 = 25</div>
               </div>
-              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid #ece7de;animation:fadeUp .5s ease both;animation-delay:.22s;">
-                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:#6e6760;">Due strade: il ± si sdoppia</div>
-                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:#2c2520;">n = (1 ± 25) / 2</div>
+              <div style="display:flex;align-items:center;gap:18px;padding:13px 8px;border-bottom:1px solid var(--border-light);animation:fadeUp .5s ease both;animation-delay:.22s;">
+                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);">Due strade: il ± si sdoppia</div>
+                <div style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--text);">n = (1 ± 25) / 2</div>
               </div>
               <div style="display:flex;align-items:center;gap:18px;padding:18px 8px;animation:fadeUp .5s ease both;animation-delay:.30s;">
-                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:#4a7c59;font-weight:700;">Soluzioni</div>
+                <div style="flex:none;width:240px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.8px;text-transform:uppercase;color:var(--green);font-weight:700;">Soluzioni</div>
                 <div style="display:flex;align-items:baseline;gap:18px;">
-                  <span style="font-family:Georgia,serif;font-style:italic;font-size:2.2rem;color:#4a7c59;font-weight:600;">n = 13</span>
-                  <span style="font-family:Georgia,serif;font-style:italic;font-size:1.4rem;color:#a89c8e;">oppure&nbsp;&nbsp;n = −12</span>
+                  <span style="font-family:Georgia,serif;font-style:italic;font-size:2.2rem;color:var(--green);font-weight:600;">n = 13</span>
+                  <span style="font-family:Georgia,serif;font-style:italic;font-size:1.4rem;color:var(--text-dim);">oppure&nbsp;&nbsp;n = −12</span>
                 </div>
               </div>
             </div>
 
-            <p style="font-size:1.04rem;line-height:1.72;color:#5a524a;margin:0;">Due numeri usciti dalla stessa formula. Ma una festa con <em style="font-style:italic">meno dodici</em> invitati non si è mai vista. Quale delle due soluzioni sopravvive al mondo reale?</p>
+            <p style="font-size:1.04rem;line-height:1.72;color:var(--text-mid);margin:0;">Due numeri usciti dalla stessa formula. Ma una festa con <em style="font-style:italic">meno dodici</em> invitati non si è mai vista. Quale delle due soluzioni sopravvive al mondo reale?</p>
           </div>
         </sc-if>
 
         <sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
           <div style="animation:fadeUp .4s ease;">
-            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:#c2185b;margin-bottom:14px;">Verifica e morale</div>
-            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.14;margin:0 0 22px;color:#2c2520;">Da indovinello a <em style="font-style:italic;color:#c2185b;">decisione</em></h1>
+            <div style="font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">Verifica e morale</div>
+            <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.14;margin:0 0 22px;color:var(--text);">Da indovinello a <em style="font-style:italic;color:var(--accent);">decisione</em></h1>
 
-            <div style="background:rgba(74,124,89,.07);border-left:2px solid #4a7c59;padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#4a7c59;font-weight:700;margin-bottom:8px;">Verifica con n = 13</div>
-              <p style="font-size:1rem;line-height:1.7;color:#2c2520;margin:0;">Cin cin a testa → <em style="font-style:italic">13 − 1 = 12</em>. &nbsp; Totale → <em style="font-style:italic">13 · 12 : 2 = 156 : 2 = 78</em>. &nbsp; Esattamente i tintinnii di Berto: il modello regge. ✓</p>
+            <div style="background:rgba(74,124,89,.07);border-left:2px solid var(--green);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:24px;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;">Verifica con n = 13</div>
+              <p style="font-size:1rem;line-height:1.7;color:var(--text);margin:0;">Cin cin a testa → <em style="font-style:italic">13 − 1 = 12</em>. &nbsp; Totale → <em style="font-style:italic">13 · 12 : 2 = 156 : 2 = 78</em>. &nbsp; Esattamente i tintinnii di Berto: il modello regge. ✓</p>
             </div>
 
-            <p style="font-size:1.05rem;line-height:1.75;color:#5a524a;margin:0 0 16px;">Tredici persone al tavolo di zia Wanda. La soluzione <em style="font-style:italic">n = −12</em> non era un errore di calcolo: era la formula che fa onestamente il suo dovere, restituendo ogni numero che azzera l'equazione. Sei tu, non lei, a sapere che gli invitati non possono essere negativi.</p>
-            <p style="font-size:1.05rem;line-height:1.75;color:#5a524a;margin:0 0 16px;">È questa la firma del secondo grado: due soluzioni in uscita, e un passo in più di pensiero per scegliere quella vera. Il primo grado non te lo chiedeva mai.</p>
-            <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;line-height:1.55;color:#2c2520;margin:24px 0 0;">Modellare è anche questo: lasciar parlare l'algebra fino in fondo, e poi avere il coraggio di scartare ciò che il mondo non accetta.</p>
+            <p style="font-size:1.05rem;line-height:1.75;color:var(--text-mid);margin:0 0 16px;">Tredici persone al tavolo di zia Wanda. La soluzione <em style="font-style:italic">n = −12</em> non era un errore di calcolo: era la formula che fa onestamente il suo dovere, restituendo ogni numero che azzera l'equazione. Sei tu, non lei, a sapere che gli invitati non possono essere negativi.</p>
+            <p style="font-size:1.05rem;line-height:1.75;color:var(--text-mid);margin:0 0 16px;">È questa la firma del secondo grado: due soluzioni in uscita, e un passo in più di pensiero per scegliere quella vera. Il primo grado non te lo chiedeva mai.</p>
+            <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;line-height:1.55;color:var(--text);margin:24px 0 0;">Modellare è anche questo: lasciar parlare l'algebra fino in fondo, e poi avere il coraggio di scartare ciò che il mondo non accetta.</p>
           </div>
         </sc-if>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid #ece7de;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid var(--border-light);">
           <button onClick="{{ back }}" style="{{ backStyle }}">← Indietro</button>
           <button onClick="{{ primaryAction }}" style="{{ primaryStyle }}">{{ primaryLabel }}</button>
         </div>
@@ -161,30 +170,30 @@
 
       <sc-if value="{{ showAside }}" hint-placeholder-val="{{ false }}">
         <aside style="position:sticky;top:88px;display:flex;flex-direction:column;gap:16px;">
-          <div style="background:#fff;border:1px solid #e4ddd4;border-radius:10px;padding:16px 18px;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:#6e6760;font-weight:600;margin-bottom:12px;">I fatti</div>
-            <div style="font-size:.9rem;color:#2c2520;line-height:1.5;margin-bottom:10px;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1px;color:#c2185b;font-weight:700;">REGOLA</span><br>Ognuno brinda una volta con ciascun altro
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-dim);font-weight:600;margin-bottom:12px;">I fatti</div>
+            <div style="font-size:.9rem;color:var(--text);line-height:1.5;margin-bottom:10px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1px;color:var(--accent);font-weight:700;">REGOLA</span><br>Ognuno brinda una volta con ciascun altro
             </div>
-            <div style="font-size:.9rem;color:#2c2520;line-height:1.5;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1px;color:#3a6b8c;font-weight:700;">CONTEGGIO</span><br>78 cin cin in tutto
+            <div style="font-size:.9rem;color:var(--text);line-height:1.5;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1px;color:var(--blue);font-weight:700;">CONTEGGIO</span><br>78 cin cin in tutto
             </div>
           </div>
 
-          <div style="background:#f5f0e8;border:1px solid #e4ddd4;border-radius:10px;padding:18px;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.6px;text-transform:uppercase;color:#c2185b;font-weight:700;margin-bottom:14px;">Il modello finora</div>
+          <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:18px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px;">Il modello finora</div>
             <sc-if value="{{ hasModel }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column;gap:13px;">
                 <sc-for list="{{ model }}" as="m" hint-placeholder-count="2">
                   <div style="display:flex;flex-direction:column;gap:3px;">
-                    <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.2px;text-transform:uppercase;color:#6e6760;">{{ m.label }}</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim);">{{ m.label }}</div>
                     <div style="{{ m.valStyle }}">{{ m.val }}</div>
                   </div>
                 </sc-for>
               </div>
             </sc-if>
             <sc-if value="{{ noModel }}" hint-placeholder-val="{{ true }}">
-              <p style="font-family:'Fira Code',monospace;font-size:.8rem;color:#8a8078;margin:0;line-height:1.55;">Si costruisce passo dopo passo, con le tue risposte.</p>
+              <p style="font-family:'Fira Code',monospace;font-size:.8rem;color:var(--text-dim);margin:0;line-height:1.55;">Si costruisce passo dopo passo, con le tue risposte.</p>
             </sc-if>
           </div>
         </aside>
@@ -296,9 +305,9 @@ class Component extends DCLogic {
   }
 
   valStyle(formula, hi){
-    if(hi) return 'font-family:Georgia,serif;font-style:italic;font-size:1.25rem;color:#4a7c59;font-weight:600;';
-    if(formula) return 'font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:#2c2520;';
-    return 'font-size:.96rem;color:#2c2520;line-height:1.4;';
+    if(hi) return 'font-family:Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--green);font-weight:600;';
+    if(formula) return 'font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--text);';
+    return 'font-size:.96rem;color:var(--text);line-height:1.4;';
   }
 
   choose(idx){
@@ -358,15 +367,15 @@ class Component extends DCLogic {
         const solved = a.solved;
         const isCorrect = idx === correctIdx;
         const picked = a.picked === idx;
-        let card = 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #e4ddd4;border-radius:9px;padding:15px 18px;cursor:pointer;transition:all .16s;color:#2c2520;';
+        let card = 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:15px 18px;cursor:pointer;transition:all .16s;color:var(--text);';
         let letterBg = '#f5f0e8', letterColor = '#6e6760', icon = '', iconColor = '#b33a3a';
         if(solved && isCorrect){
-          card = 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(74,124,89,.09);border:1.5px solid #4a7c59;border-radius:9px;padding:14.5px 17.5px;transition:all .16s;color:#2c2520;cursor:default;';
+          card = 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(74,124,89,.09);border:1.5px solid var(--green);border-radius:9px;padding:14.5px 17.5px;transition:all .16s;color:var(--text);cursor:default;';
           letterBg = '#4a7c59'; letterColor = '#fff'; icon = '✓'; iconColor = '#4a7c59';
         } else if(solved && !isCorrect){
           card += 'opacity:.4;cursor:default;';
         } else if(!solved && picked){
-          card = 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(179,58,58,.07);border:1.5px solid #b33a3a;border-radius:9px;padding:14.5px 17.5px;cursor:pointer;transition:all .16s;color:#2c2520;';
+          card = 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(179,58,58,.07);border:1.5px solid var(--danger);border-radius:9px;padding:14.5px 17.5px;cursor:pointer;transition:all .16s;color:var(--text);';
           letterBg = '#b33a3a'; letterColor = '#fff'; icon = '✗'; iconColor = '#b33a3a';
         }
         const labelStyle = cur.formula
@@ -420,8 +429,8 @@ class Component extends DCLogic {
       tag: cur.tag || '', q: cur.q || '', hint: cur.hint || '',
       opts,
       feedback, feedbackOk, feedbackLabel,
-      feedbackStyle: 'background:' + (feedbackOk ? 'rgba(74,124,89,.08)' : 'rgba(179,58,58,.06)') + ';border-left:2px solid ' + (feedbackOk ? '#4a7c59' : '#b33a3a') + ';padding:14px 18px;border-radius:0 8px 8px 0;margin-top:20px;animation:fadeUp .3s ease;',
-      feedbackLabelStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:6px;color:' + (feedbackOk ? '#4a7c59' : '#b33a3a') + ';',
+      feedbackStyle: 'background:' + (feedbackOk ? 'rgba(74,124,89,.08)' : 'rgba(179,58,58,.06)') + ';border-left:2px solid ' + (feedbackOk ? 'var(--green)' : 'var(--danger)') + ';padding:14px 18px;border-radius:0 8px 8px 0;margin-top:20px;animation:fadeUp .3s ease;',
+      feedbackLabelStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:6px;color:' + (feedbackOk ? 'var(--green)' : 'var(--danger)') + ';',
       dots, counter: (i + 1) + ' / ' + total,
       model, hasModel: model.length > 0, noModel: model.length === 0,
       showAside,
@@ -429,11 +438,11 @@ class Component extends DCLogic {
       canAdvance,
       primaryLabel,
       primaryStyle: canAdvance
-        ? 'font-family:\'JetBrains Mono\',monospace;font-size:.82rem;letter-spacing:.5px;background:#c2185b;color:#fff;border:none;border-radius:8px;padding:13px 26px;cursor:pointer;transition:all .18s;'
-        : 'font-family:\'JetBrains Mono\',monospace;font-size:.82rem;letter-spacing:.5px;background:#ece7de;color:#a89c8e;border:none;border-radius:8px;padding:13px 26px;cursor:not-allowed;',
+        ? 'font-family:\'JetBrains Mono\',monospace;font-size:.82rem;letter-spacing:.5px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:8px;padding:13px 26px;cursor:pointer;transition:all .18s;'
+        : 'font-family:\'JetBrains Mono\',monospace;font-size:.82rem;letter-spacing:.5px;background:var(--border-light);color:var(--text-dim);border:none;border-radius:8px;padding:13px 26px;cursor:not-allowed;',
       primaryAction: isFinal ? (() => this.restart()) : (canAdvance ? (() => this.next()) : (() => {})),
       backDisabled: i === 0,
-      backStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:.82rem;background:none;border:none;color:' + (i === 0 ? '#cfc6ba' : '#5a524a') + ';cursor:' + (i === 0 ? 'default' : 'pointer') + ';padding:6px 2px;',
+      backStyle: 'font-family:\'JetBrains Mono\',monospace;font-size:.82rem;background:none;border:none;color:' + (i === 0 ? 'var(--off)' : 'var(--text-mid)') + ';cursor:' + (i === 0 ? 'default' : 'pointer') + ';padding:6px 2px;',
       back: () => this.back(),
     };
   }

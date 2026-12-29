@@ -24,6 +24,23 @@ MathJax = {
   --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
   --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #ed6ea0;
+  --accent-light: #460b1f;
+  --blue: #7fb3d5;
+  --green: #8fc9a0;
+  --gold: #e0b34d;
+  --danger: #e57373;
+  --purple: #b57bd6;
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family:'Georgia',serif; background:var(--bg); color:var(--text);
@@ -31,7 +48,7 @@ body {
 }
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.96); border-bottom:1px solid var(--border-light);
+  background:var(--bg); border-bottom:1px solid var(--border-light);
   height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
 }
 .topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
@@ -61,6 +78,8 @@ strong { font-weight:600; }
 mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 @media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.7rem; } }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 

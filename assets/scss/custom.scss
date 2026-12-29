@@ -2086,8 +2086,9 @@ body {
   justify-content: center;
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
+    fill: none; // il tema riempie gli svg della navbar
     stroke: currentColor;
   }
 
@@ -2104,4 +2105,29 @@ body {
       display: block;
     }
   }
+}
+
+// Icone Lucide (layouts/partials/icon.html). Il tema riempie gli svg: qui il riempimento va tolto.
+svg.mot-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  vertical-align: -2px;
+}
+
+.materials-card svg.mot-icon {
+  margin-right: 6px;
+}
+
+.meta-readtime svg.mot-icon {
+  color: $primary;
+}
+
+.navbar-toggler svg.mot-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.materials-card .btn-verification svg.mot-icon {
+  margin: 0 0 0 4px;
 }

@@ -24,6 +24,23 @@ MathJax = {
   --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
   --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #ed6ea0;
+  --accent-light: #460b1f;
+  --blue: #7fb3d5;
+  --green: #8fc9a0;
+  --gold: #e0b34d;
+  --danger: #e57373;
+  --purple: #b57bd6;
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family:'Georgia',serif; background:var(--bg); color:var(--text);
@@ -31,7 +48,7 @@ body {
 }
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.96); border-bottom:1px solid var(--border-light);
+  background:var(--bg); border-bottom:1px solid var(--border-light);
   height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
 }
 .topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
@@ -78,7 +95,7 @@ h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem;
 .acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
 .acc-item:last-child { border-bottom:none; }
 .acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
-.acc-num { width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:var(--on-accent,#fff); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
 .acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
 .acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
 .acc-item.open .acc-arrow { transform:rotate(180deg); }
@@ -101,6 +118,8 @@ svg.diagram { display:block; margin:0 auto; max-width:100%; }
 .vcap { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--text-dim); margin-top:6px; }
 @media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.7rem; } .acc-inner { padding:4px 0 16px 14px; } }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 
@@ -200,7 +219,7 @@ const S = [
   nav:"Chebyshev/LGN",
   body:
     '<div class="cb"><div class="cb-label">Disuguaglianza di Markov (lemma preliminare)</div><p>Se \\(Y\\ge0\\) è una variabile aleatoria discreta con \\(E[Y]<\\infty\\), allora per ogni \\(a>0\\): \\(P(Y\\ge a) \\le \\dfrac{E[Y]}{a}\\).</p></div>' +
-    '<div class="cb purple"><div class="cb-label">Dimostrazione</div><p>\\(E[Y]=\\sum_y y\\,P(Y=y) \\ge \\sum_{y\\ge a} y\\,P(Y=y) \\ge \\sum_{y\\ge a} a\\,P(Y=y) = a\\sum_{y\\ge a}P(Y=y) = a\\,P(Y\\ge a)\\), dove la prima disuguaglianza segue dall’aver scartato i termini con \\(y<a\\) (tutti non negativi), e la seconda dal sostituire \\(y\\) con il minorante \\(a\\) sull’intervallo \\(y\\ge a\\). Dividendo per \\(a>0\\) si ottiene la tesi. \\(\\blacksquare\\)</p></div>' +
+    '<div class="cb purple"><div class="cb-label">Dimostrazione</div><p>\\(E[Y]=\\sum_y y\\,P(Y=y) \\ge \\sum_{y\\ge a} y\\,P(Y=y) \\ge \\sum_{y\\ge a} a\\,P(Y=y) = a\\sum_{y\\ge a}P(Y=y) = a\\,P(Y\\ge a)\\), dove la prima disuguaglianza segue dall’aver scartato i termini con \\(y \\lt a\\) (tutti non negativi), e la seconda dal sostituire \\(y\\) con il minorante \\(a\\) sull’intervallo \\(y\\ge a\\). Dividendo per \\(a>0\\) si ottiene la tesi. \\(\\blacksquare\\)</p></div>' +
     '<div class="cb"><div class="cb-label">Disuguaglianza di Chebyshev</div><p>Se \\(X\\) ha media \\(\\mu\\) e varianza \\(\\sigma^2\\) finita, per ogni \\(k>0\\): \\[ P(|X-\\mu|\\ge k) \\le \\frac{\\sigma^2}{k^2} \\]</p></div>' +
     '<div class="cb purple"><div class="cb-label">Dimostrazione</div><p>Applica la disuguaglianza di Markov alla variabile \\(Y=(X-\\mu)^2\\ge0\\), con soglia \\(a=k^2\\): \\(P\\big((X-\\mu)^2\\ge k^2\\big) \\le \\dfrac{E[(X-\\mu)^2]}{k^2} = \\dfrac{\\sigma^2}{k^2}\\). Poiché \\((X-\\mu)^2\\ge k^2 \\Leftrightarrow |X-\\mu|\\ge k\\) (per \\(k>0\\)), la tesi segue. \\(\\blacksquare\\)</p></div>' +
     '<div class="cb tip"><div class="cb-label">Perché è utile nonostante sia "grezza"</div><p>Chebyshev vale per <em>qualunque</em> distribuzione di varianza finita, senza ipotesi aggiuntive: è il prezzo di una stima spesso poco stretta (per la normale, ad esempio, dà limiti molto più larghi del vero valore). Il suo valore sta nella generalità, non nella precisione.</p></div>' +

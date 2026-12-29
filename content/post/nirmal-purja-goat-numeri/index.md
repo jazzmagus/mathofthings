@@ -202,7 +202,7 @@ Sources:
 - [Tra gli sherpa, gli "operai" delle scalate verso la vetta dell'Everest - Altreconomia](https://altreconomia.it/sherpa-operai-everest/)
 - Nirmal Purja, *Beyond Possible: One Soldier, Fourteen Peaks — My Life in the Death Zone*, Hodder & Stoughton / National Geographic, 2020 — [scheda Goodreads](https://www.goodreads.com/book/show/53290051-beyond-possible)
 - [Joe Rogan Experience #1790 - Nims Purja (YouTube, 9 marzo 2022)](https://www.youtube.com/watch?v=II41I5KzJAk) — anche su [Spotify](https://open.spotify.com/episode/0JEBeXmsbltKWYuf4TqJ6k)
-- [Nirmal Purja: Ex-soldier climbs 14 highest mountains in six months - BBC News](https://feeds.bbci.co.uk/news/world-asia-50217376)
+- [Nirmal Purja: Ex-soldier climbs 14 highest mountains in six months - BBC News](https://www.bbc.com/news/world-asia-50217376)
 
 <style>
 .mm-chart {

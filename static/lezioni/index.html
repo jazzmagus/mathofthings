@@ -25,6 +25,24 @@
   --shadow: 0 2px 12px rgba(44,37,32,.08);
   --radius: 10px;
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #ed6ea0;
+  --blue: #7fb3d5;
+  --blue-light: #1a2e3a;
+  --green: #8fc9a0;
+  --purple: #b57bd6;
+  --gold: #e0b34d;
+  --teal: #8fb3c0;
+  --shadow: 0 1px 3px rgba(0,0,0,.35);
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
@@ -37,7 +55,7 @@ body {
 
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.92);
+  background:var(--bg);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
   height:56px; display:flex; align-items:center;
@@ -170,6 +188,8 @@ body {
   .card-grid { grid-template-columns:1fr; }
 }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 

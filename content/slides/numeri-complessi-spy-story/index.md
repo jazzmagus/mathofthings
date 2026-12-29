@@ -117,15 +117,15 @@ slides:
   
   <div class="mot-cols" style="margin-top:1.5em;">
     <div class="mot-col fragment">
-      <p style="font-size:0.63em; font-family:'JetBrains Mono', monospace; color:#666; line-height:1.5; margin-bottom:1.2em;">
+      <p style="font-size:0.63em; font-family:'JetBrains Mono', monospace; color:var(--mot-muted); line-height:1.5; margin-bottom:1.2em;">
         Il nome significa letteralmente "chi balbetta" — una ferita ricevuta nel Sacco di Brescia del 1512.
       </p>
       <p style="font-size:0.73em; line-height:1.6;">Tartaglia scopre il metodo pochi giorni prima. Per non dimenticarlo, lo codifica in una poesia criptica.</p>
     </div>
     <div class="mot-col fragment">
       <div style="background: rgba(237,111,92,0.08); border-left: 3px solid #ed6f5c; padding: 1.2em 1em; border-radius: 4px;">
-        <p style="font-size:0.75em; margin:0 0 0.8em; color:#1a1a1a; line-height:1.6;"><b>La Strategia di Tartaglia</b></p>
-        <p style="font-size:0.7em; margin:0; color:#666; line-height:1.5;">Scopre il metodo generalizzato poco prima della sfida contro Fior. Non lo pubblica, ma lo custodisce gelosamente — una protezione contro il furto intellettuale.</p>
+        <p style="font-size:0.75em; margin:0 0 0.8em; color:var(--mot-text); line-height:1.6;"><b>La Strategia di Tartaglia</b></p>
+        <p style="font-size:0.7em; margin:0; color:var(--mot-muted); line-height:1.5;">Scopre il metodo generalizzato poco prima della sfida contro Fior. Non lo pubblica, ma lo custodisce gelosamente — una protezione contro il furto intellettuale.</p>
       </div>
     </div>
   </div>
@@ -175,8 +175,8 @@ slides:
     </div>
     <div class="mot-col fragment">
       <div style="background: rgba(237,111,92,0.08); border-left: 3px solid #ed6f5c; padding: 1.2em 1em; border-radius: 4px;">
-        <p style="font-size:0.75em; margin:0 0 0.8em; color:#1a1a1a; line-height:1.6;"><b>Il Tradimento</b></p>
-        <p style="font-size:0.7em; margin:0; color:#666; line-height:1.5;">Cardano ottiene la formula <em>con promessa di segretezza</em>. Nel 1545 la pubblica comunque. Così inizia la lezione sulla fragilità dei patti intellettuali e il valore della priorità scientifica.</p>
+        <p style="font-size:0.75em; margin:0 0 0.8em; color:var(--mot-text); line-height:1.6;"><b>Il Tradimento</b></p>
+        <p style="font-size:0.7em; margin:0; color:var(--mot-muted); line-height:1.5;">Cardano ottiene la formula <em>con promessa di segretezza</em>. Nel 1545 la pubblica comunque. Così inizia la lezione sulla fragilità dei patti intellettuali e il valore della priorità scientifica.</p>
       </div>
     </div>
   </div>
@@ -191,7 +191,7 @@ slides:
     <dt class="fragment">Matematico</dt><dd class="fragment">autore dell'Ars Magna</dd>
     <dt class="fragment">Giocatore d'azzardo</dt><dd class="fragment">usava la matematica per barare ai giochi</dd>
   </dl>
-  <p class="fragment" style="font-size:0.75em; margin-top:1.5em; color:#666;">Nel 1570, il Papa lo fa arrestare per eresia. L'accusa principale? Aver scritto l'oroscopo di Gesù Cristo. Muore povero e dimenticato.</p>
+  <p class="fragment" style="font-size:0.75em; margin-top:1.5em; color:var(--mot-muted);">Nel 1570, il Papa lo fa arrestare per eresia. L'accusa principale? Aver scritto l'oroscopo di Gesù Cristo. Muore povero e dimenticato.</p>
 </section>
 
 <section>
@@ -261,8 +261,8 @@ slides:
     </div>
     <div class="mot-col fragment">
       <div style="background: rgba(237,111,92,0.08); border-left: 3px solid #ed6f5c; padding: 1.2em 1em; border-radius: 4px;">
-        <p style="font-size:0.75em; margin:0 0 0.8em; color:#1a1a1a; line-height:1.6;"><b>L'Eureka</b></p>
-        <p style="font-size:0.7em; margin:0; color:#666; line-height:1.5;">Introduce $i = \sqrt{-1}$ e scopre che $(2+i)^3 = 2+11i$. Il "reale" e l'"immaginario" non sono nemici — sono <em>intrecciati</em>. Un'intuizione rivoluzionaria.</p>
+        <p style="font-size:0.75em; margin:0 0 0.8em; color:var(--mot-text); line-height:1.6;"><b>L'Eureka</b></p>
+        <p style="font-size:0.7em; margin:0; color:var(--mot-muted); line-height:1.5;">Introduce $i = \sqrt{-1}$ e scopre che $(2+i)^3 = 2+11i$. Il "reale" e l'"immaginario" non sono nemici — sono <em>intrecciati</em>. Un'intuizione rivoluzionaria.</p>
       </div>
     </div>
   </div>
@@ -371,8 +371,8 @@ slides:
     </div>
     <div class="mot-col fragment">
       <div style="background: rgba(237,111,92,0.08); border-left: 3px solid #ed6f5c; padding: 1.2em 1em; border-radius: 4px;">
-        <p style="font-size:0.75em; margin:0 0 0.8em; color:#1a1a1a; line-height:1.6;"><b>La Legittimazione</b></p>
-        <p style="font-size:0.7em; margin:0; color:#666; line-height:1.5;">Gauss critica duramente chi chiama i numeri complessi "impossibili". Il piano complesso trasforma l'astratto in visibile. Finalmente, i numeri che Cartesio aveva deriso trovano una casa geometrica.</p>
+        <p style="font-size:0.75em; margin:0 0 0.8em; color:var(--mot-text); line-height:1.6;"><b>La Legittimazione</b></p>
+        <p style="font-size:0.7em; margin:0; color:var(--mot-muted); line-height:1.5;">Gauss critica duramente chi chiama i numeri complessi "impossibili". Il piano complesso trasforma l'astratto in visibile. Finalmente, i numeri che Cartesio aveva deriso trovano una casa geometrica.</p>
       </div>
     </div>
   </div>

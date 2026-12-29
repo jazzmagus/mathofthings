@@ -1,0 +1,63 @@
+/* Lampadina e regole comuni del tema scuro per le pagine statiche.
+   I colori (--bg, --text, --accent, ...) restano definiti in ciascuna pagina. */
+.mot-theme-toggle {
+  position: fixed; top: 6px; right: clamp(6px, 1.5vw, 18px); z-index: 400;
+  width: 40px; height: 40px; padding: 0; border: 0; background: transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text-dim, #6e6760); transition: color .2s, transform .2s;
+}
+.mot-theme-toggle:hover { color: var(--accent, #ed6f5c); transform: scale(1.1); }
+.mot-theme-toggle:focus-visible { outline: 2px solid var(--accent, #ed6f5c); outline-offset: -2px; border-radius: 8px; }
+.mot-theme-toggle svg { width: 22px; height: 22px; }
+[data-theme="dark"] .mot-rays { display: none; }
+body .topbar, nav.course-nav { padding-right: calc(clamp(6px, 1.5vw, 18px) + 44px); }
+
+/* Su schermi stretti il titolo della barra si accorcia invece di spingere fuori il menu. */
+@media (max-width: 640px) {
+  body .topbar { gap: 10px; }
+  .topbar .topbar-brand { flex: 0 1 auto; min-width: 0; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .topbar-nav { min-width: 0; }
+}
+@media print { .mot-theme-toggle { display: none; } }
+
+[data-theme="light"] .cb.warn .cb-label { color: #8f6708; }
+
+[data-theme="dark"] { color-scheme: dark; --on-accent: #1a1613; --danger-light: #3a1f1f; --accent-hover: var(--accent); }
+[data-theme="dark"] .topbar { background: var(--bg); }
+[data-theme="dark"] .acc-item { border-bottom-color: var(--border-light); }
+[data-theme="dark"] .math-block:not(.result):not(.warning) { background: var(--surface-alt); }
+
+/* Figure SVG con colori scritti negli attributi: seguono la tavolozza della pagina. */
+[data-theme="dark"] svg :is([stroke="#2c2520"], [stroke="#333"], [stroke="#1a1a1a"]) { stroke: var(--text); }
+[data-theme="dark"] svg :is([fill="#2c2520"], [fill="#333"], [fill="#1a1a1a"]) { fill: var(--text); }
+[data-theme="dark"] svg :is([stroke="#5a524a"], [stroke="#5d5040"]) { stroke: var(--text-mid); }
+[data-theme="dark"] svg :is([fill="#5a524a"], [fill="#5d5040"], [fill="#666"]) { fill: var(--text-mid); }
+[data-theme="dark"] svg :is([stroke="#8a827a"], [stroke="#6e6760"]) { stroke: var(--text-dim); }
+[data-theme="dark"] svg :is([fill="#8a827a"], [fill="#6e6760"], [fill="#8a8172"]) { fill: var(--text-dim); }
+[data-theme="dark"] svg :is([stroke="#e2dcd2"], [stroke="#e0e0e0"], [stroke="#f0f0f0"], [stroke="#d8d8d8"], [stroke="#cfc7bb"], [stroke="#c9bfae"], [stroke="#c9c1b2"], [stroke="#c2b5a8"]) { stroke: var(--border); }
+[data-theme="dark"] svg :is([stroke="rgba(44,37,32,0.05)"], [stroke="rgba(44,37,32,0.11)"]) { stroke: rgba(240,233,224,.1); }
+[data-theme="dark"] svg :is([fill="#faf7f2"], [fill="#f7f1e6"]) { fill: var(--bg); }
+[data-theme="dark"] svg :is([fill="white"], [fill="#fff"], [fill="#ffffff"]) { fill: var(--surface); }
+[data-theme="dark"] svg [stroke="#c2185b"] { stroke: #ed6ea0; }
+[data-theme="dark"] svg [fill="#c2185b"] { fill: #ed6ea0; }
+[data-theme="dark"] svg [stroke="#3a6b8c"] { stroke: #7fb3d5; }
+[data-theme="dark"] svg [fill="#3a6b8c"] { fill: #7fb3d5; }
+[data-theme="dark"] svg [stroke="#1976d2"] { stroke: #7ab8f5; }
+[data-theme="dark"] svg [fill="#1976d2"] { fill: #7ab8f5; }
+[data-theme="dark"] svg :is([stroke="#4a7c59"], [stroke="#2e7d32"]) { stroke: #8fc9a0; }
+[data-theme="dark"] svg :is([fill="#4a7c59"], [fill="#2e7d32"]) { fill: #8fc9a0; }
+[data-theme="dark"] svg [stroke="#b33a3a"] { stroke: #e57373; }
+[data-theme="dark"] svg [fill="#b33a3a"] { fill: #e57373; }
+[data-theme="dark"] svg [fill="#6a1b9a"] { fill: #b57bd6; }
+[data-theme="dark"] svg [fill="#4f6d7a"] { fill: #8fb3c0; }
+[data-theme="dark"] svg [fill="#fce4ec"] { fill: #460b1f; }
+[data-theme="dark"] svg [fill="#e8f0f5"] { fill: #1a2e3a; }
+
+/* Riquadri che restano bianchi anche nel tema scuro (disegni su fondo bianco). */
+[data-theme="dark"] :is(.fig-box, .ex-fig) { color: #2c2520; }
+
+/* Tabelle e formule larghe scorrono nel proprio riquadro, non trascinano la pagina. */
+@media (max-width: 640px) {
+  table.ct { display: block; overflow-x: auto; }
+  .section p, .acc-inner, .cb { overflow-x: auto; overflow-y: hidden; }
+}

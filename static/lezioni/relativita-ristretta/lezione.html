@@ -24,6 +24,23 @@ MathJax = {
   --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
   --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #7fb3d5;
+  --accent-light: #1a2e3a;
+  --blue: #7fb3d5;
+  --green: #8fc9a0;
+  --gold: #e0b34d;
+  --danger: #e57373;
+  --purple: #b57bd6;
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family:'Georgia',serif; background:var(--bg); color:var(--text);
@@ -31,7 +48,7 @@ body {
 }
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.96); border-bottom:1px solid var(--border-light);
+  background:var(--bg); border-bottom:1px solid var(--border-light);
   height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
 }
 .topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
@@ -85,7 +102,7 @@ h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem;
 .acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
 .acc-item:last-child { border-bottom:none; }
 .acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
-.acc-num { width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:var(--on-accent,#fff); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
 .acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
 .acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
 .acc-item.open .acc-arrow { transform:rotate(180deg); }
@@ -114,6 +131,8 @@ mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   .acc-arrow { display:none; }
 }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 
@@ -192,7 +211,7 @@ const S = [
   body:
     '<p>La prima e più immediata vittima dei due postulati è un\'idea che sembrava ovvia a chiunque: che due eventi possano essere oggettivamente "simultanei", cioè accadere nello stesso istante, indipendentemente da chi li osserva.</p>' +
     '<div class="cb"><div class="cb-label">L\'esperimento mentale del treno di Einstein</div><p>Immagina un treno molto lungo, in moto a velocità costante, con un osservatore \\(M\'\\) seduto esattamente al centro della carrozza. Nell\'istante in cui \\(M\'\\) passa davanti a un osservatore \\(M\'\'\\) fermo sul marciapiede, due fulmini colpiscono contemporaneamente le due estremità del treno — contemporaneamente, cioè, <strong>secondo l\'osservatore a terra</strong> \\(M\'\'\\), che si trova a uguale distanza da entrambi i punti d\'impatto.</p></div>' +
-    '<div class="cb tip"><div class="cb-label">Cosa vede l\'osservatore sul treno</div><p>La luce dei due lampi impiega lo stesso tempo per raggiungere \\(M\'\'\\) (fermo, a uguale distanza da entrambi), quindi \\(M\'\'\\) li percepisce davvero come simultanei. Ma \\(M\'\\), seduto al centro del treno, nel frattempo si sta muovendo <em>verso</em> il lampo anteriore e <em>allontanandosi</em> da quello posteriore: la luce del lampo anteriore ha meno strada da percorrere per raggiungerlo, quella del lampo posteriore ne ha di più. Risultato: \\(M\'\) vede il lampo anteriore <strong>prima</strong> di quello posteriore — per lui, i due eventi <em>non</em> sono simultanei.</p></div>' +
+    '<div class="cb tip"><div class="cb-label">Cosa vede l\'osservatore sul treno</div><p>La luce dei due lampi impiega lo stesso tempo per raggiungere \\(M\'\'\\) (fermo, a uguale distanza da entrambi), quindi \\(M\'\'\\) li percepisce davvero come simultanei. Ma \\(M\'\\), seduto al centro del treno, nel frattempo si sta muovendo <em>verso</em> il lampo anteriore e <em>allontanandosi</em> da quello posteriore: la luce del lampo anteriore ha meno strada da percorrere per raggiungerlo, quella del lampo posteriore ne ha di più. Risultato: \\(M\'\\) vede il lampo anteriore <strong>prima</strong> di quello posteriore — per lui, i due eventi <em>non</em> sono simultanei.</p></div>' +
     '<div class="cb warn"><div class="cb-label">Non è un\'illusione ottica</div><p>Questo non è un semplice "ritardo apparente" dovuto al tempo di percorrenza della luce, correggibile con un calcolo — è una conclusione più profonda: <strong>la simultaneità di due eventi dipende dallo stato di moto dell\'osservatore</strong>. Non esiste un "adesso" universale, condiviso da tutti gli osservatori dell\'universo, come pensava implicitamente Newton. Ogni osservatore inerziale ha il proprio, legittimo, giudizio su quali eventi siano simultanei — e osservatori in moto relativo tra loro, in generale, non sono d\'accordo.</p></div>' +
     '<p>Questa scoperta, di per sé, potrebbe già bastare per una lezione intera. Ma è solo l\'inizio: se la simultaneità è relativa, anche la misura del <strong>tempo trascorso</strong> tra due eventi e la misura delle <strong>lunghezze</strong> nello spazio devono, per coerenza, dipendere dall\'osservatore. Sono le prossime due schede.</p>' +
     acc([

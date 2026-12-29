@@ -6,14 +6,6 @@
 <title>Introduzione alla Statistica — Ed. Civica</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-(function () {
-  var t = null;
-  try { t = localStorage.getItem('ed-civica-theme'); } catch (e) {}
-  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-})();
-</script>
-<script>
 MathJax = {
   tex: {
     inlineMath: [['\\(','\\)']],
@@ -67,17 +59,6 @@ body {
   color:var(--text-dim); text-decoration:none; white-space:nowrap;
 }
 .topbar-home:hover { color:var(--accent); }
-#theme-toggle {
-  flex-shrink:0; width:44px; height:44px; margin-right:-10px; padding:0; border:none; border-radius:50%;
-  background:transparent; color:var(--accent); cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-}
-#theme-toggle:hover { background:var(--surface-alt); }
-#theme-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
-#theme-toggle svg { width:26px; height:26px; }
-#theme-toggle .raggi { opacity:0; }
-:root[data-theme="light"] #theme-toggle .raggi { opacity:1; }
-:root[data-theme="light"] #theme-toggle .vetro { fill:currentColor; fill-opacity:.25; }
 .container { max-width:780px; margin:0 auto; padding:84px clamp(20px,5vw,48px) 60px; }
 .section { display:none; animation:appear .4s ease; }
 .section.active { display:block; }
@@ -133,6 +114,8 @@ mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 .ad-small { font-size:.75rem; color:var(--text-dim); }
 @media(max-width:640px) { .topbar { gap:8px; } .topbar-brand { display:none; } .duo { grid-template-columns:1fr; } body { font-size:16px; } .hero h1 { font-size:1.7rem; } .acc-inner { padding:4px 0 16px 14px; } }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 
@@ -140,12 +123,6 @@ mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   <div class="topbar-brand">Introduzione alla Statistica · ed. civica</div>
   <div class="topbar-nav" id="topNav"></div>
   <a href="../presentazione.html" class="topbar-home">← presentazione</a>
-  <button id="theme-toggle" type="button" aria-label="Cambia tema chiaro/scuro" title="Tema chiaro/scuro">
-    <svg viewBox="-3 -3 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path class="vetro" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>
-      <g class="raggi"><path d="M12 -1.5v1.5M3 1.5l1.2 1.2M21 1.5l-1.2 1.2M-1.5 9.5h1.7M23.8 9.5h1.7"/></g>
-    </svg>
-  </button>
 </div>
 <div class="container" id="app"></div>
 
@@ -376,13 +353,6 @@ function render() {
 function prev() { if (currentIdx > 0) { currentIdx--; render(); window.scrollTo(0, 0); } }
 function next() { if (currentIdx < S.length - 1) { currentIdx++; render(); window.scrollTo(0, 0); } }
 function go(i) { currentIdx = i; render(); window.scrollTo(0, 0); }
-
-document.getElementById('theme-toggle').addEventListener('click', function () {
-  const root = document.documentElement;
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  try { localStorage.setItem('ed-civica-theme', next); } catch (e) {}
-});
 
 render();
 </script>

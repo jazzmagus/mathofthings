@@ -10,7 +10,7 @@ baseURL: "https://mathofthings.netlify.app/" # Website URL
 ## LANGUAGE
 ############################
 
-defaultContentLanguage: en
+defaultContentLanguage: it
 hasCJKLanguage: false
 defaultContentLanguageInSubdir: false
 removePathAccents: true

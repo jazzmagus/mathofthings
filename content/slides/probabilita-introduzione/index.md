@@ -96,7 +96,7 @@ slides:
   <p class="mot-kicker">esperimento 1: il dado</p>
   <h2>Lanciamo un <em>dado</em>!</h2>
   <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin: 2rem 0;">
-    <div style="font-size: 4rem; cursor: pointer; user-select: none; padding: 1rem;" id="dice-visual">🎲</div>
+    <div style="font-size: 4rem; cursor: pointer; user-select: none; padding: 1rem;" id="dice-visual"><svg width="110" height="110" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true" style="display: block; color: var(--mot-primary);"><rect x="8" y="8" width="84" height="84" rx="16"/><circle cx="30" cy="30" r="7" fill="currentColor" stroke="none"/><circle cx="70" cy="30" r="7" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="7" fill="currentColor" stroke="none"/><circle cx="30" cy="70" r="7" fill="currentColor" stroke="none"/><circle cx="70" cy="70" r="7" fill="currentColor" stroke="none"/></svg></div>
     <div style="text-align: left; font-size: 0.85em;">
       <p><b>Spazio campionario:</b></p>
       <p>$\{1, 2, 3, 4, 5, 6\}$</p>
@@ -104,7 +104,7 @@ slides:
       <p class="mot-result">$$P(\text{un numero}) = \frac{1}{6}$$</p>
     </div>
   </div>
-  <button id="roll-btn" style="padding: 0.8rem 1.5rem; font-size: 1.1em; background: var(--mot-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Lancia il dado</button>
+  <button id="roll-btn" style="padding: 0.8rem 1.5rem; font-size: 1.1em; background: var(--mot-primary); color: var(--r-background-color); border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Lancia il dado</button>
   <p id="dice-result" style="margin-top: 1.5rem; font-size: 1.2em; color: var(--mot-primary); font-weight: 600; min-height: 1.5em;"></p>
 </section>
 
@@ -112,15 +112,15 @@ slides:
   <p class="mot-kicker">la moneta non tradisce</p>
   <h2>Testa o <em>Croce</em>?</h2>
   <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin: 2rem 0;">
-    <div style="font-size: 4rem; cursor: pointer; user-select: none; padding: 1rem;" id="coin-visual">🪙</div>
+    <div style="font-size: 4rem; cursor: pointer; user-select: none; padding: 1rem;" id="coin-visual"><svg width="110" height="110" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true" style="display: block; color: var(--mot-primary);"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="32" stroke-width="2"/><text x="50" y="64" text-anchor="middle" font-size="40" font-weight="700" fill="currentColor" stroke="none">1</text></svg></div>
     <div style="text-align: left; font-size: 0.9em;">
       <p><b>Due esiti equiprobabili:</b></p>
       <p class="mot-result" style="font-size: 1.1em">$$P(\text{Testa}) = P(\text{Croce}) = \frac{1}{2}$$</p>
     </div>
   </div>
-  <button id="flip-btn" style="padding: 0.8rem 1.5rem; font-size: 1.1em; background: var(--mot-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Lancia la moneta</button>
+  <button id="flip-btn" style="padding: 0.8rem 1.5rem; font-size: 1.1em; background: var(--mot-primary); color: var(--r-background-color); border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Lancia la moneta</button>
   <p id="coin-result" style="margin-top: 1.5rem; font-size: 1.1em; min-height: 1.5em;"></p>
-  <p class="fragment" style="font-size: 0.75em; margin-top: 1rem; color: #666;">Se la moneta è <b>equa</b>, testa e croce hanno la stessa probabilità.</p>
+  <p class="fragment" style="font-size: 0.75em; margin-top: 1rem; color: var(--mot-muted);">Se la moneta è <b>equa</b>, testa e croce hanno la stessa probabilità.</p>
 </section>
 
 ---
@@ -153,7 +153,7 @@ slides:
   </div>
 
   <div style="display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 0;">
-    <button onclick="voteFor('dice')" style="padding: 0.7rem 1.3rem; background: var(--mot-primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Dadi</button>
+    <button onclick="voteFor('dice')" style="padding: 0.7rem 1.3rem; background: var(--mot-primary); color: var(--r-background-color); border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Dadi</button>
     <button onclick="voteFor('coin')" style="padding: 0.7rem 1.3rem; background: #3a6b8c; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Moneta</button>
     <button onclick="voteFor('astro')" style="padding: 0.7rem 1.3rem; background: #999; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Astrologia</button>
   </div>
@@ -225,14 +225,14 @@ slides:
     <div class="mot-col" style="border-left: 4px solid var(--mot-primary); padding-left: 1rem;">
       <p style="font-size: 0.9em; font-weight: 600; color: var(--mot-primary);">GIOCO EQUO</p>
       <p style="font-size: 0.8em; margin-top: 0.5rem;">Valore atteso = 0</p>
-      <p style="font-size: 0.75em; color: #666;">Non si guadagna né si perde</p>
-      <p style="font-size: 0.75em; color: #666; margin-top: 0.5rem;">Esempio: lanciare una moneta e scommettere</p>
+      <p style="font-size: 0.75em; color: var(--mot-muted);">Non si guadagna né si perde</p>
+      <p style="font-size: 0.75em; color: var(--mot-muted); margin-top: 0.5rem;">Esempio: lanciare una moneta e scommettere</p>
     </div>
     <div class="mot-col" style="border-left: 4px solid #c2185b; padding-left: 1rem;">
       <p style="font-size: 0.9em; font-weight: 600; color: #c2185b;">GIOCO SLEALE</p>
       <p style="font-size: 0.8em; margin-top: 0.5rem;">Valore atteso < 0</p>
-      <p style="font-size: 0.75em; color: #666;">Il banco ha vantaggio</p>
-      <p style="font-size: 0.75em; color: #666; margin-top: 0.5rem;">Esempio: roulette, lotto, gratta e vinci</p>
+      <p style="font-size: 0.75em; color: var(--mot-muted);">Il banco ha vantaggio</p>
+      <p style="font-size: 0.75em; color: var(--mot-muted); margin-top: 0.5rem;">Esempio: roulette, lotto, gratta e vinci</p>
     </div>
   </div>
 </section>
@@ -250,7 +250,7 @@ slides:
   <ol style="font-size: 0.95em; line-height: 1.8; text-align: left; display: inline-block;">
     <li class="fragment"><b>La probabilità misura la rarità:</b> da 0 (impossibile) a 1 (certo).</li>
     <li class="fragment"><b>I dadi e le monete sono equi:</b> tutti gli esiti hanno la stessa probabilità.</li>
-    <li class="fragment"><b>Il valore atteso racconta la verità:</b> se è negativo, il gioco è contro di te. 📉</li>
+    <li class="fragment"><b>Il valore atteso racconta la verità:</b> se è negativo, il gioco è contro di te.</li>
   </ol>
   <p class="mot-joke fragment" style="margin-top: 2rem;">La buona notizia: la matematica non mente. La cattiva notizia: il casinò sa bene di mentire.</p>
 </section>

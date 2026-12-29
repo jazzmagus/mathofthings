@@ -52,6 +52,30 @@ MathJax = {
   --radius: 10px;
   --shadow: 0 2px 12px rgba(44,37,32,.08);
 }
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #7fb8e8;
+  --accent-light: #162b3b;
+  --blue: #7fb3d5;
+  --blue-light: #1a2e3a;
+  --green: #8fc9a0;
+  --green-light: #1a2e20;
+  --purple: #b57bd6;
+  --purple-light: #2a1a35;
+  --gold: #e0b34d;
+  --gold-light: #3a2e0f;
+  --teal: #8fb3c0;
+  --teal-light: #1c2a2f;
+  --danger: #e57373;
+  --shadow: 0 1px 3px rgba(0,0,0,.35);
+}
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
@@ -67,7 +91,7 @@ body {
 /* ── TOPBAR ── */
 .topbar {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,247,242,.92);
+  background:var(--bg);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
   height:60px; display:flex; align-items:center;
@@ -91,7 +115,7 @@ body {
   cursor:pointer; white-space:nowrap; transition:all .2s;
 }
 .nav-pill:hover{background:var(--surface-alt);color:var(--text)}
-.nav-pill.active{background:var(--accent);color:#fff;font-weight:600}
+.nav-pill.active{background:var(--accent);color:var(--on-accent,#fff);font-weight:600}
 
 /* ── CONTAINER ── */
 .container{max-width:780px;margin:0 auto;padding:84px clamp(20px,5vw,48px) 80px}
@@ -123,7 +147,7 @@ body {
 
 /* ── MATH DISPLAY BLOCKS ── */
 .math-block {
-  background: #fdfaf6;
+  background:var(--surface-alt);
   border: 1px solid var(--border-light);
   border-radius: 8px;
   padding: 18px 24px;
@@ -143,7 +167,7 @@ body {
 }
 .math-block.warning {
   border-left: 4px solid var(--danger);
-  background: #fdf0f0;
+  background:var(--danger-light,#fdf0f0);
 }
 
 /* ── STEP-BY-STEP ── */
@@ -161,7 +185,7 @@ body {
 .acc-item:last-child{border-bottom:none}
 .acc-header{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--surface);cursor:pointer;transition:background .2s;user-select:none}
 .acc-header:hover{background:var(--surface-alt)}
-.acc-num{width:28px;height:28px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;font-family:'Fira Code',monospace}
+.acc-num{width:28px;height:28px;background:var(--accent);color:var(--on-accent,#fff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;font-family:'Fira Code',monospace}
 .acc-title{font-weight:600;font-size:.98rem;flex:1}
 .acc-arrow{width:18px;height:18px;color:var(--text-dim);transition:transform .3s;flex-shrink:0}
 .acc-item.open .acc-arrow{transform:rotate(180deg)}
@@ -196,8 +220,8 @@ body {
 .bb:hover{border-color:var(--accent);color:var(--accent)}
 .bb:disabled{opacity:.35;cursor:not-allowed}
 .bb:disabled:hover{border-color:var(--border);color:var(--text)}
-.bb.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
-.bb.primary:hover{background:#24598a}
+.bb.primary{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent);font-weight:600}
+.bb.primary:hover{background:var(--accent-hover,#24598a)}
 .page-info{font-family:'Fira Code',monospace;font-size:.78rem;color:var(--text-dim)}
 
 p{margin:8px 0} .dim{color:var(--text-dim)} strong{font-weight:600}
@@ -223,6 +247,8 @@ mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   .svg-pair{grid-template-columns:1fr !important}
 }
 </style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
 </head>
 <body>
 

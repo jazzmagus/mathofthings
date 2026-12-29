@@ -398,9 +398,13 @@ body.slides-mot .reveal .mot-quiz-explain.bad {
 }
 
 /* Accento colore per livello (quiz a 3 sezioni: base / avanzato / pro) */
-body.slides-mot .reveal .mot-level-base h1 { color: #2e7d32; opacity: 0.82; }
+body.slides-mot .reveal .mot-level-base h1 { color: #2e7d32; opacity: 0.82; font-size: 300px !important; }
 body.slides-mot .reveal .mot-level-avanzato h1 { color: var(--mot-primary); opacity: 0.82; }
-body.slides-mot .reveal .mot-level-pro h1 { color: #6a1b9a; opacity: 0.82; }
+body.slides-mot .reveal .mot-level-pro h1 { color: #6a1b9a; opacity: 0.82; font-size: 300px !important; }
+body.slides-mot.dark .reveal .mot-level-base h1 { color: #81c784; }
+body.slides-mot.dark .reveal .mot-level-pro h1 { color: #ba8fd6; }
+body.slides-mot.dark .reveal .mot-quiz-explain.ok { border-color: #81c784; color: #81c784; }
+body.slides-mot.dark .reveal .mot-quiz-explain.bad { border-color: #ef8a8a; color: #ef8a8a; }
 
 /* Grafici SVG minimalisti per il quiz (parabola, segno, vertice) */
 body.slides-mot .reveal .mot-quiz-graph {

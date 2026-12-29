@@ -285,7 +285,7 @@ slides:
   <canvas id="rabbit-dots" width="640" height="150" style="display:block;margin:0.8rem auto 0;max-width:100%;background:rgba(0,0,0,0.03);border-radius:8px;"></canvas>
   <canvas id="rabbit-chart" width="640" height="180" style="display:block;margin:0.4rem auto 0;max-width:100%;"></canvas>
   <p id="rabbit-status" style="font-family:'JetBrains Mono',monospace;font-size:0.8em;text-align:center;margin-top:0.4rem;color:var(--mot-primary);font-weight:600;">generazione 0 — popolazione 1</p>
-  <button id="rabbit-play-btn" style="margin-top:0.5rem;padding:0.35rem 0.9rem;font-size:0.72em;font-family:'JetBrains Mono',monospace;background:var(--mot-primary);color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600;">&#9654; Avvia l'animazione</button>
+  <button id="rabbit-play-btn" style="margin-top:0.5rem;padding:0.35rem 0.9rem;font-size:0.72em;font-family:'JetBrains Mono',monospace;background:var(--mot-primary);color:var(--r-background-color);border:none;border-radius:6px;cursor:pointer;font-weight:600;">&#9654; Avvia l'animazione</button>
 </section>
 
 <script>
