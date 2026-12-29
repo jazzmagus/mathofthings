@@ -48,6 +48,13 @@
   {{ $css_custom := resources.Get "css/reveal_custom.css" }}
   {{ $style := slice $css_custom | resources.Concat "css/reveal_custom.css" | resources.Minify }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ if .Params.password_hash }}
+  <script>
+    if (sessionStorage.getItem('mot-slides-auth') !== {{ .Params.password_hash }}) {
+      document.documentElement.classList.add('slides-locked');
+    }
+  </script>
+  {{ end }}
 </head>
 <body class="{{ if $isMot }}slides-mot{{ if $isDark }} dark{{ end }}{{ end }}">
 
@@ -66,6 +73,38 @@
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 16.5c.2-.9.6-1.5 1.2-2.1.8-.8 1.3-1.9 1.3-3.4a5 5 0 0 0-10 0c0 1.5.5 2.6 1.3 3.4.6.6 1 1.2 1.2 2.1"/><path d="M9.5 19.5h5"/><path d="M10.5 22.5h3"/><path d="M12 1.5v1"/><path d="M4.6 3.6l.7.7"/><path d="M19.4 3.6l-.7.7"/><path d="M1.5 11h1"/><path d="M21.5 11h1"/></svg>
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 16.5c.2-.9.6-1.5 1.2-2.1.8-.8 1.3-1.9 1.3-3.4a5 5 0 0 0-10 0c0 1.5.5 2.6 1.3 3.4.6.6 1 1.2 1.2 2.1"/><path d="M9.5 19.5h5"/><path d="M10.5 22.5h3"/></svg>
   </button>
+  {{ end }}
+
+  {{ with .Params.password_hash }}
+  <form class="mot-gate" id="mot-gate">
+    <p class="mot-gate-title">{{ $.Title }}</p>
+    <label for="mot-gate-input">Presentazione protetta: inserisci la password</label>
+    <input type="password" id="mot-gate-input" autocomplete="current-password" required>
+    <button type="submit">Accedi</button>
+    <p class="mot-gate-error" id="mot-gate-error" role="alert"></p>
+    <a href="/event/">&larr; Talks</a>
+  </form>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var expected = {{ . }};
+      var input = document.getElementById('mot-gate-input');
+      if (root.classList.contains('slides-locked')) input.focus();
+      document.getElementById('mot-gate').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value));
+        var hash = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hash !== expected) {
+          document.getElementById('mot-gate-error').textContent = 'Password non corretta';
+          input.select();
+          return;
+        }
+        sessionStorage.setItem('mot-slides-auth', hash);
+        input.blur();
+        root.classList.remove('slides-locked');
+      });
+    })();
+  </script>
   {{ end }}
 
   {{ if and $isMot ($.Param "slides.particles") }}

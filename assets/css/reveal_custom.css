@@ -496,3 +496,36 @@ body.slides-mot .reveal table td {
   border-bottom: 1px solid var(--mot-border);
   padding: 0.35em 0.7em;
 }
+
+/* ---------- Presentazioni protette da password ---------- */
+
+.mot-gate { display: none; }
+.slides-locked .reveal,
+.slides-locked .slide-menu-wrapper,
+.slides-locked .bg-particles { visibility: hidden !important; }
+
+.slides-locked .mot-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: var(--r-background-color);
+  color: var(--mot-text);
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+.mot-gate p { margin: 0; }
+.mot-gate .mot-gate-title { font-family: 'Playfair Display', Georgia, serif; font-size: 40px; font-weight: 700; }
+.mot-gate input,
+.mot-gate button { width: 100%; max-width: 300px; padding: 12px; border: 2px solid var(--mot-primary); border-radius: 6px; font: inherit; }
+.mot-gate input { background: transparent; color: inherit; }
+.mot-gate button { background: var(--mot-primary); color: #1a1a1a; font-weight: 600; cursor: pointer; }
+.mot-gate a { color: var(--mot-primary); font-family: var(--mot-mono); font-size: 14px; }
+.mot-gate-error { min-height: 1.4em; }

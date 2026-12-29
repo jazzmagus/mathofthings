@@ -5,6 +5,9 @@ authors: [Diego Fantinelli]
 tags: [caos, sistemi dinamici, storia della scienza]
 categories: [conference]
 date: "2026-07-27T00:00:00Z"
+unlisted: true
+private: true
+password_hash: "683d35fa75c25c1db40f0c0f5513408772da3db32c09ec0f725cb8d887879675"
 slides:
   theme: mathofthings
   transition: convex
