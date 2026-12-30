@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I quanti — Quinto anno</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']],
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --surface-alt: #f5f0e8;
+  --border: #e4ddd4; --border-light: #ece7de;
+  --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760;
+  --accent: #3a6b8c; --accent-light: #e8f0f5;
+  --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
+  --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
+}
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #7fb3d5;
+  --accent-light: #1a2e3a;
+  --blue: #7fb3d5;
+  --green: #8fc9a0;
+  --gold: #e0b34d;
+  --danger: #e57373;
+  --purple: #b57bd6;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Georgia',serif; background:var(--bg); color:var(--text);
+  line-height:1.75; font-size:17px; opacity:0; transition:opacity .3s;
+}
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:var(--bg); border-bottom:1px solid var(--border-light);
+  height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
+}
+.topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
+.topbar-nav { display:flex; gap:2px; overflow-x:auto; flex:1; align-items:center; }
+.nav-pill {
+  background:none; border:none; font-family:'JetBrains Mono',monospace;
+  font-size:.78rem; color:var(--text-dim); padding:6px 11px;
+  cursor:pointer; white-space:nowrap; transition:all .2s; border-bottom:2px solid transparent;
+}
+.nav-pill:hover { color:var(--text); }
+.nav-pill.active { color:var(--accent); font-weight:600; border-bottom:2px solid var(--accent); }
+.nav-group {
+  font-family:'Fira Code',monospace; font-size:.62rem; color:var(--text-dim);
+  padding:0 8px; letter-spacing:1px; border-left:1px solid var(--border); margin-left:4px;
+  white-space:nowrap;
+}
+.nav-group:first-child { border-left:none; margin-left:0; }
+.topbar-home {
+  font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+  color:var(--text-dim); text-decoration:none; white-space:nowrap;
+}
+.topbar-home:hover { color:var(--accent); }
+.container { max-width:780px; margin:0 auto; padding:84px clamp(20px,5vw,48px) 60px; }
+.section { display:none; animation:appear .4s ease; }
+.section.active { display:block; }
+@keyframes appear { from { opacity:0; transform:translateY(14px); } to { opacity:1; } }
+.hero { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--border-light); }
+.part-label { font-family:'Fira Code',monospace; font-size:.68rem; text-transform:uppercase; color:var(--purple); letter-spacing:1.5px; margin-bottom:6px; font-weight:600; }
+.hero-tag { font-family:'Fira Code',monospace; font-size:.73rem; text-transform:uppercase; color:var(--accent); letter-spacing:1px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:2.1rem; font-weight:800; margin:8px 0; }
+.hero h1 em { font-style:italic; color:var(--accent); }
+.hero-sub { font-size:1rem; color:var(--text-mid); line-height:1.7; }
+.cb { background:var(--surface-alt); padding:16px 0 16px 18px; margin:18px 0; border-left:3px solid var(--accent); }
+.cb-label { font-family:'Fira Code',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px; font-weight:600; color:var(--accent); }
+.cb.tip { border-left-color:var(--blue); } .cb.tip .cb-label { color:var(--blue); }
+.cb.warn { border-left-color:var(--gold); } .cb.warn .cb-label { color:var(--gold); }
+.cb.danger { border-left-color:var(--danger); } .cb.danger .cb-label { color:var(--danger); }
+.cb.success { border-left-color:var(--green); } .cb.success .cb-label { color:var(--green); }
+.cb.purple { border-left-color:var(--purple); } .cb.purple .cb-label { color:var(--purple); }
+.math-block { background:rgba(0,0,0,.02); padding:12px 16px; margin:10px 0; overflow-x:auto; }
+.math-block.hero-formula { background:var(--surface-alt); text-align:center; }
+.math-block.result { border-left:2px solid var(--green); background:rgba(74,124,89,.04); }
+.math-block.warning { border-left:2px solid var(--danger); background:rgba(179,58,58,.04); }
+p { margin:6px 0; }
+ul, ol { margin:8px 0 8px 20px; }
+li { margin:2px 0; }
+strong { font-weight:600; }
+h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem; }
+.dim { color:var(--text-dim); }
+.accordion { margin:16px 0; }
+.acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
+.acc-item:last-child { border-bottom:none; }
+.acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:var(--on-accent,#fff); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
+.acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
+.acc-item.open .acc-arrow { transform:rotate(180deg); }
+.acc-body { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.acc-item.open .acc-body { max-height:8000px; }
+.acc-inner { padding:4px 0 16px 36px; }
+.ct { width:100%; border-collapse:collapse; margin:14px 0; font-size:.87rem; }
+.ct th { text-align:left; padding:10px 12px; font-weight:600; color:var(--accent); border-bottom:1px solid var(--border-light); font-size:.72rem; letter-spacing:.5px; text-transform:uppercase; font-family:'Fira Code',monospace; }
+.ct td { padding:9px 12px; border-bottom:1px solid var(--border-light); vertical-align:top; }
+.ct tr:last-child td { border-bottom:none; }
+.bottom-nav { display:flex; justify-content:space-between; margin-top:52px; padding-top:26px; border-top:1px solid var(--border-light); }
+.bb { font-family:'JetBrains Mono',monospace; font-size:.85rem; background:none; border:none; color:var(--text); cursor:pointer; }
+.bb:hover { color:var(--accent); text-decoration:underline; }
+.bb:disabled { opacity:.35; cursor:not-allowed; }
+.page-info { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--text-dim); }
+mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hero-img-wrap { margin:0 0 28px; border-radius:var(--radius); overflow:hidden; }
+.hero-img-wrap img { width:100%; display:block; }
+.newton-img-full { width:100%; display:block; border-radius:var(--radius); margin:0 18px 16px 0; }
+.newton-cols { column-count:2; column-gap:28px; font-size:.9rem; line-height:1.65; margin-right:18px; }
+.newton-cols p { margin:0 0 8px; text-align:justify; hyphens:auto; }
+.newton-cols p:first-of-type::first-letter { float:left; font-family:'Playfair Display',serif; font-weight:700; font-size:3.5em; line-height:.86; padding:4px 8px 0 0; margin-top:2px; color:var(--accent); }
+.newton-q { font-style:italic; font-size:.95rem; margin:2px 18px 12px 0; }
+.newton-caption { font-size:.78rem; margin:10px 18px 0 0; }
+img.fig { max-width:100%; height:auto; display:block; margin:14px auto; border-radius:6px; }
+svg.fig { width:100%; height:auto; display:block; margin:14px 0; }
+.fig text { font-family:'JetBrains Mono',monospace; font-size:12px; fill:var(--text-mid); }
+.fig text.big { font-size:14px; fill:var(--text); font-style:italic; font-family:'Georgia',serif; }
+.fig-cap { font-size:.8rem; color:var(--text-dim); margin:-6px 0 14px; }
+@media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.6rem; } .acc-inner { padding:4px 0 16px 14px; } .ct { font-size:.8rem; } .newton-cols { column-count:1; } }
+@media print {
+  body { font-size:15px; }
+  .topbar, .bottom-nav { display:none !important; }
+  .container { padding:20px 24px; max-width:100%; }
+  .section { display:block !important; page-break-after: always; }
+  .section:last-child { page-break-after: auto; }
+  .acc-body { max-height:none !important; }
+  .acc-arrow { display:none; }
+  .sim { display:none; } .sim-print { display:block; }
+  body { font-size:14px; line-height:1.6; }
+  .cb, .acc-item, svg.fig, table.ct { break-inside:avoid; } h3 { break-after:avoid; }
+  .print-all .section { page-break-after:auto; } .section + .section { break-before:page; }
+  .container { padding-bottom:0; }
+}
+.section-body a { color:var(--accent); }
+.g-grid { stroke:var(--border-light); stroke-width:1; }
+.g-axis { stroke:var(--text-mid); stroke-width:1.4; fill:none; }
+.sim { border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:18px; margin:22px 0; }
+.sim svg.fig { margin:6px 0; }
+.sim-print { display:none; font-style:italic; color:var(--text-dim); }
+.print-all .sim { display:none; } .print-all .sim-print { display:block; }
+.sim label { display:block; font-size:.88rem; }
+.sim input[type=range] { width:100%; accent-color:var(--accent); display:block; height:28px; cursor:pointer; }
+.sim output { font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--accent); }
+.sim .cart { -webkit-appearance:none; appearance:none; background:linear-gradient(var(--text-mid),var(--text-mid)) center/100% 2px no-repeat; height:44px; touch-action:none; }
+.sim .cart::-webkit-slider-thumb { -webkit-appearance:none; width:48px; height:28px; border-radius:6px; background:var(--accent); border:0; cursor:grab; }
+.sim .cart::-moz-range-thumb { width:48px; height:28px; border-radius:6px; background:var(--accent); border:0; cursor:grab; }
+.sim-ends { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--text-dim); }
+.sim-ctl { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 20px; margin:8px 0; }
+.sim-two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.sim-two .fig text { font-size:17px; }
+.sim select { display:block; width:100%; margin-top:4px; padding:7px 8px; font-family:inherit; font-size:.88rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:6px; }
+.sim canvas { width:100%; height:auto; display:block; margin:8px 0; border-radius:4px; }
+.opt { border:1px dashed var(--purple); border-radius:var(--radius); margin:18px 0; padding:0 18px; }
+.opt:last-child { border-bottom:1px dashed var(--purple); }
+.opt .acc-inner { padding-left:0; }
+.opt-tag { font-family:'Fira Code',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1px; color:var(--purple); margin-right:8px; }
+.sim-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:10px 0 4px; }
+.sim-btn { font-family:'JetBrains Mono',monospace; font-size:.82rem; padding:9px 16px; border:1px solid var(--accent); border-radius:6px; background:none; color:var(--accent); cursor:pointer; }
+.sim-btn[data-play] { background:var(--accent); color:var(--on-accent,#fff); min-width:84px; }
+.sim-msg { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--text-mid); white-space:pre-wrap; }
+@media(max-width:640px) { .fig text, .sim-two .fig text { font-size:15px; } .sim { padding:14px 12px; } .sim-ctl, .sim-two { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Quinto anno · I quanti</div>
+  <div class="topbar-nav" id="topNav"></div>
+  <a href="/lezioni/quanti/quanti.pdf" class="topbar-home" target="_blank">PDF ↓</a>
+  <a href="/" class="topbar-home">← home</a>
+</div>
+<div class="container" id="app"></div>
+
+<script>
+function acc(items, off) {
+  off = off || 0;
+  return '<div class="accordion">' + items.map((it, i) =>
+    '<div class="acc-item">' +
+      '<div class="acc-header" onclick="toggleAcc(this)">' +
+        '<div class="acc-num">' + (i + 1 + off) + '</div>' +
+        '<div class="acc-title">' + it.t + '</div>' +
+        '<svg class="acc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '</div>' +
+      '<div class="acc-body"><div class="acc-inner">' + it.h + '</div></div>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function toggleAcc(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+  if (item.classList.contains('open') && typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([item]);
+  }
+}
+
+const R = String.raw;
+
+/* ---------- figure ---------- */
+
+/* Grafico cartesiano: le coordinate sono quelle dei dati, la scala la calcola la funzione. */
+function G(o) {
+  const W = 520, H = o.h || 270, l = 50, r = 24, t = 30, b = 40;
+  const y0 = o.y0 || 0;
+  const X = v => +(l + v / o.xm * (W - l - r)).toFixed(1);
+  const Y = v => +(H - b - (v - y0) / (o.ym - y0) * (H - t - b)).toFixed(1);
+  let s = '<svg class="fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + o.alt + '">';
+  o.xt.forEach(v => { s += '<line class="g-grid" x1="' + X(v) + '" y1="' + Y(o.ym) + '" x2="' + X(v) + '" y2="' + Y(y0) + '"/><text x="' + X(v) + '" y="' + (Y(y0) + 17) + '" text-anchor="middle">' + v + '</text>'; });
+  o.yt.forEach(v => { s += '<line class="g-grid" x1="' + l + '" y1="' + Y(v) + '" x2="' + (W - r) + '" y2="' + Y(v) + '"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + String(v).replace('-', '−') + '</text>'; });
+  (o.areas || []).forEach(a => { s += '<polygon points="' + a.p.map(q => X(q[0]) + ',' + Y(q[1])).join(' ') + '" style="fill:var(--' + a.c + ');opacity:.2"/>'; });
+  s += '<path class="g-axis" d="M' + l + ' ' + (t - 8) + 'V' + (H - b) + 'H' + (W - r + 8) + '"/>';
+  s += '<text x="' + l + '" y="14" text-anchor="middle">' + o.yl + '</text><text x="' + (W - r + 8) + '" y="' + (H - 6) + '" text-anchor="end">' + o.xl + '</text>';
+  (o.lines || []).forEach(a => { s += '<polyline points="' + a.p.map(q => X(q[0]) + ',' + Y(q[1])).join(' ') + '" fill="none" style="stroke:var(--' + a.c + ')" stroke-width="' + (a.w || 2.6) + '" stroke-linejoin="round"' + (a.d ? ' stroke-dasharray="5 4"' : '') + '/>'; });
+  (o.dots || []).forEach(a => { s += '<circle cx="' + X(a.x) + '" cy="' + Y(a.y) + '" r="5" style="fill:var(--' + a.c + ')"/>'; });
+  (o.txt || []).forEach(a => { s += '<text x="' + X(a.x) + '" y="' + Y(a.y) + '" text-anchor="' + (a.a || 'start') + '" style="fill:var(--' + a.c + ');font-weight:600">' + a.s + '</text>'; });
+  return s + '</svg>';
+}
+
+/* Riquadro facoltativo: si apre come gli esercizi, in stampa è sempre aperto. */
+function opt(t, h) {
+  return '<div class="opt acc-item"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-title"><span class="opt-tag">Facoltativo</span> ' + t + '</div>' +
+    '<svg class="acc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>' +
+    '<div class="acc-body"><div class="acc-inner">' + h + '</div></div></div>';
+}
+
+const TALK = 'https://2026conference.netlify.app/';
+
+const FIG_NERO = (() => {
+  const B = (l, T) => Math.pow(l, -5) / (Math.exp(14.388 / (l * T)) - 1);   /* l in µm, T in migliaia di kelvin */
+  const max = B(2.898 / 6, 6), k = 100 / max;
+  const curve = T => { const p = [[0, 0]]; for (let l = 0.1; l <= 2.001; l += 0.02) p.push([l * 1000, k * B(l, T)]); return p; };
+  const rj = []; for (let l = 0.7; l <= 2.001; l += 0.02) { const y = k * Math.pow(l, -4) * 5 / 14.388; if (y <= 104) rj.push([l * 1000, y]); }
+  return G({ alt: 'Spettro di un corpo caldo a 4000, 5000 e 6000 kelvin: curve a campana. La previsione classica a 5000 kelvin sale senza limite verso le lunghezze d\'onda corte', h: 300,
+    xm: 2000, ym: 108, xt: [0,500,1000,1500,2000], yt: [], xl: 'lunghezza d\'onda (nm)', yl: 'intensità',
+    areas: [{ p: [[380,0],[380,108],[750,108],[750,0]], c: 'gold' }],
+    lines: [{ p: curve(4), c: 'danger' }, { p: curve(5), c: 'green' }, { p: curve(6), c: 'blue' }, { p: rj, c: 'text-mid', w: 2.2, d: 1 }],
+    txt: [{x:565,y:101,s:'visibile',c:'gold',a:'middle'},{x:790,y:63,s:'6000 K',c:'blue'},{x:640,y:42.5,s:'5000 K',c:'green',a:'middle'},{x:900,y:16,s:'4000 K',c:'danger',a:'middle'},{x:1190,y:74,s:'fisica classica (5000 K)',c:'text-mid'}] });
+})();
+
+const FIG_SCALA = (() => {
+  let s = '<svg class="fig" viewBox="0 0 520 170" role="img" aria-label="A sinistra una rampa: energia continua. A destra una scala: energia a gradini di altezza h f">';
+  s += '<path d="M30 130L210 40V130z" style="fill:var(--text-dim);opacity:.25"/><path d="M30 130L210 40" style="stroke:var(--text-mid)" stroke-width="2.6"/><text x="120" y="156" text-anchor="middle">classica: qualsiasi valore</text>';
+  let d = 'M300 130'; for (let i = 0; i < 4; i++) d += 'V' + (107.5 - i * 22.5) + 'H' + (345 + i * 45);
+  s += '<path d="' + d + 'V130z" style="fill:var(--blue);opacity:.2"/><path d="' + d + '" fill="none" style="stroke:var(--blue)" stroke-width="2.6"/>';
+  ['hf','2hf','3hf','4hf'].forEach((n, i) => { s += '<text x="' + (322 + i * 45) + '" y="' + (101 - i * 22.5) + '" text-anchor="middle" style="fill:var(--blue);font-weight:600">' + n + '</text>'; });
+  return s + '<text x="390" y="156" text-anchor="middle">quantistica: solo gradini</text></svg>';
+})();
+
+const FIG_SOGLIA = G({ alt: 'Energia cinetica massima degli elettroni in funzione della frequenza: due rette parallele, una per il cesio e una per lo zinco, che partono da frequenze di soglia diverse',
+  xm: 14, ym: 4, xt: [0,2,4,6,8,10,12,14], yt: [0,1,2,3,4], xl: 'f (10¹⁴ Hz)', yl: 'K (eV)',
+  lines: [{ p: [[2.1/0.4136,0],[14,14*0.4136-2.1]], c: 'blue' }, { p: [[4.3/0.4136,0],[14,14*0.4136-4.3]], c: 'danger' }],
+  dots: [{x:2.1/0.4136,y:0,c:'blue'},{x:4.3/0.4136,y:0,c:'danger'}],
+  txt: [{x:9.2,y:2.1,s:'cesio',c:'blue',a:'end'},{x:12.6,y:0.55,s:'zinco',c:'danger'},{x:4.7,y:0.3,s:'soglia',c:'blue',a:'end'},{x:10,y:0.3,s:'soglia',c:'danger',a:'end'}] });
+
+const FIG_COMPTON = (() => {
+  const wave = (n, L, c, tr) => { let d = 'M0 0'; for (let i = 0; i < n; i++) d += 'q' + L/4 + ' -14 ' + L/2 + ' 0t' + L/2 + ' 0'; return '<g transform="' + tr + '"><path d="' + d + '" fill="none" style="stroke:var(--' + c + ')" stroke-width="2.4"/><path d="M' + n*L + ' -6L' + (n*L+13) + ' 0L' + n*L + ' 6z" style="fill:var(--' + c + ')"/></g>'; };
+  let s = '<svg class="fig" viewBox="0 0 520 220" role="img" aria-label="Un fotone urta un elettrone fermo: il fotone riparte deviato con lunghezza d\'onda maggiore, l\'elettrone rincula">';
+  s += wave(9, 18, 'blue', 'translate(40 120)') + wave(5, 30, 'danger', 'translate(262 106) rotate(-32)');
+  s += '<path d="M264 129L392 180" style="stroke:var(--green)" stroke-width="2.6"/><path d="M389 172L402 184L384 184z" style="fill:var(--green)"/>';
+  s += '<circle cx="248" cy="120" r="13" style="fill:var(--green)"/><path d="M262 120H470" class="g-grid" stroke-dasharray="4 4"/><text x="328" y="110">θ</text>';
+  return s + '<text x="40" y="92" style="fill:var(--blue);font-weight:600">fotone in arrivo, λ</text><text x="372" y="20" text-anchor="end" style="fill:var(--danger);font-weight:600">fotone deviato, λ′ più lunga</text><text x="234" y="160" text-anchor="middle">elettrone</text><text x="408" y="200" style="fill:var(--green);font-weight:600">rinculo</text></svg>';
+})();
+
+const FIG_LIVELLI = (() => {
+  const L = [[1,'−13,6',200],[2,'−3,40',140],[3,'−1,51',100],[4,'−0,85',74],[5,'−0,54',54],[6,'−0,38',38]];
+  let s = '<svg class="fig" viewBox="0 0 520 310" role="img" aria-label="Livelli energetici dell\'idrogeno e quattro salti verso il livello 2, che danno le righe visibili a 656, 486, 434 e 410 nanometri">';
+  s += '<text x="70" y="16" text-anchor="middle">n</text><text x="450" y="16" text-anchor="middle">E (eV)</text>';
+  L.forEach(([n, e, y]) => { s += '<path d="M90 ' + y + 'H410" class="g-axis"/><text x="70" y="' + (y + 4) + '" text-anchor="middle">' + n + '</text><text x="450" y="' + (y + 4) + '" text-anchor="middle">' + e + '</text>'; });
+  [[3,656,'#e53935',130],[4,486,'#0097a7',205],[5,434,'#5c6bc0',280],[6,410,'#8e24aa',355]].forEach(([n, l, c, x]) => {
+    const y = L[n-1][2]; s += '<path d="M' + x + ' ' + y + 'V130" stroke="' + c + '" stroke-width="3"/><path d="M' + (x-6) + ' 128L' + x + ' 139L' + (x+6) + ' 128z" fill="' + c + '"/>'; });
+  const X = l => 90 + (l - 380) / 320 * 320;
+  s += '<rect x="90" y="232" width="320" height="40" fill="#0d0b0a"/>';
+  [[656,'#ff5252'],[486,'#26c6da'],[434,'#7986cb'],[410,'#ba68c8']].forEach(([l, c]) => { s += '<path d="M' + X(l) + ' 232V272" stroke="' + c + '" stroke-width="3.4"/><text x="' + (X(l) + (l === 410 ? -6 : l === 434 ? 6 : 0)) + '" y="290" text-anchor="' + (l === 410 ? 'end' : l === 434 ? 'start' : 'middle') + '">' + l + '</text>'; });
+  return s + '<text x="450" y="290" text-anchor="middle">nm</text></svg>';
+})();
+
+/* Probabilità di arrivo sullo schermo, x tra -1 e 1 */
+const env = x => { const u = Math.PI * x / 0.95; return Math.abs(u) < 1e-6 ? 1 : Math.pow(Math.sin(u) / u, 2); };
+const PROB = { due: x => env(x) * Math.pow(Math.cos(Math.PI * x / 0.19), 2), una: x => env(x + 0.05), spia: x => (env(x - 0.05) + env(x + 0.05)) / 2 };
+const colpo = (mode, rnd) => { for (;;) { const x = 2 * rnd() - 1; if (rnd() < PROB[mode](x)) return x; } };
+
+const FIG_FRANGE = (() => {
+  let z = 12345; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  let s = '<svg class="fig" viewBox="0 0 520 190" role="img" aria-label="Tre schermi con 15, 150 e 1500 elettroni: i punti sembrano casuali, poi si dispongono in frange">';
+  [15,150,1500].forEach((n, i) => { const x0 = 6 + i * 172; let d = '';
+    for (let j = 0; j < n; j++) d += 'M' + (x0 + 82 + 80 * colpo('due', rnd)).toFixed(1) + ' ' + (8 + 144 * rnd()).toFixed(1) + 'h0';
+    s += '<rect x="' + x0 + '" y="4" width="164" height="152" rx="4" fill="#0d0b0a"/><path d="' + d + '" stroke="#ffd9a0" stroke-width="' + [3.4,2.6,1.7][i] + '" stroke-linecap="round"/><text x="' + (x0 + 82) + '" y="178" text-anchor="middle">' + n + ' elettroni</text>'; });
+  return s + '</svg>';
+})();
+
+/* ---------- simulazioni ---------- */
+
+const SOLO_ONLINE = '<p class="sim-print">Simulazione interattiva: è disponibile nella versione online della lezione.</p>';
+
+const SIM_FOTO = SOLO_ONLINE + R`<div class="sim" id="simF">
+  <div class="cb-label">Simulazione: strappare elettroni con la luce</div>
+  <svg class="fig" viewBox="0 0 520 190" role="img" aria-label="Una lampada illumina una lastra di metallo; se la luce ha abbastanza energia escono elettroni">
+    <path d="M14 24L58 44L44 76L4 56z" style="fill:var(--text-mid)"/><path class="beam" d="M56 46L190 78V166L46 74z" opacity=".25"/>
+    <rect x="190" y="62" width="16" height="116" rx="2" style="fill:var(--text-dim)"/><text x="198" y="54" text-anchor="middle" class="metal"></text>
+    <rect x="490" y="62" width="10" height="116" rx="2" style="fill:var(--text-dim)"/><text x="510" y="54" text-anchor="end">rivelatore</text>
+    <g class="ph"></g><g class="el"></g>
+  </svg>
+  <div class="sim-ctl">
+    <label>Metallo<select data-k="W"><option value="2.1">Cesio (2,1 eV)</option><option value="2.3" selected>Potassio (2,3 eV)</option><option value="4.3">Zinco (4,3 eV)</option><option value="4.7">Rame (4,7 eV)</option></select></label>
+    <label>Lunghezza d'onda: <output data-o="l"></output><input type="range" data-k="l" min="200" max="700" step="10" value="700"></label>
+    <label>Intensità (fotoni al secondo): <output data-o="I"></output><input type="range" data-k="I" min="0" max="100" step="10" value="100"></label>
+  </div>
+  <div class="sim-row"><button class="sim-btn" data-play>Pausa</button><span class="sim-msg" role="status"></span></div>
+</div>`;
+
+const SIM_FEND = SOLO_ONLINE + R`<div class="sim" id="simD">
+  <div class="cb-label">Simulazione: un elettrone alla volta</div>
+  <canvas width="1000" height="300" role="img" aria-label="Schermo su cui si accumulano i punti di arrivo degli elettroni"></canvas>
+  <canvas width="1000" height="200" role="img" aria-label="Istogramma degli arrivi"></canvas>
+  <div class="sim-ctl" style="grid-template-columns:1fr">
+    <label>Fenditure<select><option value="due">Due aperte</option><option value="una">Una sola aperta</option><option value="spia">Due aperte, con un rivelatore che registra da quale passa</option></select></label>
+  </div>
+  <div class="sim-row"><button class="sim-btn" data-n="1">Spara 1</button><button class="sim-btn" data-n="100">Spara 100</button><button class="sim-btn" data-play>Flusso</button><button class="sim-btn" data-reset>Pulisci</button><span class="sim-msg" role="status"></span></div>
+</div>`;
+
+let raf = 0;
+const it = (n, d) => n.toFixed(d).replace('.', ',').replace('-', '−');
+
+function colore(l) {
+  if (l < 380) return '#9a86c9';
+  let r = 0, g = 0, b = 0;
+  if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; }
+  else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1;
+  return 'rgb(' + [r, g, b].map(v => Math.round(235 * v)).join() + ')';
+}
+
+function initFoto() {
+  const el = document.getElementById('simF'), ph = el.querySelector('.ph'), ee = el.querySelector('.el'), beam = el.querySelector('.beam'),
+        msg = el.querySelector('.sim-msg'), play = el.querySelector('[data-play]'), P = {};
+  let F = [], E = [], last = performance.now(), acc0 = 0, run = true;
+  const read = () => {
+    el.querySelectorAll('[data-k]').forEach(i => { P[i.dataset.k] = +i.value; });
+    P.E = 1240 / P.l; P.K = P.E - P.W; P.c = colore(P.l);
+    el.querySelector('[data-o=l]').textContent = P.l + ' nm' + (P.l < 380 ? ' (ultravioletto)' : '');
+    el.querySelector('[data-o=I]').textContent = P.I ? P.I + '%' : 'spenta';
+    el.querySelector('.metal').textContent = el.querySelector('select').selectedOptions[0].text.split(' ')[0];
+    beam.setAttribute('fill', P.c); beam.setAttribute('opacity', (P.I / 100 * 0.35).toFixed(2));
+    msg.textContent = 'Fotone: ' + it(P.E, 2) + ' eV   ' + (P.K > 0 ? 'Elettroni fino a ' + it(P.K, 2) + ' eV' : 'Nessun elettrone: mancano ' + it(-P.K, 2) + ' eV');
+    F.forEach(f => { f.old = true; });
+  };
+  const step = now => {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    acc0 += dt * P.I * 0.3;
+    while (acc0 > 1) { acc0--; F.push({ s: 0, a: Math.random(), y: 74 + 92 * Math.random(), c: P.c, K: P.K }); }
+    F.forEach(f => { f.s += dt * 1.6; if (f.s >= 1 && f.K > 0 && Math.random() < 0.6) E.push({ x: 208, y: f.y, v: 150 * Math.sqrt(f.K * (0.5 + 0.5 * Math.random())) }); });
+    F = F.filter(f => f.s < 1); E.forEach(e => { e.x += e.v * dt; }); E = E.filter(e => e.x < 488);
+    ph.innerHTML = F.map(f => '<circle cx="' + (50 + 140 * f.s).toFixed(1) + '" cy="' + ((48 + 24 * f.a) * (1 - f.s) + f.y * f.s).toFixed(1) + '" r="3" fill="' + f.c + '"/>').join('');
+    ee.innerHTML = E.map(e => '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="4.5" style="fill:var(--green)"/>').join('');
+    if (run) raf = requestAnimationFrame(step);
+  };
+  el.querySelectorAll('[data-k]').forEach(i => i.addEventListener('input', read));
+  play.addEventListener('click', () => { run = !run; play.textContent = run ? 'Pausa' : 'Riprendi'; cancelAnimationFrame(raf); if (run) { last = performance.now(); raf = requestAnimationFrame(step); } });
+  read(); raf = requestAnimationFrame(step);
+}
+
+function initFend() {
+  const el = document.getElementById('simD'), [sc, hi] = el.querySelectorAll('canvas'), a = sc.getContext('2d'), h = hi.getContext('2d'),
+        sel = el.querySelector('select'), msg = el.querySelector('.sim-msg'), play = el.querySelector('[data-play]');
+  const N = 100; let bins, n, run = false;
+  const hist = () => {
+    h.clearRect(0, 0, 1000, 200); h.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+    const m = Math.max(8, ...bins); bins.forEach((b, i) => h.fillRect(i * 10 + 1, 200 - b / m * 190, 8, b / m * 190));
+    msg.textContent = n + (n === 1 ? ' elettrone' : ' elettroni');
+  };
+  const shoot = k => { a.fillStyle = 'rgba(255,217,160,.85)';
+    for (let i = 0; i < k; i++) { const x = colpo(sel.value, Math.random); a.beginPath(); a.arc(500 + 495 * x, 6 + 288 * Math.random(), 3, 0, 7); a.fill(); bins[Math.min(N - 1, Math.floor((x + 1) / 2 * N))]++; n++; }
+    hist(); };
+  const stop = () => { run = false; cancelAnimationFrame(raf); play.textContent = 'Flusso'; };
+  const reset = () => { stop(); bins = new Array(N).fill(0); n = 0; a.fillStyle = '#0d0b0a'; a.fillRect(0, 0, 1000, 300); hist(); };
+  const step = () => { shoot(8); if (n >= 6000) return stop(); raf = requestAnimationFrame(step); };
+  el.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => shoot(+b.dataset.n)));
+  play.addEventListener('click', () => { if (run) return stop(); if (n >= 6000) reset(); run = true; play.textContent = 'Ferma'; raf = requestAnimationFrame(step); });
+  el.querySelector('[data-reset]').addEventListener('click', reset); sel.addEventListener('change', reset);
+  reset();
+}
+
+/* ---------- contenuti ---------- */
+
+const S = [
+
+{
+  part:"Parte I — Qualcosa non torna",
+  tag:"PERCHÉ IL FERRO ROVENTE È ROSSO E NON VIOLA?",
+  title:"Un corpo che <em>brilla</em>",
+  nav:"Corpo nero",
+  body: R`
+    <p>Nell'aprile del 1900 Lord Kelvin tenne a Londra una conferenza sullo stato della Fisica. Il cielo, disse, era limpido, a parte due nuvole. Da una sarebbe uscita la <a href="/lezioni/relativita-ristretta/lezione.html">relatività</a>. L'altra riguardava il calore e la luce, e da lì sarebbe arrivata la meccanica quantistica.</p>
+    <p>Si parte da un fatto che conosci. Un pezzo di ferro nel fuoco diventa prima rosso, poi arancio, poi quasi bianco. Il colore dipende dalla temperatura, qualunque sia il materiale.</p>
+    <div class="cb"><div class="cb-label">Corpo nero</div>
+      <p>Si chiama <strong>corpo nero</strong> un oggetto ideale che assorbe tutta la luce che riceve. Quando è caldo emette luce propria, e lo spettro (quanta energia per ogni colore) dipende <strong>solo dalla temperatura</strong>. Il Sole e il filamento di una vecchia lampadina gli somigliano molto.</p></div>
+    ` + FIG_NERO + R`
+    <p class="fig-cap">Le curve colorate descrivono ciò che si misura. Quella tratteggiata è la previsione della fisica classica.</p>
+    <div class="cb tip"><div class="cb-label">Che cosa dicono gli esperimenti</div>
+      <p>Più il corpo è caldo, più emette e più il massimo si sposta verso le lunghezze d'onda corte, cioè verso il blu. È la <strong>legge di Wien</strong>:</p>
+      <div class="math-block hero-formula">\[ \lambda_{max} = \frac{2{,}9\cdot 10^{6}\ \text{nm}\cdot\text{K}}{T} \tag{1} \]</div>
+      <p>Per il Sole, \(T \approx 5800\) K e \(\lambda_{max} \approx 500\) nm: in pieno visibile.</p></div>
+    <div class="cb danger"><div class="cb-label">La catastrofe ultravioletta</div>
+      <p>La fisica di fine Ottocento sapeva calcolare lo spettro, e il calcolo dava un risultato assurdo: a lunghezze d'onda sempre più corte l'energia emessa cresce <strong>senza limite</strong>. Un forno acceso dovrebbe inondare la cucina di raggi ultravioletti e X, con energia infinita. L'errore non stava nei conti. Stava nelle idee di partenza.</p></div>
+    ` + opt("Da dove viene l'infinito", R`<p>La fisica classica assegna a ogni modo di vibrare della luce dentro il forno la stessa energia media, \(k_B T\). I modi possibili però sono sempre più numerosi al diminuire della lunghezza d'onda. La formula di Rayleigh e Jeans è</p>\[ u(\lambda) = \frac{8\pi k_B T}{\lambda^4} \]<p>Per \(\lambda\) grandi funziona bene. Per \(\lambda \to 0\) il denominatore si annulla e il risultato esplode.</p>`) + acc([
+      { t:"Esercizio: stelle rosse e stelle blu", h:R`<p>Betelgeuse ha una temperatura superficiale di circa 3500 K, Rigel di circa 12 000 K. Dove cade il massimo di emissione di ciascuna?</p><p><strong>Soluzione.</strong> Betelgeuse: \(2{,}9\cdot10^6/3500 \approx 830\) nm, nell'infrarosso, quindi la vediamo rossastra. Rigel: \(2{,}9\cdot10^6/12000 \approx 240\) nm, nell'ultravioletto, quindi la vediamo azzurra.</p>` },
+      { t:"Domanda: noi emettiamo luce?", h:R`<p>Sì. A 310 K il massimo cade a \(2{,}9\cdot10^6/310 \approx 9400\) nm, nell'infrarosso. L'occhio non lo vede, le termocamere sì.</p>` }
+    ]) + R`
+    <div class="cb tip"><div class="cb-label">Una guida gentile, in parallelo</div><p>Questa lezione ha una compagna: la mia conferenza <a href="` + TALK + R`" target="_blank" rel="noopener">Meccanica Quantistica, una guida gentile</a>. Lì trovi il racconto e i protagonisti, qui gli esperimenti e i conti essenziali. I riquadri con l'etichetta "Facoltativo" si possono saltare senza perdere il filo.</p></div>`
+},
+
+{
+  part:"Parte I — Qualcosa non torna",
+  tag:"UN TRUCCO DISPERATO CHE NON ERA UN TRUCCO",
+  title:"Il quanto di <em>Planck</em>",
+  nav:"E = hf",
+  body: R`
+    <p>Il 14 dicembre 1900, a Berlino, Max Planck presenta una formula che riproduce alla perfezione gli spettri misurati. Per ricavarla ha dovuto fare un'ipotesi che non gli piaceva affatto, e che più tardi definì "un atto di disperazione".</p>
+    <div class="cb"><div class="cb-label">L'ipotesi dei quanti</div>
+      <p>Una carica che vibra con frequenza \(f\) non può scambiare energia con la luce in quantità qualsiasi. La scambia solo a pacchetti, i <strong>quanti</strong>, ciascuno di energia</p>
+      <div class="math-block hero-formula">\[ E = h f \tag{2} \]</div>
+      <p>dove \(h = 6{,}63\cdot 10^{-34}\ \text{J}\cdot\text{s}\) è la <strong>costante di Planck</strong>.</p></div>
+    ` + FIG_SCALA + R`
+    <p class="fig-cap">Su una rampa puoi fermarti a qualsiasi altezza. Su una scala no.</p>
+    <div class="cb success"><div class="cb-label">Perché la catastrofe scompare</div><p>Alle alte frequenze il gradino \(hf\) è enorme. Un corpo a qualche migliaio di gradi non ha abbastanza energia per salirlo, quindi emette pochissimi ultravioletti. È come un distributore che accetta solo banconote da 100 euro: se in tasca hai monete, non compri niente.</p></div>
+    <p>E perché non ce ne siamo mai accorti? Perché \(h\) è piccolissima. Un'altalena scambia energia a gradini così fitti da sembrare una rampa.</p>
+    <h3>Un'unità su misura: l'elettronvolt</h3>
+    <p>Il joule è troppo grande per gli atomi. Si usa l'<strong>elettronvolt</strong>, l'energia che un elettrone guadagna attraversando una differenza di potenziale di 1 volt: \(1\ \text{eV} = 1{,}6\cdot10^{-19}\) J.</p>
+    <div class="cb tip"><div class="cb-label">La scorciatoia da ricordare</div>
+      <p>Poiché \(f = c/\lambda\), la (2) diventa \(E = hc/\lambda\). In unità comode:</p>
+      <div class="math-block hero-formula">\[ E\,(\text{eV}) = \frac{1240}{\lambda\,(\text{nm})} \tag{3} \]</div>
+      <p>Lunghezza d'onda corta, quanto più energetico.</p></div>
+    <table class="ct">
+      <tr><th></th><th>Rosso</th><th>Violetto</th><th>UV</th><th>Raggi X</th></tr>
+      <tr><td><strong>λ (nm)</strong></td><td>700</td><td>400</td><td>250</td><td>0,1</td></tr>
+      <tr><td><strong>E (eV)</strong></td><td>1,8</td><td>3,1</td><td>5,0</td><td>12 400</td></tr>
+    </table>
+    ` + opt("La formula di Planck", R`<p>Con i quanti, l'energia media di un modo non è più \(k_B T\) ma \(\dfrac{hf}{e^{hf/k_BT}-1}\). Lo spettro diventa</p>\[ u(\lambda) = \frac{8\pi h c}{\lambda^5}\cdot\frac{1}{e^{hc/\lambda k_B T}-1} \]<p>Per \(\lambda \to 0\) l'esponenziale cresce molto più in fretta di quanto \(\lambda^5\) si annulli, e l'intensità va a zero. Per \(\lambda\) grandi, usando \(e^x - 1 \approx x\), si ritrova la formula classica: la vecchia teoria è un caso limite della nuova.</p>`) + acc([
+      { t:"Esercizio: un quanto di luce verde", h:R`<p>Calcola l'energia di un quanto di luce verde (\(\lambda = 500\) nm) in eV e in joule.</p><p><strong>Soluzione.</strong> \(1240/500 = 2{,}48\) eV, cioè \(2{,}48\cdot1{,}6\cdot10^{-19} \approx 4{,}0\cdot10^{-19}\) J.</p>` },
+      { t:"Domanda: perché gli ultravioletti scottano e il Wi-Fi no?", h:R`<p>Un quanto UV da 300 nm porta circa 4 eV, abbastanza per spezzare un legame chimico nella pelle. Un quanto del Wi-Fi (2,4 GHz) porta circa \(10^{-5}\) eV, centinaia di migliaia di volte meno. Aumentare il numero di quanti non basta: nessuno di essi, da solo, può rompere il legame. Un segnale intenso può scaldare, come nel microonde, ma è un altro meccanismo.</p>` }
+    ])
+},
+
+{
+  part:"Parte II — La luce a pacchetti",
+  tag:"ROSSO FORTISSIMO: NIENTE. VIOLETTO DEBOLE: SÌ",
+  title:"L'effetto <em>fotoelettrico</em>",
+  nav:"Fotoelettrico",
+  body: R`
+    <p>Nel 1887 Heinrich Hertz, proprio mentre dimostrava che la luce è un'<a href="/lezioni/maxwell-leggi-fisica/lezione.html">onda elettromagnetica</a>, notò un dettaglio strano: illuminando un metallo con luce ultravioletta le scintille scoccavano più facilmente. La luce strappa elettroni ai metalli. È l'<strong>effetto fotoelettrico</strong>.</p>
+    <p>Prima di leggere la teoria, fai l'esperimento. La lampada è rossa e al massimo dell'intensità.</p>
+    ` + SIM_FOTO + R`
+    <div class="cb tip"><div class="cb-label">Quattro prove da fare</div>
+      <ol style="margin-left:18px">
+        <li>Con il potassio, parti da 700 nm e accorcia piano la lunghezza d'onda. A quale valore compaiono i primi elettroni?</li>
+        <li>Resta sul rosso e varia l'intensità. Cambia qualcosa?</li>
+        <li>Scegli 400 nm e abbassa l'intensità al 10%. Escono ancora elettroni? Sono più lenti o solo meno numerosi?</li>
+        <li>Passa allo zinco. Basta la luce visibile?</li>
+      </ol></div>
+    <h3>Tre fatti che un'onda non spiega</h3>
+    <table class="ct">
+      <tr><th>Se la luce fosse solo un'onda...</th><th>In laboratorio</th></tr>
+      <tr><td>una luce abbastanza intensa strapperebbe elettroni, di qualunque colore sia</td><td>sotto una certa <strong>frequenza di soglia</strong> non esce niente</td></tr>
+      <tr><td>più intensità, elettroni più veloci</td><td>più intensità, <strong>più elettroni</strong>, con la stessa energia massima</td></tr>
+      <tr><td>con luce debole bisognerebbe aspettare che l'energia si accumuli</td><td>gli elettroni escono <strong>subito</strong></td></tr>
+    </table>
+    <div class="cb purple"><div class="cb-label">Fermati un momento</div><p>Prima di andare avanti prova a formulare un'ipotesi tua. Come deve essere fatta la luce perché il colore conti più dell'intensità?</p></div>
+    ` + acc([
+      { t:"Risposte alle quattro prove", h:R`<p><strong>1.</strong> Intorno a 530 nm, nel verde: lì il quanto vale circa 2,3 eV.</p><p><strong>2.</strong> No, non esce nessun elettrone a nessuna intensità.</p><p><strong>3.</strong> Sì. Sono meno numerosi, ma l'energia massima resta 0,80 eV.</p><p><strong>4.</strong> No: il quanto visibile più energetico porta poco più di 3 eV e allo zinco ne servono 4,3. Bisogna scendere sotto i 290 nm, nell'ultravioletto.</p>` },
+      { t:"Domanda: dove si usa?", h:R`<p>Nei fotomoltiplicatori, che rivelano singoli quanti di luce, e nelle analisi chimiche delle superfici. I pannelli solari e i sensori delle fotocamere sfruttano un effetto parente: il quanto non espelle l'elettrone dal materiale, lo libera al suo interno.</p>` }
+    ]),
+  init: initFoto
+},
+
+{
+  part:"Parte II — La luce a pacchetti",
+  tag:"1905: UN IMPIEGATO DELL'UFFICIO BREVETTI PRENDE PLANCK ALLA LETTERA",
+  title:"Il <em>fotone</em>",
+  nav:"Fotone",
+  body: R`
+    <p>Planck pensava che i quanti riguardassero il modo in cui la materia scambia energia. Albert Einstein, ventisei anni appena compiuti, fece un passo in più: è <strong>la luce stessa</strong> a essere fatta di pacchetti. Oggi li chiamiamo <strong>fotoni</strong>.</p>
+    <div class="cb"><div class="cb-label">La spiegazione di Einstein</div>
+      <p>Ogni elettrone assorbe <strong>un solo fotone</strong>. Una parte dell'energia serve per uscire dal metallo: il minimo necessario è il <strong>lavoro di estrazione</strong> \(W\), diverso per ogni metallo. Quello che avanza diventa energia cinetica:</p>
+      <div class="math-block hero-formula">\[ K_{max} = h f - W \tag{4} \]</div></div>
+    <p>Riguarda i tre fatti: ora sono quasi ovvi.</p>
+    <ul>
+      <li><strong>La soglia.</strong> Se \(hf\) è minore di \(W\), il fotone non basta. Mille fotoni insufficienti restano insufficienti, perché l'elettrone ne prende uno alla volta.</li>
+      <li><strong>L'intensità.</strong> Più luce vuol dire più fotoni, quindi più elettroni. L'energia di ciascuno non cambia.</li>
+      <li><strong>Nessun ritardo.</strong> Un fotone consegna tutta la sua energia in un colpo solo.</li>
+    </ul>
+    ` + FIG_SOGLIA + R`
+    <p class="fig-cap">Metalli diversi, soglie diverse, stessa pendenza: è la costante di Planck.</p>
+    <p>Robert Millikan passò dieci anni a cercare di smentire questa formula. Nel 1916 dovette ammettere che i dati stavano esattamente su quelle rette. Einstein ricevette il Nobel per il 1921 per questa legge, non per la relatività.</p>
+    <div class="cb success"><div class="cb-label">Esempio: violetto sul potassio</div>
+      <p>Luce da 400 nm su potassio (\(W = 2{,}3\) eV). Il fotone porta \(1240/400 = 3{,}1\) eV, quindi</p>
+      \[ K_{max} = 3{,}1 - 2{,}3 = 0{,}8\ \text{eV} \]
+      <p>La lunghezza d'onda di soglia è quella per cui \(K_{max} = 0\): \(\lambda_0 = 1240/2{,}3 \approx 540\) nm.</p></div>
+    ` + opt("Quanto vanno veloci gli elettroni?", R`<p>Da \(K = \tfrac12 m v^2\), con \(K = 0{,}8\ \text{eV} = 1{,}28\cdot10^{-19}\) J e \(m = 9{,}11\cdot10^{-31}\) kg:</p>\[ v = \sqrt{\frac{2K}{m}} = \sqrt{\frac{2\cdot1{,}28\cdot10^{-19}}{9{,}11\cdot10^{-31}}} \approx 5{,}3\cdot10^{5}\ \text{m/s} \]<p>In laboratorio \(K_{max}\) si misura frenando gli elettroni con una tensione contraria: quella che li ferma tutti, il <strong>potenziale di arresto</strong>, qui vale 0,8 V.</p>`) + acc([
+      { t:"Esercizio: la soglia dello zinco", h:R`<p>Il lavoro di estrazione dello zinco è 4,3 eV. Qual è la lunghezza d'onda massima che strappa elettroni?</p><p><strong>Soluzione.</strong> \(\lambda_0 = 1240/4{,}3 \approx 288\) nm, nell'ultravioletto.</p>` },
+      { t:"Esercizio: quanti fotoni da una lampadina?", h:R`<p>Una lampadina LED emette 1 W di luce, con lunghezza d'onda media 550 nm. Quanti fotoni al secondo?</p><p><strong>Soluzione.</strong> Ogni fotone porta \(1240/550 \approx 2{,}25\) eV \(\approx 3{,}6\cdot10^{-19}\) J. In un secondo ne escono \(1/(3{,}6\cdot10^{-19}) \approx 2{,}8\cdot10^{18}\): quasi tre miliardi di miliardi. Per questo la luce ci sembra continua.</p>` },
+      { t:"Domanda: allora la luce non è un'onda?", h:R`<p>Interferenza e diffrazione restano vere, e solo un'onda le spiega. La luce mostra un comportamento ondulatorio quando si propaga e corpuscolare quando scambia energia con la materia. Ci torniamo tra poco.</p>` }
+    ])
+},
+
+{
+  part:"Parte II — La luce a pacchetti",
+  tag:"BILIARDO CON LA LUCE",
+  title:"L'effetto <em>Compton</em>",
+  nav:"Compton",
+  body: R`
+    <p>Nel 1905 quasi nessuno credette ai fotoni. Lo stesso Planck, anni dopo, scriveva che Einstein con i quanti di luce aveva "mancato il bersaglio". La prova che convinse i più arrivò nel 1923, quando Arthur Compton lanciò raggi X contro elettroni quasi liberi.</p>
+    ` + FIG_COMPTON + R`
+    <p class="fig-cap">Il fotone cede un po' di energia all'elettrone e riparte con una lunghezza d'onda maggiore.</p>
+    <div class="cb"><div class="cb-label">Che cosa si osserva</div>
+      <p>La luce diffusa ha una <strong>lunghezza d'onda maggiore</strong> di quella in arrivo. Secondo la teoria ondulatoria dovrebbe restare uguale. Se invece la luce è fatta di particelle, il conto torna: è un <strong>urto</strong>, come tra due bocce. Il fotone perde energia, e per la (3) meno energia significa lunghezza d'onda più lunga.</p></div>
+    <div class="cb"><div class="cb-label">Il fotone ha una quantità di moto</div>
+      <p>Il fotone non ha massa, eppure urta e spinge. La sua quantità di moto è</p>
+      <div class="math-block hero-formula">\[ p = \frac{h}{\lambda} \tag{5} \]</div>
+      <p>A sinistra una grandezza da particella, a destra una da onda. Le unisce \(h\). Tieni a mente questa formula: tra due sezioni la leggeremo al contrario.</p></div>
+    ` + opt("La formula di Compton", R`<p>Imponendo la conservazione dell'energia e della quantità di moto (nella forma relativistica) si ottiene</p>\[ \lambda' - \lambda = \frac{h}{m_e c}\,(1 - \cos\theta) \]<p>La costante \(h/m_e c \approx 2{,}43\cdot10^{-12}\) m \(= 2{,}43\) pm è la <strong>lunghezza d'onda Compton</strong> dell'elettrone. Per \(\theta = 90^\circ\) la variazione è proprio 2,43 pm. Con raggi X da 71 pm è il 3,4%, misurabile. Con luce visibile da 500 000 pm è impercettibile: ecco perché servivano i raggi X.</p>`) + R`
+    <div class="cb purple"><div class="cb-label">Dualismo onda-corpuscolo</div><p>La luce non è un'onda che ogni tanto si trasforma in pallina. È qualcosa per cui il nostro linguaggio quotidiano non ha una parola: "onda" e "particella" sono due immagini, ciascuna utile in certi esperimenti. Niels Bohr chiamò questa idea <strong>complementarità</strong>.</p></div>
+    ` + acc([
+      { t:"Esercizio: la spinta di un fotone", h:R`<p>Calcola la quantità di moto di un fotone di luce verde (\(\lambda = 500\) nm).</p><p><strong>Soluzione.</strong> \(p = \dfrac{6{,}63\cdot10^{-34}}{5{,}0\cdot10^{-7}} \approx 1{,}3\cdot10^{-27}\ \text{kg}\cdot\text{m/s}\). Minuscola, ma con abbastanza fotoni si può spingere una vela solare nello spazio.</p>` },
+      { t:"Domanda: se non ha massa, come fa ad avere quantità di moto?", h:R`<p>La formula \(p = mv\) vale solo per oggetti con massa e lenti rispetto alla luce. La relatività lega energia e quantità di moto in modo più generale, e per un corpo senza massa dà \(p = E/c\). Con \(E = hc/\lambda\) si ritrova \(p = h/\lambda\).</p>` }
+    ])
+},
+
+{
+  part:"Parte III — L'atomo e le onde di materia",
+  tag:"IL CODICE A BARRE DELL'IDROGENO",
+  title:"L'atomo di <em>Bohr</em>",
+  nav:"Bohr",
+  body: R`
+    <p>Rutherford, nel 1911, aveva descritto l'atomo come un piccolo sistema solare: un nucleo al centro ed elettroni in orbita. Immagine bellissima, con un difetto fatale. Un elettrone che gira è una carica che <a href="/lezioni/moto-circolare-uniforme/lezione.html">accelera</a>, e una carica che accelera irradia energia. Dovrebbe cadere a spirale sul nucleo in circa un centomiliardesimo di secondo. Eppure siamo qui.</p>
+    <p>C'era un altro enigma. Un gas caldo non emette tutti i colori, ma solo alcune <strong>righe</strong>, sempre le stesse per ogni elemento.</p>
+    <div class="cb"><div class="cb-label">Le ipotesi di Bohr (1913)</div>
+      <ol style="margin-left:18px">
+        <li>L'elettrone può stare solo su certe orbite, con energie ben precise. Finché resta lì, <strong>non irradia</strong>.</li>
+        <li>Emette o assorbe un fotone solo quando <strong>salta</strong> da un livello all'altro. L'energia del fotone è la differenza tra i due livelli:</li>
+      </ol>
+      <div class="math-block hero-formula">\[ h f = E_{alto} - E_{basso} \tag{6} \]</div>
+      <p>Per l'idrogeno i livelli sono</p>
+      <div class="math-block hero-formula">\[ E_n = -\frac{13{,}6\ \text{eV}}{n^2} \tag{7} \]</div><p>con \(n = 1, 2, 3, \dots\)</p></div>
+    ` + FIG_LIVELLI + R`
+    <p class="fig-cap">I quattro salti verso \(n = 2\) danno le righe visibili dell'idrogeno (livelli non in scala).</p>
+    <div class="cb success"><div class="cb-label">Esempio: la riga rossa</div>
+      <p>Salto da \(n = 3\) a \(n = 2\):</p>
+      \[ E = -1{,}51 - (-3{,}40) = 1{,}89\ \text{eV} \]\[ \lambda = \frac{1240}{1{,}89} \approx 656\ \text{nm} \]
+      <p>È proprio la riga che si misura, la stessa che colora di rosa le nebulose.</p></div>
+    <div class="cb tip"><div class="cb-label">Il segno meno</div><p>L'energia è negativa perché l'elettrone è <strong>legato</strong>: bisogna spendere energia per liberarlo. Dallo stato fondamentale ne servono 13,6 eV, l'energia di <strong>ionizzazione</strong>.</p></div>
+    <div class="cb warn"><div class="cb-label">Un modello geniale e provvisorio</div><p>Bohr spiega benissimo l'idrogeno, ma fallisce già con l'elio. E non dice <em>perché</em> solo certe orbite siano permesse. Oggi le orbite sono state sostituite dagli <strong>orbitali</strong>, regioni in cui è probabile trovare l'elettrone. I livelli di energia, invece, sono rimasti.</p></div>
+    ` + opt("Il raggio delle orbite", R`<p>Bohr impose che il momento angolare fosse un multiplo di \(\hbar = h/2\pi\): \(m v r = n\hbar\). La forza elettrica fa da forza centripeta: \(\dfrac{k e^2}{r^2} = \dfrac{m v^2}{r}\). Ricavando \(v\) dalla prima e sostituendo nella seconda:</p>\[ r_n = \frac{\hbar^2}{m k e^2}\,n^2 \approx 0{,}053\ \text{nm}\cdot n^2 \]<p>L'energia totale \(\tfrac12 m v^2 - \dfrac{k e^2}{r}\) vale \(-\dfrac{k e^2}{2 r_n}\), da cui la (7).</p>`) + acc([
+      { t:"Esercizio: eccitare l'idrogeno", h:R`<p>Quale lunghezza d'onda porta un atomo di idrogeno dallo stato fondamentale a \(n = 3\text{?}\)</p><p><strong>Soluzione.</strong> \(E = -1{,}51 + 13{,}6 = 12{,}09\) eV, quindi \(\lambda = 1240/12{,}09 \approx 103\) nm, nell'ultravioletto.</p>` },
+      { t:"Domanda: come sappiamo di che cosa sono fatte le stelle?", h:R`<p>Dalle righe. Ogni elemento ha le sue, come un'impronta digitale. L'elio fu individuato nella luce del Sole nel 1868, quasi trent'anni prima di essere isolato sulla Terra: per questo porta il nome di Helios.</p>` }
+    ])
+},
+
+{
+  part:"Parte III — L'atomo e le onde di materia",
+  tag:"SE LA LUCE È ANCHE PARTICELLA, ALLORA LA MATERIA...",
+  title:"Le onde di <em>de Broglie</em>",
+  nav:"de Broglie",
+  body: R`
+    <p>Nel 1924 Louis de Broglie, dottorando a Parigi, scrive nella tesi un'idea che imbarazza la commissione. Se la luce, che credevamo un'onda, si comporta anche da particella, perché gli elettroni, che crediamo particelle, non dovrebbero comportarsi anche da onde? Il relatore chiese un parere a Einstein, che rispose: "Ha sollevato un lembo del grande velo".</p>
+    <div class="cb"><div class="cb-label">Lunghezza d'onda di de Broglie</div>
+      <p>È la formula (5) del fotone letta al contrario, per un corpo qualsiasi di massa \(m\) e velocità \(v\):</p>
+      <div class="math-block hero-formula">\[ \lambda = \frac{h}{p} = \frac{h}{m v} \tag{8} \]</div></div>
+    <table class="ct">
+      <tr><th></th><th>Massa</th><th>Velocità</th><th>Lunghezza d'onda</th></tr>
+      <tr><td><strong>Elettrone</strong></td><td>\(9{,}11\cdot10^{-31}\) kg</td><td>\(10^6\) m/s</td><td>0,73 nm</td></tr>
+      <tr><td><strong>Palla da baseball</strong></td><td>0,15 kg</td><td>40 m/s</td><td>\(1{,}1\cdot10^{-34}\) m</td></tr>
+    </table>
+    <div class="cb tip"><div class="cb-label">Perché non vediamo le onde delle palle</div><p>Un'onda si rivela quando incontra ostacoli grandi quanto la sua lunghezza d'onda. Per l'elettrone sono gli atomi di un cristallo. Per la palla servirebbe una fenditura miliardi di miliardi di volte più piccola di un protone: non esiste.</p></div>
+    <p>La conferma arrivò nel 1927: Davisson e Germer in America, e George Paget Thomson in Scozia, videro gli elettroni produrre <strong>figure di diffrazione</strong>, proprio come i raggi X. Curiosità di famiglia: J.J. Thomson, il padre, aveva vinto il Nobel per aver scoperto l'elettrone come particella. Il figlio lo vinse per aver mostrato che è un'onda.</p>
+    ` + opt("Perché solo certe orbite? La risposta di de Broglie", R`<p>Se l'elettrone è un'onda, lungo l'orbita deve richiudersi su se stessa, altrimenti si cancella da sola. La circonferenza deve contenere un numero intero di lunghezze d'onda:</p>\[ 2\pi r = n\lambda = n\,\frac{h}{m v} \quad\Longrightarrow\quad m v r = n\,\frac{h}{2\pi} = n\hbar \]<p>È esattamente la condizione che Bohr aveva imposto senza spiegarla. I livelli dell'atomo somigliano alle note di una corda di chitarra: solo certe vibrazioni ci stanno.</p>`) + acc([
+      { t:"Esercizio: un elettrone lento", h:R`<p>Un elettrone viaggia a \(2{,}0\cdot10^6\) m/s. Qual è la sua lunghezza d'onda?</p><p><strong>Soluzione.</strong> \(\lambda = \dfrac{6{,}63\cdot10^{-34}}{9{,}11\cdot10^{-31}\cdot2{,}0\cdot10^{6}} \approx 3{,}6\cdot10^{-10}\) m \(= 0{,}36\) nm, paragonabile alla distanza tra gli atomi in un cristallo.</p>` },
+      { t:"Domanda: a che cosa serve?", h:R`<p>Al microscopio elettronico. Non si possono distinguere dettagli molto più piccoli della lunghezza d'onda usata: la luce visibile si ferma a qualche centinaio di nanometri, gli elettroni veloci hanno lunghezze d'onda migliaia di volte più corte. Così si vedono i virus, e persino i singoli atomi.</p>` }
+    ])
+},
+
+{
+  part:"Parte III — L'atomo e le onde di materia",
+  tag:"DA QUALE FENDITURA È PASSATO? LA DOMANDA È SBAGLIATA",
+  title:"La doppia <em>fenditura</em>",
+  nav:"Doppia fenditura",
+  body: R`
+    <p>Feynman diceva che questo esperimento contiene tutto il mistero della meccanica quantistica. Si sparano elettroni contro una parete con due fenditure sottilissime e si guarda dove arrivano, su uno schermo dietro. Se ne manda <strong>uno alla volta</strong>, così nessuno può disturbare gli altri.</p>
+    <p>Prova. Prima un elettrone, poi un altro, poi cento, poi apri il flusso.</p>
+    ` + SIM_FEND + FIG_FRANGE + R`
+    <p class="fig-cap">Con pochi elettroni sembra tutto casuale. Con molti compaiono le frange.</p>
+    <div class="cb"><div class="cb-label">Che cosa succede</div>
+      <ul style="margin-left:18px">
+        <li>Ogni elettrone lascia <strong>un punto solo</strong>, come una particella.</li>
+        <li>Tutti insieme disegnano <strong>frange di interferenza</strong>, come un'onda passata da entrambe le fenditure.</li>
+        <li>Se un rivelatore registra da quale fenditura passa ciascuno, <strong>le frange spariscono</strong>.</li>
+      </ul></div>
+    <p>Dove cadrà il prossimo elettrone non lo sa nessuno. Si può calcolare solo la <strong>probabilità</strong> che cada in un certo punto, e quella si propaga come un'onda. La casualità, qui, non nasce dalla nostra ignoranza: per quanto ne sappiamo, è scritta nella natura.</p>
+    <div class="cb danger"><div class="cb-label">"Osservare" non vuol dire "guardare con gli occhi"</div><p>Non è la coscienza di qualcuno a cambiare il risultato. Basta che l'informazione sul percorso resti registrata da qualche parte, anche in uno strumento che nessuno leggerà mai.</p></div>
+    <div class="cb success"><div class="cb-label">Un primato italiano</div><p>La prima interferenza di elettroni singoli fu realizzata a Bologna da Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi, negli anni Settanta. Nel 2002 i lettori della rivista <em>Physics World</em> hanno votato la doppia fenditura con elettroni singoli come l'esperimento più bello della Fisica.</p></div>
+    <h3>Il principio di indeterminazione</h3>
+    <div class="cb"><div class="cb-label">Heisenberg, 1927</div>
+      <p>Posizione e quantità di moto non possono essere definite insieme con precisione arbitraria:</p>
+      <div class="math-block hero-formula">\[ \Delta x\cdot\Delta p \ge \frac{\hbar}{2} \tag{9} \]</div><p>dove \(\hbar = h/2\pi \approx 1{,}05\cdot10^{-34}\ \text{J}\cdot\text{s}\).</p>
+      <p>Non è un limite degli strumenti. Un'onda ben localizzata non ha una lunghezza d'onda precisa, e per la (8) chi non ha una \(\lambda\) precisa non ha una \(p\) precisa.</p></div>
+    ` + opt("Quanto conta per un elettrone e per un granello di polvere", R`<p><strong>Elettrone in un atomo</strong> (\(\Delta x \approx 10^{-10}\) m): \(\Delta p \ge \dfrac{1{,}05\cdot10^{-34}}{2\cdot10^{-10}} \approx 5{,}3\cdot10^{-25}\ \text{kg}\cdot\text{m/s}\), cioè \(\Delta v \ge 5{,}8\cdot10^5\) m/s. Enorme: parlare di traiettoria non ha senso.</p><p><strong>Granello da un microgrammo</strong> (\(10^{-9}\) kg), localizzato entro un micrometro: \(\Delta v \ge 5{,}3\cdot10^{-20}\) m/s. In tutta l'età dell'Universo si sposterebbe di un paio di centimetri. Il mondo quotidiano resta al sicuro.</p>`) + acc([
+      { t:"Domanda: e se si chiude una fenditura?", h:R`<p>Le frange fini scompaiono e resta una macchia larga. Il fatto notevole è che, aprendo la seconda fenditura, in alcuni punti dello schermo arrivano <strong>meno</strong> elettroni di prima: con palline vere non può succedere, con le onde sì (interferenza distruttiva).</p>` },
+      { t:"Domanda: Dio gioca a dadi?", h:R`<p>Einstein non accettò mai che il caso fosse fondamentale: "Lui non gioca a dadi". Pensava che la teoria fosse incompleta. Gli esperimenti sull'entanglement, premiati con il Nobel 2022, hanno escluso le alternative che aveva in mente. La storia è raccontata nella <a href="` + TALK + R`" target="_blank" rel="noopener">conferenza</a>.</p>` }
+    ]),
+  init: initFend
+},
+
+{
+  part:"Parte III — L'atomo e le onde di materia",
+  tag:"PRIMA I CONTI, POI LE PAROLE",
+  title:"Il <em>banco di prova</em>",
+  nav:"Esercizi",
+  body: R`
+    <p>Nove problemi e cinque domande da colloquio. Per quasi tutti basta la scorciatoia \(E = 1240/\lambda\).</p>
+    <table class="ct">
+      <tr><th>Anno</th><th>Chi</th><th>Idea</th><th>Formula</th></tr>
+      <tr><td>1900</td><td>Planck</td><td>energia a pacchetti</td><td>\(E = hf\)</td></tr>
+      <tr><td>1905</td><td>Einstein</td><td>la luce è fatta di fotoni</td><td>\(K_{max} = hf - W\)</td></tr>
+      <tr><td>1913</td><td>Bohr</td><td>livelli nell'atomo</td><td>\(E_n = -13{,}6/n^2\) eV</td></tr>
+      <tr><td>1923</td><td>Compton</td><td>il fotone urta</td><td>\(p = h/\lambda\)</td></tr>
+      <tr><td>1924</td><td>de Broglie</td><td>la materia è anche onda</td><td>\(\lambda = h/mv\)</td></tr>
+      <tr><td>1927</td><td>Heisenberg</td><td>indeterminazione</td><td>\(\Delta x\,\Delta p \ge \hbar/2\)</td></tr>
+    </table>
+    <h3>Livello base</h3>
+    ` + acc([
+      { t:"Energia di un fotone blu", h:R`<p>Calcola l'energia di un fotone da 450 nm.</p><p><strong>Soluzione.</strong> \(1240/450 \approx 2{,}76\) eV.</p>` },
+      { t:"Dall'energia al colore", h:R`<p>Un LED emette fotoni da 2,0 eV. Di che colore è la luce?</p><p><strong>Soluzione.</strong> \(\lambda = 1240/2{,}0 = 620\) nm: rosso-arancio.</p>` },
+      { t:"La temperatura di una brace", h:R`<p>Una brace ha il massimo di emissione a 2900 nm. Qual è la sua temperatura? Perché la vediamo rossa?</p><p><strong>Soluzione.</strong> \(T = 2{,}9\cdot10^6/2900 = 1000\) K, circa 730 °C. Il massimo è nell'infrarosso. Nel visibile arriva solo la coda dello spettro, che è più intensa dalla parte del rosso.</p>` }
+    ]) + R`
+    <h3>Livello guidato</h3>
+    ` + acc([
+      { t:"Cesio e luce gialla", h:R`<p>Luce da 580 nm colpisce il cesio (\(W = 2{,}1\) eV). Escono elettroni? E con luce da 620 nm? <em>Traccia</em>: confronta l'energia del fotone con \(W\).</p><p><strong>Soluzione.</strong> A 580 nm: \(1240/580 \approx 2{,}14\) eV, appena sopra la soglia: escono, con al massimo 0,04 eV. A 620 nm: 2,0 eV, non escono.</p>` },
+      { t:"Trovare il metallo", h:R`<p>Con luce da 200 nm gli elettroni escono con energia massima 1,5 eV. Quanto vale il lavoro di estrazione? <em>Traccia</em>: ricava \(W\) dalla (4).</p><p><strong>Soluzione.</strong> \(W = 1240/200 - 1{,}5 = 6{,}2 - 1{,}5 = 4{,}7\) eV: è compatibile con il rame.</p>` },
+      { t:"La riga azzurra dell'idrogeno", h:R`<p>Calcola la lunghezza d'onda emessa nel salto da \(n = 4\) a \(n = 2\). <em>Traccia</em>: \(E_4 = -13{,}6/16\).</p><p><strong>Soluzione.</strong> \(E = -0{,}85 + 3{,}40 = 2{,}55\) eV; \(\lambda = 1240/2{,}55 \approx 486\) nm.</p>` }
+    ], 3) + R`
+    <h3>Livello completo</h3>
+    ` + acc([
+      { t:"Misurare la costante di Planck", h:R`<p>Su uno stesso metallo, con \(f_1 = 6{,}0\cdot10^{14}\) Hz si misura \(K_{max} = 0{,}20\) eV; con \(f_2 = 9{,}0\cdot10^{14}\) Hz si misura 1,44 eV. Ricava \(h\) e \(W\).</p><p><strong>Soluzione.</strong> \(h\) è la pendenza: \(\dfrac{1{,}44 - 0{,}20}{3{,}0\cdot10^{14}} \approx 4{,}13\cdot10^{-15}\ \text{eV}\cdot\text{s}\), cioè circa \(6{,}6\cdot10^{-34}\ \text{J}\cdot\text{s}\). Poi \(W = hf_1 - K = 2{,}48 - 0{,}20 = 2{,}28\) eV. È ciò che fece Millikan.</p>` },
+      { t:"Un fotone che ionizza", h:R`<p>Un fotone da 80 nm colpisce un atomo di idrogeno nello stato fondamentale. Che cosa succede all'elettrone?</p><p><strong>Soluzione.</strong> Il fotone porta \(1240/80 = 15{,}5\) eV, più dei 13,6 necessari. L'elettrone si libera con \(15{,}5 - 13{,}6 = 1{,}9\) eV di energia cinetica.</p>` },
+      { t:"Elettroni e fotoni a confronto", h:R`<p>Un fotone e un elettrone hanno entrambi lunghezza d'onda 1,0 nm. Hanno la stessa quantità di moto? E la stessa energia?</p><p><strong>Soluzione.</strong> Stessa quantità di moto, perché \(p = h/\lambda\) vale per tutti e due: \(6{,}63\cdot10^{-25}\ \text{kg}\cdot\text{m/s}\). L'energia no. Il fotone ha 1240 eV; l'elettrone ha \(K = \dfrac{p^2}{2m} \approx 2{,}4\cdot10^{-19}\) J, circa 1,5 eV.</p>` }
+    ], 6) + R`
+    <h3>Domande da colloquio</h3>
+    <p>Rispondi a voce, in due minuti ciascuna. Poi confronta la traccia.</p>
+    ` + acc([
+      { t:"Perché si parla di crisi della fisica classica?", h:R`<p><em>Traccia</em>: tre fatti che la teoria non spiegava (corpo nero, effetto fotoelettrico, stabilità e righe degli atomi). La fisica classica non viene buttata: resta valida come caso limite, quando \(h\) è trascurabile rispetto alle grandezze in gioco.</p>` },
+      { t:"L'effetto fotoelettrico contraddice le equazioni di Maxwell?", h:R`<p><em>Traccia</em>: le equazioni di Maxwell descrivono benissimo la propagazione della luce. Non descrivono lo scambio di energia con il singolo elettrone. Qui entra il fotone, e con lui il dualismo onda-corpuscolo.</p>` },
+      { t:"Che cosa cambia nell'idea di causa?", h:R`<p><em>Traccia</em>: per Laplace, chi conoscesse posizioni e velocità di tutti i corpi potrebbe calcolare il futuro. L'indeterminazione nega la premessa: quelle grandezze non sono definite insieme. Si prevedono con certezza le probabilità, non i singoli eventi. Collegamento con Filosofia: determinismo, causalità in Hume e Kant.</p>` },
+      { t:"Che cosa succede, negli stessi anni, fuori dai laboratori?", h:R`<p><em>Traccia</em>: <em>L'interpretazione dei sogni</em> di Freud porta la data del 1900, come il quanto di Planck. <em>La coscienza di Zeno</em> è del 1923, come l'effetto Compton. <em>Uno, nessuno e centomila</em> esce in volume nel 1926, un anno prima di Heisenberg. Attenzione a non esagerare: sono parallelismi, non rapporti di causa ed effetto. Il punto comune è la perdita di un punto di vista unico e assoluto.</p>` },
+      { t:"A che cosa serve la meccanica quantistica?", h:R`<p><em>Traccia</em>: transistor, LED, laser, pannelli solari, risonanza magnetica, microscopio elettronico. Scegline uno e collegalo a una formula della lezione, per esempio il LED con \(E = 1240/\lambda\).</p>` }
+    ], 9) + R`
+    <div class="cb tip"><div class="cb-label">E adesso?</div>
+      <p>Questa lezione si ferma al 1927. Per andare avanti, con il <strong>laser</strong>, l'<strong>effetto tunnel</strong> che fa brillare il Sole, l'<strong>entanglement</strong> e i Nobel più recenti, c'è la presentazione della conferenza <a href="` + TALK + R`" target="_blank" rel="noopener">Meccanica Quantistica, una guida gentile</a>.</p></div>`
+}
+
+];
+
+let currentIdx = 0;
+
+function render() {
+  cancelAnimationFrame(raf);
+  const s = S[currentIdx];
+  const html = '<div class="hero">' +
+    '<div class="part-label">' + s.part + '</div>' +
+    '<div class="hero-tag">' + s.tag + '</div>' +
+    '<h1>' + s.title + '</h1></div>' +
+    '<div class="section-body">' + s.body + '</div>' +
+    '<div class="bottom-nav">' +
+    '<button class="bb" onclick="prev()" ' + (currentIdx === 0 ? 'disabled' : '') + '>← Indietro</button>' +
+    '<div class="page-info">' + (currentIdx + 1) + ' / ' + S.length + '</div>' +
+    '<button class="bb" onclick="next()" ' + (currentIdx === S.length - 1 ? 'disabled' : '') + '>Avanti →</button>' +
+    '</div>';
+
+  document.getElementById('app').innerHTML = html;
+  if (s.init) s.init();
+
+  let pills = '';
+  let lastPart = null;
+  S.forEach((sec, i) => {
+    if (sec.part !== lastPart) {
+      const m = sec.part.match(/Parte\s+(\S+)/);
+      pills += '<span class="nav-group">' + (m ? m[1] : '') + '</span>';
+      lastPart = sec.part;
+    }
+    pills += '<button class="nav-pill ' + (i === currentIdx ? 'active' : '') + '" onclick="go(' + i + ')">' + sec.nav + '</button>';
+  });
+  const nav = document.getElementById('topNav');
+  nav.innerHTML = pills;
+  const act = nav.querySelector('.active');
+  nav.scrollLeft += act.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - act.offsetWidth) / 2;
+
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+function prev() { if (currentIdx > 0) { currentIdx--; render(); window.scrollTo(0, 0); } }
+function next() { if (currentIdx < S.length - 1) { currentIdx++; render(); window.scrollTo(0, 0); } }
+function go(i) { currentIdx = i; render(); window.scrollTo(0, 0); }
+
+function renderAll() {
+  document.body.classList.add('print-all');
+  document.querySelector('.topbar').style.display = 'none';
+  const html = S.map(s =>
+    '<div class="section active">' +
+      '<div class="hero">' +
+        '<div class="part-label">' + s.part + '</div>' +
+        '<div class="hero-tag">' + s.tag + '</div>' +
+        '<h1>' + s.title + '</h1></div>' +
+      '<div class="section-body">' + s.body + '</div>' +
+    '</div>'
+  ).join('');
+  document.getElementById('app').innerHTML = html;
+  document.querySelectorAll('.acc-item').forEach(el => el.classList.add('open'));
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+if (new URLSearchParams(location.search).get('print') === '1') {
+  renderAll();
+} else {
+  render();
+}
+</script>
+<script data-goatcounter="https://mathofthings.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
