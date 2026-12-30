@@ -625,7 +625,72 @@ slides:
   </aside>
 </section>
 
+<section class="mot-divider" data-background-color="#0b1216" data-background-video="hera-arrivo.mp4" data-background-video-loop data-background-video-muted data-background-opacity="0.7" data-transition="fade" style="color: white;">
+  <p class="mot-kicker">fine 2026</p>
+  <h2 style="color: white;">Arriva <em>Hera</em></h2>
+  <p style="font-size: 0.6em;">La sonda europea torna sul luogo dell'urto, per vedere com'è andata.</p>
+  <p style="font-size: 0.4em; text-align: center; margin-top: 8rem;">Animazione (ricostruzione): ESA</p>
+  <aside class="notes">
+    <ul>
+      <li>Non è un filmato ripreso nello spazio: è un'animazione.</li>
+      <li>DART ha dato la spinta (2022), Hera misura che cosa ha fatto davvero.</li>
+    </ul>
+  </aside>
+</section>
 
+<section class="mot-divider" data-background-color="#000000" style="color: white;">
+  <p class="mot-kicker">l'investigatore</p>
+  <h2 style="color: white;">La sonda, <em>da vicino</em></h2>
+  <video src="hera-sonda.mp4" data-autoplay loop muted playsinline style="width: 80%; margin: 0 auto; display: block;"></video>
+  <p style="font-size: 0.4em; text-align: center;">Animazione: ESA</p>
+  <aside class="notes">
+    <ul>
+      <li>Corpo di circa due metri di lato, due pannelli solari di cinque metri.</li>
+      <li>A bordo: camere, imager termico, altimetro laser e due CubeSat (Juventas e Milani) da rilasciare a gennaio 2027.</li>
+    </ul>
+  </aside>
+</section>
+
+<section>
+  <div id="particles-ef-hera" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+  <p class="mot-kicker">fine 2026: la sonda europea Hera</p>
+  <h2>Siamo tornati a <em>guardare</em></h2>
+  <div style="display: flex; gap: 1.2rem; align-items: flex-start; justify-content: center;">
+    <figure style="flex: 0 0 34%; margin: 0;">
+      <img src="hera-didymos.jpg" alt="Foto di Didymos e della sua piccola luna Dimorphos scattata dalla sonda Hera" style="width: 100%; margin: 0; border-radius: 6px;">
+      <figcaption style="font-size: 0.5em; text-align: center;">Didymos (730 m) e Dimorphos (151 m). Immagine: ESA/Hera</figcaption>
+    </figure>
+    <figure class="fragment" style="flex: 0 0 60%; margin: 0;">
+      <video src="hera-massi.mp4" data-autoplay loop muted playsinline style="width: 100%; margin: 0; border-radius: 6px;"></video>
+      <figcaption style="font-size: 0.5em; text-align: center;">I massi in orbita attorno ai due asteroidi. ESA/AFC/Harrison Agrusa</figcaption>
+    </figure>
+  </div>
+  <p class="fragment mot-joke" style="font-size: 0.6em; margin: 0.6rem 0 0;">Poincaré si era arreso con tre corpi. Hera ne ha trovati centinaia.</p>
+  <aside class="notes">
+    <ul>
+      <li>Foto: Sole alle spalle della sonda, poche ombre. Il cratere di DART è largo quanto Dimorphos, che ne è uscito appiattito su un lato.</li>
+      <li>Massi: centinaia, da un pallone a una lavatrice, a pochi centimetri al secondo. Non è ancora certo che vengano dall'impatto. I colori sono le traiettorie ricostruite, i massi non sono in scala.</li>
+      <li>Sylvain Lodiot (ESA): urtarne uno sarebbe come ricevere uno spintone. Ian Carnelli: da un problema a cinque corpi a uno con centinaia.</li>
+      <li>Fonte: esa.int, pagine della missione Hera, dicembre 2026.</li>
+    </ul>
+  </aside>
+</section>
+
+<section>
+  <div id="particles-ef-hera-viaggio" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+  <p class="mot-kicker">la storia continua</p>
+  <h2>Prossima tappa: <em>Benguella</em></h2>
+  <img src="hera-viaggio.jpg" alt="Schema del viaggio di Hera: da Didymos al sorvolo di Benguella e ritorno" style="width: 100%; margin: 0; border-radius: 6px;">
+  <p style="font-size: 0.4em; text-align: center; margin: 0.2rem 0;">Illustrazione generata con IA su dati ESA. La forma di Benguella è inventata.</p>
+  <p class="fragment" style="font-size: 0.6em; margin: 0.3rem 0;">C'è ancora carburante: l'8 maggio 2028 sorvolo di un asteroide di 12 km di cui non si sa quasi nulla, poi ritorno a Didymos.</p>
+  <aside class="notes">
+    <ul>
+      <li>Tappe: operazioni estese a Didymos (giugno - metà settembre 2027), sorvolo di un solo giorno, ritorno (gennaio - marzo 2029).</li>
+      <li>Si torna per vedere se asteroidi e massi sono cambiati.</li>
+      <li>Pronuncia: ben-GHÈ-la.</li>
+    </ul>
+  </aside>
+</section>
 
 <section>
   <div id="particles-ef-content31" class="bg-particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
@@ -1869,7 +1934,7 @@ slides:
     'particles-ef-content8', 'particles-ef-content9', 'particles-ef-content10', 'particles-ef-content11',
     'particles-ef-content12', 'particles-ef-content13', 'particles-ef-content14',
     'particles-ef-content28', 'particles-ef-content29', 'particles-ef-content30', 'particles-ef-content31',
-    'particles-ef-mappa', 'particles-ef-pqc1', 'particles-ef-pqc2', 'particles-ef-asteroide'
+    'particles-ef-mappa', 'particles-ef-pqc1', 'particles-ef-pqc2', 'particles-ef-asteroide', 'particles-ef-hera', 'particles-ef-hera-viaggio'
   ];
 
   function loadAll(ids, config) {
