@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il moto rettilineo — Primo anno</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']],
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --surface-alt: #f5f0e8;
+  --border: #e4ddd4; --border-light: #ece7de;
+  --text: #2c2520; --text-mid: #5a524a; --text-dim: #6e6760;
+  --accent: #3a6b8c; --accent-light: #e8f0f5;
+  --blue: #3a6b8c; --green: #4a7c59; --gold: #b8860b;
+  --danger: #b33a3a; --purple: #7a5197; --radius: 8px;
+}
+[data-theme="dark"] {
+  --bg: #1a1613;
+  --surface: #241f1a;
+  --surface-alt: #2c2620;
+  --border: #4a4238;
+  --border-light: #3a332c;
+  --text: #f0e9e0;
+  --text-mid: #cbc0b4;
+  --text-dim: #9c9186;
+  --accent: #7fb3d5;
+  --accent-light: #1a2e3a;
+  --blue: #7fb3d5;
+  --green: #8fc9a0;
+  --gold: #e0b34d;
+  --danger: #e57373;
+  --purple: #b57bd6;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Georgia',serif; background:var(--bg); color:var(--text);
+  line-height:1.75; font-size:17px; opacity:0; transition:opacity .3s;
+}
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:var(--bg); border-bottom:1px solid var(--border-light);
+  height:52px; display:flex; align-items:center; padding:0 clamp(16px,4vw,40px); gap:16px;
+}
+.topbar-brand { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; }
+.topbar-nav { display:flex; gap:2px; overflow-x:auto; flex:1; align-items:center; }
+.nav-pill {
+  background:none; border:none; font-family:'JetBrains Mono',monospace;
+  font-size:.78rem; color:var(--text-dim); padding:6px 11px;
+  cursor:pointer; white-space:nowrap; transition:all .2s; border-bottom:2px solid transparent;
+}
+.nav-pill:hover { color:var(--text); }
+.nav-pill.active { color:var(--accent); font-weight:600; border-bottom:2px solid var(--accent); }
+.nav-group {
+  font-family:'Fira Code',monospace; font-size:.62rem; color:var(--text-dim);
+  padding:0 8px; letter-spacing:1px; border-left:1px solid var(--border); margin-left:4px;
+  white-space:nowrap;
+}
+.nav-group:first-child { border-left:none; margin-left:0; }
+.topbar-home {
+  font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+  color:var(--text-dim); text-decoration:none; white-space:nowrap;
+}
+.topbar-home:hover { color:var(--accent); }
+.container { max-width:780px; margin:0 auto; padding:84px clamp(20px,5vw,48px) 60px; }
+.section { display:none; animation:appear .4s ease; }
+.section.active { display:block; }
+@keyframes appear { from { opacity:0; transform:translateY(14px); } to { opacity:1; } }
+.hero { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--border-light); }
+.part-label { font-family:'Fira Code',monospace; font-size:.68rem; text-transform:uppercase; color:var(--purple); letter-spacing:1.5px; margin-bottom:6px; font-weight:600; }
+.hero-tag { font-family:'Fira Code',monospace; font-size:.73rem; text-transform:uppercase; color:var(--accent); letter-spacing:1px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:2.1rem; font-weight:800; margin:8px 0; }
+.hero h1 em { font-style:italic; color:var(--accent); }
+.hero-sub { font-size:1rem; color:var(--text-mid); line-height:1.7; }
+.cb { background:var(--surface-alt); padding:16px 0 16px 18px; margin:18px 0; border-left:3px solid var(--accent); }
+.cb-label { font-family:'Fira Code',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px; font-weight:600; color:var(--accent); }
+.cb.tip { border-left-color:var(--blue); } .cb.tip .cb-label { color:var(--blue); }
+.cb.warn { border-left-color:var(--gold); } .cb.warn .cb-label { color:var(--gold); }
+.cb.danger { border-left-color:var(--danger); } .cb.danger .cb-label { color:var(--danger); }
+.cb.success { border-left-color:var(--green); } .cb.success .cb-label { color:var(--green); }
+.cb.purple { border-left-color:var(--purple); } .cb.purple .cb-label { color:var(--purple); }
+.math-block { background:rgba(0,0,0,.02); padding:12px 16px; margin:10px 0; overflow-x:auto; }
+.math-block.hero-formula { background:var(--surface-alt); text-align:center; }
+.math-block.result { border-left:2px solid var(--green); background:rgba(74,124,89,.04); }
+.math-block.warning { border-left:2px solid var(--danger); background:rgba(179,58,58,.04); }
+p { margin:6px 0; }
+ul, ol { margin:8px 0 8px 20px; }
+li { margin:2px 0; }
+strong { font-weight:600; }
+h3 { margin:18px 0 8px; font-family:'Playfair Display',serif; font-size:1.15rem; }
+.dim { color:var(--text-dim); }
+.accordion { margin:16px 0; }
+.acc-item { border-bottom:1px solid rgba(0,0,0,.08); }
+.acc-item:last-child { border-bottom:none; }
+.acc-header { display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer; user-select:none; }
+.acc-num { width:24px; height:24px; background:var(--accent); color:var(--on-accent,#fff); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.75rem; flex-shrink:0; font-family:'JetBrains Mono',monospace; }
+.acc-title { font-weight:600; font-size:.95rem; flex:1; color:var(--text); }
+.acc-arrow { width:16px; height:16px; color:var(--text-dim); transition:transform .3s; flex-shrink:0; }
+.acc-item.open .acc-arrow { transform:rotate(180deg); }
+.acc-body { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.acc-item.open .acc-body { max-height:8000px; }
+.acc-inner { padding:4px 0 16px 36px; }
+.ct { width:100%; border-collapse:collapse; margin:14px 0; font-size:.87rem; }
+.ct th { text-align:left; padding:10px 12px; font-weight:600; color:var(--accent); border-bottom:1px solid var(--border-light); font-size:.72rem; letter-spacing:.5px; text-transform:uppercase; font-family:'Fira Code',monospace; }
+.ct td { padding:9px 12px; border-bottom:1px solid var(--border-light); vertical-align:top; }
+.ct tr:last-child td { border-bottom:none; }
+.bottom-nav { display:flex; justify-content:space-between; margin-top:52px; padding-top:26px; border-top:1px solid var(--border-light); }
+.bb { font-family:'JetBrains Mono',monospace; font-size:.85rem; background:none; border:none; color:var(--text); cursor:pointer; }
+.bb:hover { color:var(--accent); text-decoration:underline; }
+.bb:disabled { opacity:.35; cursor:not-allowed; }
+.page-info { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--text-dim); }
+mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hero-img-wrap { margin:0 0 28px; border-radius:var(--radius); overflow:hidden; }
+.hero-img-wrap img { width:100%; display:block; }
+.newton-img-full { width:100%; display:block; border-radius:var(--radius); margin:0 18px 16px 0; }
+.newton-cols { column-count:2; column-gap:28px; font-size:.9rem; line-height:1.65; margin-right:18px; }
+.newton-cols p { margin:0 0 8px; text-align:justify; hyphens:auto; }
+.newton-cols p:first-of-type::first-letter { float:left; font-family:'Playfair Display',serif; font-weight:700; font-size:3.5em; line-height:.86; padding:4px 8px 0 0; margin-top:2px; color:var(--accent); }
+.newton-q { font-style:italic; font-size:.95rem; margin:2px 18px 12px 0; }
+.newton-caption { font-size:.78rem; margin:10px 18px 0 0; }
+img.fig { max-width:100%; height:auto; display:block; margin:14px auto; border-radius:6px; }
+svg.fig { width:100%; height:auto; display:block; margin:14px 0; }
+.fig text { font-family:'JetBrains Mono',monospace; font-size:12px; fill:var(--text-mid); }
+.fig text.big { font-size:14px; fill:var(--text); font-style:italic; font-family:'Georgia',serif; }
+.fig-cap { font-size:.8rem; color:var(--text-dim); margin:-6px 0 14px; }
+@media(max-width:640px) { body { font-size:16px; } .hero h1 { font-size:1.6rem; } .acc-inner { padding:4px 0 16px 14px; } .ct { font-size:.8rem; } .newton-cols { column-count:1; } }
+@media print {
+  body { font-size:15px; }
+  .topbar, .bottom-nav { display:none !important; }
+  .container { padding:20px 24px; max-width:100%; }
+  .section { display:block !important; page-break-after: always; }
+  .section:last-child { page-break-after: auto; }
+  .acc-body { max-height:none !important; }
+  .acc-arrow { display:none; }
+  .sim { display:none; } .sim-print { display:block; }
+  body { font-size:14px; line-height:1.6; }
+  .cb, .acc-item, svg.fig, table.ct { break-inside:avoid; } h3 { break-after:avoid; }
+  .print-all .section { page-break-after:auto; } .section + .section { break-before:page; }
+  .container { padding-bottom:0; }
+}
+.section-body a { color:var(--accent); }
+.g-grid { stroke:var(--border-light); stroke-width:1; }
+.g-axis { stroke:var(--text-mid); stroke-width:1.4; fill:none; }
+.sim { border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:18px; margin:22px 0; }
+.sim svg.fig { margin:6px 0; }
+.sim-print { display:none; font-style:italic; color:var(--text-dim); }
+.print-all .sim { display:none; } .print-all .sim-print { display:block; }
+.sim label { display:block; font-size:.88rem; }
+.sim input[type=range] { width:100%; accent-color:var(--accent); display:block; height:28px; cursor:pointer; }
+.sim output { font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--accent); }
+.sim .cart { -webkit-appearance:none; appearance:none; background:linear-gradient(var(--text-mid),var(--text-mid)) center/100% 2px no-repeat; height:44px; touch-action:none; }
+.sim .cart::-webkit-slider-thumb { -webkit-appearance:none; width:48px; height:28px; border-radius:6px; background:var(--accent); border:0; cursor:grab; }
+.sim .cart::-moz-range-thumb { width:48px; height:28px; border-radius:6px; background:var(--accent); border:0; cursor:grab; }
+.sim-ends { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--text-dim); }
+.sim-ctl { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 20px; margin:8px 0; }
+.sim-two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.sim-two .fig text { font-size:17px; }
+.sim-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:10px 0 4px; }
+.sim-btn { font-family:'JetBrains Mono',monospace; font-size:.82rem; padding:9px 16px; border:1px solid var(--accent); border-radius:6px; background:none; color:var(--accent); cursor:pointer; }
+.sim-btn[data-play] { background:var(--accent); color:var(--on-accent,#fff); min-width:84px; }
+.sim-msg { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--text-mid); white-space:pre-wrap; }
+@media(max-width:640px) { .fig text, .sim-two .fig text { font-size:15px; } .sim { padding:14px 12px; } .sim-ctl, .sim-two { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="/css/mot-theme.css">
+<script src="/js/mot-theme.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Primo anno · Moto rettilineo</div>
+  <div class="topbar-nav" id="topNav"></div>
+  <a href="/lezioni/moto-rettilineo/moto-rettilineo.pdf" class="topbar-home" target="_blank">PDF ↓</a>
+  <a href="/" class="topbar-home">← home</a>
+</div>
+<div class="container" id="app"></div>
+
+<script>
+function acc(items, off) {
+  off = off || 0;
+  return '<div class="accordion">' + items.map((it, i) =>
+    '<div class="acc-item">' +
+      '<div class="acc-header" onclick="toggleAcc(this)">' +
+        '<div class="acc-num">' + (i + 1 + off) + '</div>' +
+        '<div class="acc-title">' + it.t + '</div>' +
+        '<svg class="acc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '</div>' +
+      '<div class="acc-body"><div class="acc-inner">' + it.h + '</div></div>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function toggleAcc(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+  if (item.classList.contains('open') && typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([item]);
+  }
+}
+
+const R = String.raw;
+
+/* ---------- figure ---------- */
+
+/* Grafico cartesiano: le coordinate sono quelle dei dati, la scala la calcola la funzione. */
+function G(o) {
+  const W = 520, H = o.h || 270, l = 50, r = 24, t = 30, b = 40;
+  const y0 = o.y0 || 0;
+  const X = v => +(l + v / o.xm * (W - l - r)).toFixed(1);
+  const Y = v => +(H - b - (v - y0) / (o.ym - y0) * (H - t - b)).toFixed(1);
+  let s = '<svg class="fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + o.alt + '">';
+  o.xt.forEach(v => { s += '<line class="g-grid" x1="' + X(v) + '" y1="' + Y(o.ym) + '" x2="' + X(v) + '" y2="' + Y(y0) + '"/><text x="' + X(v) + '" y="' + (Y(y0) + 17) + '" text-anchor="middle">' + v + '</text>'; });
+  o.yt.forEach(v => { s += '<line class="g-grid" x1="' + l + '" y1="' + Y(v) + '" x2="' + (W - r) + '" y2="' + Y(v) + '"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + String(v).replace('-', '−') + '</text>'; });
+  (o.areas || []).forEach(a => { s += '<polygon points="' + a.p.map(q => X(q[0]) + ',' + Y(q[1])).join(' ') + '" style="fill:var(--' + a.c + ');opacity:.2"/>'; });
+  s += '<path class="g-axis" d="M' + l + ' ' + (t - 8) + 'V' + (H - b) + 'H' + (W - r + 8) + '"/>';
+  s += '<text x="' + l + '" y="14" text-anchor="middle">' + o.yl + '</text><text x="' + (W - r + 8) + '" y="' + (H - 6) + '" text-anchor="end">' + o.xl + '</text>';
+  (o.lines || []).forEach(a => { s += '<polyline points="' + a.p.map(q => X(q[0]) + ',' + Y(q[1])).join(' ') + '" fill="none" style="stroke:var(--' + a.c + ')" stroke-width="' + (a.w || 2.6) + '" stroke-linejoin="round"' + (a.d ? ' stroke-dasharray="5 4"' : '') + '/>'; });
+  (o.dots || []).forEach(a => { s += '<circle cx="' + X(a.x) + '" cy="' + Y(a.y) + '" r="5" style="fill:var(--' + a.c + ')"/>'; });
+  (o.txt || []).forEach(a => { s += '<text x="' + X(a.x) + '" y="' + Y(a.y) + '" text-anchor="' + (a.a || 'start') + '" style="fill:var(--' + a.c + ');font-weight:600">' + a.s + '</text>'; });
+  return s + '</svg>';
+}
+
+const FIG_ASSE = (() => {
+  const X = v => 40 + v * 44;
+  let s = '<svg class="fig" viewBox="0 0 520 170" role="img" aria-label="Asse orientato: da 2 metri a 9 metri, poi indietro fino a 5 metri">';
+  s += '<path class="g-axis" d="M20 110H500M492 105L500 110L492 115"/>';
+  for (let i = 0; i <= 10; i++) s += '<path class="g-axis" d="M' + X(i) + ' 105V115"/><text x="' + X(i) + '" y="131" text-anchor="middle">' + i + '</text>';
+  s += '<text x="' + X(0) + '" y="153" text-anchor="middle">origine</text><text x="500" y="153" text-anchor="end">x (m)</text>';
+  s += '<path d="M' + X(2) + ' 48H' + X(9) + 'V74H' + (X(5) + 3) + '" fill="none" style="stroke:var(--blue)" stroke-width="2.4"/><path d="M' + (X(5) + 10) + ' 69L' + X(5) + ' 74L' + (X(5) + 10) + ' 79z" style="fill:var(--blue)"/>';
+  s += '<text x="' + X(5.5) + '" y="38" text-anchor="middle" style="fill:var(--blue);font-weight:600">distanza: 7 + 4 = 11 m</text>';
+  s += '<path d="M' + X(2) + ' 96H' + (X(5) - 8) + '" style="stroke:var(--danger)" stroke-width="3.4"/><path d="M' + (X(5) - 11) + ' 90L' + X(5) + ' 96L' + (X(5) - 11) + ' 102z" style="fill:var(--danger)"/>';
+  s += '<text x="' + X(1.9) + '" y="86" text-anchor="start" style="fill:var(--danger);font-weight:600">Δx = +3 m</text>';
+  return s + '</svg>';
+})();
+
+const FIG_MARTA = G({ alt: 'Posizione di Marta nel tempo: sale a 320 metri in 4 minuti, resta ferma 2 minuti, torna a 0 in 2 minuti',
+  xm: 9, ym: 400, xt: [0,2,4,6,8], yt: [0,80,160,240,320,400], xl: 't (min)', yl: 'x (m)',
+  lines: [{ p: [[0,0],[4,320],[6,320],[8,0]], c: 'blue' }],
+  dots: [{x:4,y:320,c:'blue'},{x:6,y:320,c:'blue'},{x:8,y:0,c:'blue'}],
+  txt: [{x:1.7,y:185,s:'va',c:'blue',a:'end'},{x:5,y:340,s:'aspetta',c:'blue',a:'middle'},{x:7.25,y:185,s:'torna',c:'blue'}] });
+
+const FIG_TRE = G({ alt: 'Tre leggi orarie: A sale ripida, B sale poco, C scende',
+  xm: 10, ym: 40, xt: [0,2,4,6,8,10], yt: [0,10,20,30,40], xl: 't (s)', yl: 'x (m)',
+  lines: [{ p: [[0,0],[10,40]], c: 'blue' },{ p: [[0,10],[10,20]], c: 'green' },{ p: [[0,30],[10,0]], c: 'danger' }],
+  txt: [{x:7.9,y:34.5,s:'A',c:'blue',a:'end'},{x:9,y:20.7,s:'B',c:'green',a:'middle'},{x:8.6,y:6.5,s:'C',c:'danger'}] });
+
+const FIG_RETT = G({ alt: 'Grafico velocità-tempo di un moto uniforme: retta orizzontale a 5 metri al secondo, area evidenziata tra 2 e 8 secondi', h: 230,
+  xm: 10, ym: 8, xt: [0,2,4,6,8,10], yt: [0,5], xl: 't (s)', yl: 'v (m/s)',
+  areas: [{ p: [[2,0],[2,5],[8,5],[8,0]], c: 'blue' }], lines: [{ p: [[0,5],[10,5]], c: 'blue' }],
+  txt: [{x:5,y:2.2,s:'area = 5 · 6 = 30 m',c:'blue',a:'middle'}] });
+
+const FIG_TRENI = G({ alt: 'Due treni: il primo parte da 0 a 80 km/h, il secondo da 60 km verso il primo a 40 km/h; si incontrano dopo mezz\'ora a 40 km',
+  xm: 1, ym: 80, xt: [0,0.25,0.5,0.75,1], yt: [0,20,40,60,80], xl: 't (h)', yl: 'x (km)',
+  lines: [{ p: [[0,0],[1,80]], c: 'blue' },{ p: [[0,60],[1,20]], c: 'danger' },{ p: [[0.5,0],[0.5,40],[0,40]], c: 'text-dim', w: 1.4, d: 1 }],
+  dots: [{x:0.5,y:40,c:'text'}],
+  txt: [{x:0.83,y:71,s:'treno A',c:'blue',a:'end'},{x:0.9,y:29,s:'treno B',c:'danger',a:'middle'},{x:0.55,y:38.5,s:'incontro',c:'text'}] }).replace(/>0\.(25|5|75)</g, '>0,$1<');
+
+const FIG_AREA = G({ alt: 'Grafico velocità-tempo di un moto accelerato: la velocità sale da 4 a 16 metri al secondo in 8 secondi; l\'area è un rettangolo più un triangolo',
+  xm: 9, ym: 18, xt: [0,2,4,6,8], yt: [0,4,8,12,16], xl: 't (s)', yl: 'v (m/s)',
+  areas: [{ p: [[0,0],[0,4],[8,4],[8,0]], c: 'blue' },{ p: [[0,4],[8,16],[8,4]], c: 'gold' }],
+  lines: [{ p: [[0,4],[8,16]], c: 'blue' },{ p: [[0,4],[8,4]], c: 'text-dim', w: 1.4, d: 1 }],
+  txt: [{x:4,y:1.4,s:'rettangolo: 4 · 8 = 32 m',c:'blue',a:'middle'},{x:7.8,y:6.2,s:'triangolo: 8 · 12 / 2 = 48 m',c:'gold',a:'end'}] });
+
+const FIG_FRENATA = (() => {
+  const k = 2.9, x0 = 84;
+  let s = '<svg class="fig" viewBox="0 0 520 190" role="img" aria-label="Spazio di reazione e di frenata a 30, 50, 100 e 130 km/h">';
+  [30,50,100,130].forEach((kmh, i) => {
+    const v = kmh / 3.6, r = v, f = v * v / 14, y = 14 + i * 38;
+    s += '<text x="' + (x0 - 8) + '" y="' + (y + 17) + '" text-anchor="end">' + kmh + ' km/h</text>';
+    s += '<rect x="' + x0 + '" y="' + y + '" width="' + (r * k).toFixed(1) + '" height="24" style="fill:var(--gold)"/>';
+    s += '<rect x="' + (x0 + r * k).toFixed(1) + '" y="' + y + '" width="' + (f * k).toFixed(1) + '" height="24" style="fill:var(--danger)"/>';
+    s += '<text x="' + (x0 + (r + f) * k + 7).toFixed(1) + '" y="' + (y + 17) + '">' + Math.round(r + f) + ' m</text>';
+  });
+  s += '<rect x="' + x0 + '" y="172" width="12" height="12" style="fill:var(--gold)"/><text x="' + (x0 + 18) + '" y="182">reazione (1 s)</text>';
+  s += '<rect x="' + (x0 + 170) + '" y="172" width="12" height="12" style="fill:var(--danger)"/><text x="' + (x0 + 188) + '" y="182">frenata (7 m/s²)</text>';
+  return s + '</svg>';
+})();
+
+const FIG_CADUTA = (() => {
+  const Y = y => 24 + y * 3.2;
+  let s = '<svg class="fig" viewBox="0 0 520 300" role="img" aria-label="Posizioni di un sasso in caduta libera a ogni secondo: 0, 4,9, 19,6, 44,1 e 78,4 metri">';
+  s += '<path class="g-axis" d="M170 14V285M165 277L170 285L175 277"/><text x="170" y="298" text-anchor="middle">y (m)</text>';
+  [0,1,2,3,4].forEach(t => {
+    const y = 4.9 * t * t, n = y.toFixed(1).replace('.', ',');
+    s += '<path class="g-axis" d="M165 ' + Y(y) + 'H175"/><text x="156" y="' + (Y(y) + 4) + '" text-anchor="end">' + (t ? n : '0') + '</text>';
+    s += '<circle cx="215" cy="' + Y(y) + '" r="7" style="fill:var(--blue)"/><text x="234" y="' + (Y(y) + 4) + '">t = ' + t + ' s</text>';
+    if (t) { const p = 4.9 * (t-1) * (t-1); s += '<text x="345" y="' + (Y((y + p) / 2) + 4) + '" style="fill:var(--danger);font-weight:600">+' + (y - p).toFixed(1).replace('.', ',') + ' m' + (t > 1 ? '  (' + (2*t-1) + ' volte)' : '') + '</text><path d="M326 ' + (Y(p) + 4) + 'H332V' + (Y(y) - 4) + 'H326" fill="none" style="stroke:var(--danger)" stroke-width="1.4"/>'; }
+  });
+  return s + '</svg>';
+})();
+
+/* ---------- simulazioni ---------- */
+
+const SOLO_ONLINE = '<p class="sim-print">Simulazione interattiva: è disponibile nella versione online della lezione.</p>';
+
+const SIM_INSEGUI = SOLO_ONLINE + R`<div class="sim" id="simA">
+  <div class="cb-label">Simulazione: insegui il grafico</div>
+  <p>Il carrello è a 10 m. Trascinalo lungo il binario: appena lo tocchi parte il cronometro e il suo grafico si disegna da solo. Prova a ricalcare la linea tratteggiata, per 10 secondi. Da tastiera: frecce destra e sinistra.</p>
+  <div class="sim-graph"></div>
+  <label class="sim-track"><span>Posizione del carrello: <output>10</output> m</span>
+    <input type="range" class="cart" min="0" max="60" step="0.5" value="10"></label>
+  <div class="sim-ends"><span>0 m</span><span>60 m</span></div>
+  <div class="sim-row"><button class="sim-btn" data-reset>Ricomincia</button><span class="sim-msg" role="status"></span></div>
+</div>`;
+
+const SIM_MOTO = SOLO_ONLINE + R`<div class="sim" id="simB">
+  <div class="cb-label">Simulazione: il carrello e i suoi due grafici</div>
+  <svg class="fig" viewBox="0 0 520 62" role="img" aria-label="Binario da 0 a 100 metri con il carrello">
+    <path class="g-axis" d="M30 44H490"/><g class="ticks"></g>
+    <g class="kart"><rect x="-15" y="20" width="30" height="15" rx="3" style="fill:var(--accent)"/><circle cx="-8" cy="38" r="5" style="fill:var(--text)"/><circle cx="8" cy="38" r="5" style="fill:var(--text)"/></g>
+  </svg>
+  <div class="sim-ctl">
+    <label>Partenza \(x_0\): <output></output><input type="range" data-k="x0" min="0" max="100" step="5" value="20"></label>
+    <label>Velocità iniziale \(v_0\): <output></output><input type="range" data-k="v0" min="-15" max="15" step="1" value="12"></label>
+    <label>Accelerazione \(a\): <output></output><input type="range" data-k="a" min="-3" max="3" step="0.5" value="-2"></label>
+  </div>
+  <div class="sim-row"><button class="sim-btn" data-play>Avvia</button><button class="sim-btn" data-reset>Azzera</button><span class="sim-msg" role="status"></span></div>
+  <div class="sim-two"><div class="sim-graph" data-g="x"></div><div class="sim-graph" data-g="v"></div></div>
+</div>`;
+
+let raf = 0;
+const it = (n, d) => n.toFixed(d).replace('.', ',').replace('-', '−');
+
+function initInsegui() {
+  const el = document.getElementById('simA'), inp = el.querySelector('.cart'), out = el.querySelector('output'),
+        msg = el.querySelector('.sim-msg'), box = el.querySelector('.sim-graph');
+  const T = [[0,10],[4,50],[6,50],[10,20]];
+  const target = t => { for (let i = 1; i < T.length; i++) if (t <= T[i][0]) { const [a, p] = T[i-1], [b, q] = T[i]; return p + (q - p) * (t - a) / (b - a); } return 20; };
+  let t0 = null, pts = [], done = false;
+  const draw = () => { box.innerHTML = G({ alt: 'Grafico spazio-tempo del carrello', xm: 10, ym: 60, xt: [0,2,4,6,8,10], yt: [0,10,20,30,40,50,60], xl: 't (s)', yl: 'x (m)',
+    lines: [{ p: T, c: 'text-dim', w: 2, d: 1 }, { p: pts.length ? pts : [[0,10]], c: 'accent', w: 3 }], dots: [{ x: pts.length ? pts[pts.length-1][0] : 0, y: +inp.value, c: 'accent' }] }); };
+  const step = now => {
+    const t = Math.min((now - t0) / 1000, 10);
+    pts.push([t, +inp.value]); draw();
+    if (t < 10) { msg.textContent = it(t, 1) + ' s'; raf = requestAnimationFrame(step); return; }
+    done = true;
+    const e = pts.reduce((s, p) => s + Math.abs(p[1] - target(p[0])), 0) / pts.length;
+    msg.textContent = 'Scarto medio: ' + it(e, 1) + ' m. ' + (e < 2 ? 'Ottimo: grafico ricalcato.' : e < 5 ? 'Buono. Guarda dove la pendenza non torna.' : 'Riprova: parti deciso, fermati a 50 m, torna più piano.');
+  };
+  const start = () => { if (t0 === null && !done) { t0 = performance.now(); pts = [[0, +inp.value]]; raf = requestAnimationFrame(step); } };
+  const reset = () => { cancelAnimationFrame(raf); t0 = null; pts = []; done = false; inp.value = 10; out.textContent = '10'; msg.textContent = ''; draw(); };
+  inp.addEventListener('pointerdown', start);
+  inp.addEventListener('input', () => { out.textContent = it(+inp.value, 1).replace(',0', ''); start(); if (done) draw(); });
+  el.querySelector('[data-reset]').addEventListener('click', reset);
+  reset();
+}
+
+function initMoto() {
+  const el = document.getElementById('simB'), kart = el.querySelector('.kart'), msg = el.querySelector('.sim-msg'),
+        play = el.querySelector('[data-play]'), gx = el.querySelector('[data-g=x]'), gv = el.querySelector('[data-g=v]');
+  const P = {}, U = { x0: ' m', v0: ' m/s', a: ' m/s²' };
+  const X = x => 30 + x * 4.6;
+  let tk = ''; for (let i = 0; i <= 100; i += 20) tk += '<path class="g-axis" d="M' + X(i) + ' 44V49"/><text x="' + X(i) + '" y="61" text-anchor="middle">' + i + '</text>';
+  el.querySelector('.ticks').innerHTML = tk;
+  const xt = t => P.x0 + P.v0 * t + P.a * t * t / 2, vt = t => P.v0 + P.a * t;
+  let t = 0, run = false, last = 0, end = 10;
+  const draw = () => {
+    const px = [], pv = [], n = Math.max(1, Math.round(t * 10));
+    for (let i = 0; i <= n; i++) { const s = t * i / n; px.push([s, xt(s)]); pv.push([s, vt(s)]); }
+    kart.setAttribute('transform', 'translate(' + X(xt(t)) + ' 0)');
+    gx.innerHTML = G({ alt: 'Posizione nel tempo', xm: 10, ym: 100, xt: [0,2,4,6,8,10], yt: [0,20,40,60,80,100], xl: 't (s)', yl: 'x (m)', lines: [{ p: px, c: 'blue', w: 3 }], dots: [{ x: t, y: xt(t), c: 'blue' }] });
+    gv.innerHTML = G({ alt: 'Velocità nel tempo', xm: 10, y0: -45, ym: 45, xt: [0,2,4,6,8,10], yt: [-45,-30,-15,0,15,30,45], xl: 't (s)', yl: 'v (m/s)',
+      areas: [{ p: [[0,0]].concat(pv, [[t,0]]), c: 'danger' }], lines: [{ p: [[0,0],[10,0]], c: 'text-dim', w: 1.4 }, { p: pv, c: 'danger', w: 3 }], dots: [{ x: t, y: vt(t), c: 'danger' }] });
+    msg.textContent = 't = ' + it(t, 1) + ' s   x = ' + it(xt(t), 1) + ' m   v = ' + it(vt(t), 1) + ' m/s' + (t >= end && end < 10 ? '   (fine del binario)' : '');
+  };
+  const stop = () => { run = false; cancelAnimationFrame(raf); play.textContent = 'Avvia'; };
+  const step = now => { t = Math.min(t + (now - last) / 1000, end); last = now; draw(); if (t < end) raf = requestAnimationFrame(step); else stop(); };
+  const reset = () => {
+    stop(); t = 0;
+    el.querySelectorAll('[data-k]').forEach(i => { P[i.dataset.k] = +i.value; i.parentElement.querySelector('output').textContent = it(+i.value, i.dataset.k === 'a' ? 1 : 0) + U[i.dataset.k]; });
+    end = 10; for (let s = 0.01; s <= 10; s += 0.01) if (xt(s) < -1e-6 || xt(s) > 100 + 1e-6) { end = Math.max(0, s - 0.01); break; }
+    draw();
+  };
+  play.addEventListener('click', () => { if (run) return stop(); if (t >= end) t = 0; run = true; play.textContent = 'Pausa'; last = performance.now(); raf = requestAnimationFrame(step); });
+  el.querySelector('[data-reset]').addEventListener('click', reset);
+  el.querySelectorAll('[data-k]').forEach(i => i.addEventListener('input', reset));
+  reset();
+}
+
+/* ---------- contenuti ---------- */
+
+const S = [
+
+{
+  part:"Parte I — Dove e quando",
+  tag:"SEI FERMO? DIPENDE DA CHI TE LO CHIEDE",
+  title:"Il punto di <em>vista</em>",
+  nav:"Posizione",
+  body: R`
+    <p>Sei seduto in treno e leggi. Per chi ti sta di fronte sei fermo. Per chi aspetta al passaggio a livello stai passando a cento all'ora. Hanno ragione tutti e due, perché "fermo" e "in movimento" non significano niente finché non dici <strong>rispetto a che cosa</strong>.</p>
+    <div class="cb"><div class="cb-label">Sistema di riferimento</div>
+      <p>Per descrivere un moto su una retta servono tre scelte: un'<strong>origine</strong> (il punto zero), un <strong>verso positivo</strong> e un'<strong>unità di misura</strong>. A quel punto basta un numero, la <strong>posizione</strong> \(x\), per dire dove si trova il corpo a un certo istante \(t\).</p></div>
+    <div class="cb tip"><div class="cb-label">Due semplificazioni utili</div>
+      <ul style="margin-left:18px">
+        <li><strong>Punto materiale.</strong> Se un'auto percorre 100 km, i suoi 4 metri di lunghezza non contano: la trattiamo come un punto.</li>
+        <li><strong>Moto rettilineo.</strong> La traiettoria, cioè la linea percorsa, è una retta. Per le curve c'è la lezione sul <a href="/lezioni/moto-circolare-uniforme/lezione.html">moto circolare</a>.</li>
+      </ul></div>
+    <h3>Spostamento e distanza percorsa</h3>
+    <p>Parti dalla posizione 2 m, cammini fino a 9 m, poi torni indietro e ti fermi a 5 m. Quanto ti sei mosso? Ci sono due risposte, e sono diverse.</p>
+    ` + FIG_ASSE + R`
+    <p class="fig-cap">In blu la strada fatta, in rosso lo spostamento.</p>
+    <div class="cb"><div class="cb-label">Le due definizioni</div>
+      <p>Lo <strong>spostamento</strong> confronta solo l'arrivo con la partenza:</p>
+      <div class="math-block hero-formula">\[ \Delta x = x_{finale} - x_{iniziale} \tag{1} \]</div>
+      <p>La <strong>distanza percorsa</strong> somma tutti i tratti, senza segno. Nell'esempio: \(\Delta x = 5 - 2 = +3\) m, mentre la distanza è \(7 + 4 = 11\) m.</p></div>
+    <div class="cb warn"><div class="cb-label">Il segno è un'informazione</div><p>Uno spostamento negativo indica che ti sei mosso nel verso opposto a quello scelto come positivo. La lettera greca \(\Delta\) (delta) significa sempre "valore finale meno valore iniziale", in quest'ordine.</p></div>
+    ` + acc([
+      { t:"Esercizio: l'ascensore", h:R`<p>Un ascensore parte dal piano terra (0 m), sale fino a 12 m e scende a 3 m. Calcola distanza percorsa e spostamento.</p><p><strong>Soluzione.</strong> Distanza: \(12 + 9 = 21\) m. Spostamento: \(\Delta x = 3 - 0 = +3\) m.</p>` },
+      { t:"Esercizio: verso negativo", h:R`<p>Un gatto passa dalla posizione \(x = 6\) m alla posizione \(x = -2\) m, senza mai tornare indietro. Calcola spostamento e distanza.</p><p><strong>Soluzione.</strong> \(\Delta x = -2 - 6 = -8\) m. La distanza è 8 m: se non si inverte mai la marcia, coincide con il valore assoluto dello spostamento.</p>` },
+      { t:"Domanda: può lo spostamento essere zero dopo una lunga corsa?", h:R`<p>Sì. Chi esce di casa, corre 10 km e rientra ha percorso 10 km, ma il suo spostamento è zero: punto di partenza e di arrivo coincidono.</p>` }
+    ])
+},
+
+{
+  part:"Parte I — Dove e quando",
+  tag:"ANDATA A 60, RITORNO A 40. LA MEDIA È 50? NO",
+  title:"La velocità <em>media</em>",
+  nav:"Velocità media",
+  body: R`
+    <p>Il 16 agosto 2009, a Berlino, Usain Bolt corse i 100 metri in 9,58 secondi. Dividendo la strada per il tempo si ottiene quanti metri ha percorso, in media, in ogni secondo.</p>
+    <div class="cb"><div class="cb-label">Velocità media</div>
+      <div class="math-block hero-formula">\[ v_m = \frac{\Delta x}{\Delta t} \tag{2} \]</div>
+      <p>Nel Sistema Internazionale si misura in <strong>m/s</strong>. Ha un segno: è negativa se ci si muove nel verso negativo.</p></div>
+    <div class="cb success"><div class="cb-label">Esempio: Bolt</div>
+      \[ v_m = \frac{100\ \text{m}}{9{,}58\ \text{s}} \approx 10{,}4\ \text{m/s} \approx 37{,}6\ \text{km/h} \]
+      <p>È una media: ai blocchi era fermo, e a metà gara superava i 44 km/h.</p></div>
+    <h3>Da km/h a m/s</h3>
+    <div class="cb tip"><div class="cb-label">Da dove viene il 3,6</div>
+      <p>Un kilometro sono 1000 metri, un'ora sono 3600 secondi:</p>
+      \[ 1\ \text{km/h} = \frac{1000\ \text{m}}{3600\ \text{s}} = \frac{1}{3{,}6}\ \text{m/s} \]
+      <p>Da km/h a m/s si <strong>divide</strong> per 3,6. Da m/s a km/h si <strong>moltiplica</strong> per 3,6. Controllo rapido: il numero in km/h è sempre il più grande dei due.</p></div>
+    <table class="ct">
+      <tr><th></th><th>A passo svelto</th><th>In bici</th><th>Auto in città</th><th>Autostrada</th></tr>
+      <tr><td><strong>km/h</strong></td><td>5,4</td><td>18</td><td>50</td><td>130</td></tr>
+      <tr><td><strong>m/s</strong></td><td>1,5</td><td>5</td><td>13,9</td><td>36,1</td></tr>
+    </table>
+    <h3>Il tranello della media</h3>
+    <p>Fai un viaggio di 120 km a 60 km/h e torni per la stessa strada a 40 km/h. Per sapere a quanto sei andato in tutto, usiamo la <strong>velocità scalare media</strong>: distanza percorsa diviso tempo totale. (La velocità media della formula (2) qui sarebbe zero, perché sei tornato al punto di partenza.)</p>
+    <div class="cb danger"><div class="cb-label">Perché 50 è sbagliato</div>
+      <p>Andata: \(120/60 = 2\) ore. Ritorno: \(120/40 = 3\) ore. In totale 240 km in 5 ore:</p>
+      <div class="math-block hero-formula">\[ \frac{240\ \text{km}}{5\ \text{h}} = 48\ \text{km/h} \]</div>
+      <p>A 40 km/h hai viaggiato <strong>più a lungo</strong>, quindi quella velocità pesa di più. Le velocità non si mediano: si sommano le distanze, si sommano i tempi, e solo alla fine si divide.</p></div>
+    ` + acc([
+      { t:"Esercizio: conversioni", h:R`<p>Converti 72 km/h in m/s e 15 m/s in km/h.</p><p><strong>Soluzione.</strong> \(72/3{,}6 = 20\) m/s; \(15 \cdot 3{,}6 = 54\) km/h.</p>` },
+      { t:"Esercizio: la corsa", h:R`<p>Corri 10 km in 48 minuti. Qual è la tua velocità media in km/h e in m/s?</p><p><strong>Soluzione.</strong> \(48\ \text{min} = 48/60 = 0{,}8\) h. Quindi \(v_m = 10/0{,}8 = 12{,}5\) km/h, cioè circa 3,47 m/s.</p>` },
+      { t:"Esercizio: a piedi e in autobus", h:R`<p>Percorri 1,2 km a piedi a 4 km/h e altri 1,2 km in autobus a 12 km/h. Calcola la velocità media sull'intero tragitto.</p><p><strong>Soluzione.</strong> Tempi: \(1{,}2/4 = 0{,}3\) h e \(1{,}2/12 = 0{,}1\) h. In totale 2,4 km in 0,4 h: \(v_m = 6\) km/h. La media "a occhio" sarebbe stata 8.</p>` },
+      { t:"Domanda: quando la media delle velocità è giusta?", h:R`<p>Quando i due tratti durano lo <strong>stesso tempo</strong>. Se guidi un'ora a 60 km/h e un'ora a 40 km/h, percorri 100 km in 2 ore: la media è proprio 50 km/h. Nel tranello erano uguali le distanze, non i tempi.</p>` }
+    ])
+},
+
+{
+  part:"Parte I — Dove e quando",
+  tag:"UNA STORIA RACCONTATA CON UNA LINEA",
+  title:"Il grafico <em>spazio-tempo</em>",
+  nav:"Grafico x-t",
+  body: R`
+    <p>Marta esce di casa e cammina verso la fermata, a 320 metri. Aspetta due minuti, si accorge di aver dimenticato il telefono e torna indietro di corsa. Tutta la storia sta in un grafico: sull'asse orizzontale il <strong>tempo</strong>, su quello verticale la <strong>posizione</strong>.</p>
+    ` + FIG_MARTA + R`
+    <p class="fig-cap">La distanza di Marta da casa, minuto per minuto.</p>
+    <table class="ct">
+      <tr><th>Tratto</th><th>Che cosa fa la linea</th><th>Che cosa fa Marta</th><th>Velocità</th></tr>
+      <tr><td>0–4 min</td><td>sale</td><td>si allontana da casa</td><td>\(320/4 = 80\) m/min \(\approx 1{,}3\) m/s</td></tr>
+      <tr><td>4–6 min</td><td>è orizzontale</td><td>è ferma</td><td>0</td></tr>
+      <tr><td>6–8 min</td><td>scende, più ripida</td><td>torna, più in fretta</td><td>\(-320/2 = -160\) m/min \(\approx -2{,}7\) m/s</td></tr>
+    </table>
+    <div class="cb danger"><div class="cb-label">Il grafico non è la strada</div><p>L'errore più comune è leggere la linea come se fosse un disegno del percorso: "Marta sale su una collina, cammina in piano e poi scende". La strada di Marta è dritta e pianeggiante. A salire e scendere è il <strong>numero</strong> che dice quanto è lontana da casa.</p></div>
+    <p>Il modo migliore per convincersene è fare il movimento con le proprie mani.</p>
+    ` + SIM_INSEGUI + acc([
+      { t:"Domanda: che cosa hai dovuto fare per ricalcare la linea?", h:R`<p>Tre movimenti: avanti a velocità costante da 10 a 50 m in 4 s, cioè \(40/4 = 10\) m/s; fermo per 2 s; indietro da 50 a 20 m in 4 s, cioè \(-30/4 = -7{,}5\) m/s. Il ritorno è più lento dell'andata, e infatti la linea è meno ripida.</p>` },
+      { t:"Esercizio: distanza e spostamento di Marta", h:R`<p>Calcola la distanza percorsa e lo spostamento di Marta negli 8 minuti.</p><p><strong>Soluzione.</strong> Distanza: \(320 + 320 = 640\) m. Spostamento: \(0 - 0 = 0\), perché è di nuovo a casa.</p>` },
+      { t:"Domanda: può esistere un tratto verticale?", h:R`<p>No. Una linea verticale direbbe che a uno stesso istante il corpo occupa molte posizioni diverse, cioè che si è spostato in un tempo nullo. Per lo stesso motivo la linea non può mai "tornare indietro" verso sinistra: il tempo non lo fa.</p>` }
+    ]),
+  init: initInsegui
+},
+
+{
+  part:"Parte II — Velocità costante",
+  tag:"PREVEDERE IL FUTURO CON UNA MOLTIPLICAZIONE",
+  title:"La legge <em>oraria</em>",
+  nav:"Legge oraria",
+  body: R`
+    <p>Se un corpo percorre spazi uguali in tempi uguali, il suo futuro è scritto: basta sapere da dove parte e quanto va veloce. È il moto più semplice che esista.</p>
+    <div class="cb"><div class="cb-label">Moto rettilineo uniforme</div><p>Un corpo si muove di <strong>moto rettilineo uniforme</strong> quando la traiettoria è una retta e la velocità è <strong>costante</strong>.</p></div>
+    <div class="cb purple"><div class="cb-label">Come si arriva alla formula</div>
+      <p>Facciamo partire il cronometro da \(t = 0\), quando il corpo è nella posizione \(x_0\). All'istante \(t\) sarà in una posizione \(x\), quindi \(\Delta x = x - x_0\) e \(\Delta t = t\). Dalla definizione di velocità:</p>
+      \[ v = \frac{x - x_0}{t} \quad\Longrightarrow\quad x - x_0 = v\,t \]
+      <p>Portando \(x_0\) a destra si ottiene la <strong>legge oraria</strong>:</p>
+      <div class="math-block hero-formula">\[ x = x_0 + v\,t \tag{3} \]</div></div>
+    <div class="cb success"><div class="cb-label">Esempio: il ciclista</div>
+      <p>Un ciclista passa davanti a un bar che si trova 200 m dopo il municipio e prosegue a 5 m/s. Prendiamo il municipio come origine e facciamo partire il cronometro davanti al bar:</p>
+      \[ x = 200 + 5\,t \]
+      <p><strong>Dov'è dopo un minuto?</strong> \(x = 200 + 5\cdot 60 = 500\) m.</p>
+      <p><strong>Quando arriva a 1 km dal municipio?</strong> Si risolve un'equazione di primo grado: \(1000 = 200 + 5t\), da cui \(t = 800/5 = 160\) s, cioè 2 minuti e 40 secondi.</p></div>
+    <h3>L'hai già vista a Matematica</h3>
+    <p>La legge oraria è l'equazione di una <a href="/lezioni/lb08-retta/">retta</a>, con altri nomi:</p>
+    <table class="ct">
+      <tr><th>Matematica</th><th>Fisica</th><th>Significato</th></tr>
+      <tr><td>\(y = mx + q\)</td><td>\(x = v\,t + x_0\)</td><td>la legge</td></tr>
+      <tr><td>\(m\), coefficiente angolare</td><td>\(v\)</td><td>quanto cambia la posizione ogni secondo</td></tr>
+      <tr><td>\(q\), ordinata all'origine</td><td>\(x_0\)</td><td>dove si trova all'inizio</td></tr>
+    </table>
+    <div class="cb warn"><div class="cb-label">Attenzione alla lettera x</div><p>In Matematica la \(x\) sta di solito sull'asse orizzontale. Qui \(x\) è la posizione e sta su quello <strong>verticale</strong>: in orizzontale c'è il tempo.</p></div>
+    ` + acc([
+      { t:"Esercizio: leggere una legge oraria", h:R`<p>Un corpo segue la legge \(x = 50 - 2t\) (in metri e secondi). Da dove parte? Con quale velocità? Quando passa per l'origine?</p><p><strong>Soluzione.</strong> Parte da \(x_0 = 50\) m e ha velocità \(-2\) m/s, quindi si avvicina all'origine. Ci passa quando \(0 = 50 - 2t\), cioè per \(t = 25\) s.</p>` },
+      { t:"Esercizio: scrivere una legge oraria", h:R`<p>Un corpo in moto uniforme è a 14 m quando \(t = 2\) s e a 34 m quando \(t = 6\) s. Trova la sua legge oraria.</p><p><strong>Soluzione.</strong> Velocità: \(v = \dfrac{34 - 14}{6 - 2} = 5\) m/s. Posizione iniziale: \(14 = x_0 + 5\cdot 2\), quindi \(x_0 = 4\) m. La legge è \(x = 4 + 5t\). Verifica: per \(t = 6\) dà 34.</p>` },
+      { t:"Esercizio: quanto è lontano il temporale?", h:R`<p>Vedi un lampo e senti il tuono 6 s dopo. Il suono viaggia a circa 340 m/s; la luce arriva praticamente subito. Quanto dista il fulmine?</p><p><strong>Soluzione.</strong> \(\Delta x = 340\cdot 6 = 2040\) m, circa 2 km. Regola pratica: ogni 3 secondi di attesa valgono 1 km.</p>` }
+    ])
+},
+
+{
+  part:"Parte II — Velocità costante",
+  tag:"PIÙ È RIPIDA, PIÙ CORRE",
+  title:"La velocità è una <em>pendenza</em>",
+  nav:"Pendenza e area",
+  body: R`
+    <p>Nel grafico spazio-tempo un moto uniforme è una retta. Quanto è inclinata te lo dice la velocità, e viceversa: per trovare la velocità di un corpo basta misurare la <strong>pendenza</strong> del suo grafico.</p>
+    ` + FIG_TRE + R`
+    <p class="fig-cap">Tre corpi sullo stesso rettilineo.</p>
+    <table class="ct">
+      <tr><th>Corpo</th><th>Due punti della retta</th><th>Pendenza</th><th>Legge oraria</th></tr>
+      <tr><td><strong>A</strong></td><td>(0; 0) e (10; 40)</td><td>\(40/10 = 4\) m/s</td><td>\(x = 4t\)</td></tr>
+      <tr><td><strong>B</strong></td><td>(0; 10) e (10; 20)</td><td>\(10/10 = 1\) m/s</td><td>\(x = 10 + t\)</td></tr>
+      <tr><td><strong>C</strong></td><td>(0; 30) e (10; 0)</td><td>\(-30/10 = -3\) m/s</td><td>\(x = 30 - 3t\)</td></tr>
+    </table>
+    <div class="cb warn"><div class="cb-label">Più in alto non vuol dire più veloce</div><p>All'inizio C è il più lontano dall'origine e A parte da zero, eppure è A ad avere la velocità maggiore. L'altezza della linea dice <strong>dove</strong> si trova il corpo; la pendenza dice <strong>quanto va veloce</strong>.</p></div>
+    <h3>Il grafico velocità-tempo</h3>
+    <p>Ora mettiamo sull'asse verticale la velocità. Se è costante, il grafico è una retta orizzontale. Sembra poco interessante, ma guarda l'area che sta sotto.</p>
+    ` + FIG_RETT + R`
+    <p class="fig-cap">Un corpo a 5 m/s, osservato da 2 s a 8 s.</p>
+    <div class="cb"><div class="cb-label">L'area è uno spostamento</div>
+      <p>Il rettangolo ha per altezza la velocità e per base il tempo trascorso. La sua area è \(v\cdot\Delta t\), cioè proprio \(\Delta x\). Anche le unità tornano: \(\text{m/s}\cdot\text{s} = \text{m}\).</p>
+      <div class="math-block hero-formula">\[ \Delta x = \text{area sotto il grafico } v\text{-}t \]</div>
+      <p>Con la velocità costante è solo un modo elegante di fare una moltiplicazione. Nella Parte III, quando la velocità cambia, diventerà indispensabile.</p></div>
+    ` + acc([
+      { t:"Esercizio: dal grafico alla legge", h:R`<p>Il grafico spazio-tempo di un corpo è una retta che passa per i punti (0 s; 12 m) e (8 s; 0 m). Trova velocità e legge oraria.</p><p><strong>Soluzione.</strong> \(v = \dfrac{0 - 12}{8 - 0} = -1{,}5\) m/s. La legge è \(x = 12 - 1{,}5\,t\).</p>` },
+      { t:"Domanda: che cosa succede dove due rette si incrociano?", h:R`<p>I due corpi sono nello stesso posto nello stesso istante. Non hanno la stessa velocità: se l'avessero, le rette sarebbero parallele e non si incrocerebbero mai. Nel grafico in alto, A e B si incontrano quando \(4t = 10 + t\), cioè per \(t = 10/3 \approx 3{,}3\) s.</p>` },
+      { t:"Esercizio: area a pezzi", h:R`<p>Un robot viaggia a 3 m/s per 4 s, poi a 1 m/s per 6 s. Usa le aree per trovare lo spostamento e la velocità media.</p><p><strong>Soluzione.</strong> \(\Delta x = 3\cdot 4 + 1\cdot 6 = 18\) m in 10 s: \(v_m = 1{,}8\) m/s.</p>` }
+    ])
+},
+
+{
+  part:"Parte II — Velocità costante",
+  tag:"DUE TRENI PARTONO DA DUE STAZIONI...",
+  title:"Il problema dell'<em>incontro</em>",
+  nav:"L'incontro",
+  body: R`
+    <p>È il problema di Fisica più preso in giro di sempre. In realtà è una sola idea: incontrarsi significa avere la <strong>stessa posizione</strong> nello <strong>stesso istante</strong>.</p>
+    <div class="cb"><div class="cb-label">Il metodo in quattro passi</div>
+      <ol style="margin-left:18px">
+        <li><strong>Un solo riferimento</strong> per entrambi: stessa origine, stesso verso, stesso cronometro.</li>
+        <li><strong>Due leggi orarie</strong>, una per ciascun corpo, con i segni giusti.</li>
+        <li><strong>Uguaglia le posizioni</strong>, \(x_A = x_B\), e ricava \(t\).</li>
+        <li><strong>Sostituisci</strong> \(t\) in una delle due leggi per trovare dove. Controlla con l'altra.</li>
+      </ol></div>
+    <div class="cb success"><div class="cb-label">Esempio: uno verso l'altro</div>
+      <p>Due stazioni distano 60 km. Nello stesso momento parte da ognuna un treno verso l'altra: A viaggia a 80 km/h, B a 40 km/h. Quando e dove si incrociano?</p>
+      <p><strong>1.</strong> Origine nella stazione di A, verso positivo da A a B.</p>
+      <p><strong>2.</strong> \(x_A = 80\,t\) e \(x_B = 60 - 40\,t\). Il segno meno c'è perché B viaggia nel verso negativo.</p>
+      <p><strong>3.</strong> \(80t = 60 - 40t \;\Rightarrow\; 120t = 60 \;\Rightarrow\; t = 0{,}5\) h.</p>
+      <p><strong>4.</strong> \(x_A = 80\cdot 0{,}5 = 40\) km. Controllo: \(x_B = 60 - 40\cdot 0{,}5 = 40\) km.</p></div>
+    ` + FIG_TRENI + R`
+    <p class="fig-cap">L'incontro è il punto in cui le due rette si incrociano.</p>
+    <div class="cb purple"><div class="cb-label">Una scorciatoia che vale la pena capire</div><p>Uno verso l'altro, ogni ora i treni si mangiano \(80 + 40 = 120\) km di distanza: per consumarne 60 basta mezz'ora. In un inseguimento, invece, conta la <strong>differenza</strong> delle velocità.</p></div>
+    <div class="cb success"><div class="cb-label">Esempio: l'inseguimento</div>
+      <p>Una bici parte a 18 km/h. Dieci minuti dopo, dallo stesso punto, parte uno scooter a 45 km/h. Quando la raggiunge?</p>
+      <p>Facciamo partire il cronometro con lo scooter. In 10 minuti, cioè \(1/6\) di ora, la bici ha già percorso \(18/6 = 3\) km:</p>
+      \[ x_{bici} = 3 + 18\,t \qquad\qquad x_{scooter} = 45\,t \]
+      \[ 45t = 3 + 18t \;\Rightarrow\; 27t = 3 \;\Rightarrow\; t = \frac{1}{9}\ \text{h} \approx 6{,}7\ \text{min} \]
+      <p>La raggiunge a \(45\cdot\dfrac{1}{9} = 5\) km dalla partenza.</p></div>
+    ` + acc([
+      { t:"Esercizio: due amici", h:R`<p>Due amici a 1200 m di distanza si vengono incontro, uno a 1,5 m/s e l'altro a 2,5 m/s. Dopo quanto si incontrano, e quanta strada ha fatto il primo?</p><p><strong>Soluzione.</strong> \(1{,}5t = 1200 - 2{,}5t\), quindi \(t = 1200/4 = 300\) s, cioè 5 minuti. Il primo ha percorso \(1{,}5\cdot 300 = 450\) m.</p>` },
+      { t:"Esercizio: guardie e ladri", h:R`<p>Un ladro scappa a 6 m/s con 40 m di vantaggio su un agente che corre a 8 m/s. Dopo quanti metri viene preso?</p><p><strong>Soluzione.</strong> \(8t = 40 + 6t\), quindi \(t = 20\) s. L'agente ha percorso \(8\cdot 20 = 160\) m.</p>` },
+      { t:"Domanda: e se il tempo viene negativo?", h:R`<p>Vuol dire che, se i due corpi si fossero sempre mossi così, si sarebbero incontrati <strong>prima</strong> dell'avvio del cronometro. Dopo non si incontrano più. Succede, per esempio, se chi insegue è più lento di chi scappa.</p>` }
+    ])
+},
+
+{
+  part:"Parte III — Velocità che cambia",
+  tag:"QUANTO IN FRETTA CAMBIA LA FRETTA",
+  title:"L'<em>accelerazione</em>",
+  nav:"Accelerazione",
+  body: R`
+    <p>Il semaforo diventa verde e uno scooter passa da 0 a 45 km/h in 5 secondi. Un camion ci arriva in 15. La velocità finale è la stessa: a cambiare è quanto <strong>rapidamente</strong> ci arrivano.</p>
+    <div class="cb"><div class="cb-label">Accelerazione media</div>
+      <div class="math-block hero-formula">\[ a = \frac{\Delta v}{\Delta t} \tag{4} \]</div>
+      <p>Si misura in \(\text{m/s}^2\), che si legge "metri al secondo quadrato" e significa <strong>metri al secondo, ogni secondo</strong>. Con \(a = 2\ \text{m/s}^2\), la velocità aumenta di 2 m/s a ogni secondo che passa.</p></div>
+    <div class="cb success"><div class="cb-label">Esempio: lo scooter e il camion</div>
+      <p>\(45\ \text{km/h} = 45/3{,}6 = 12{,}5\) m/s. Quindi</p>
+      \[ a_{scooter} = \frac{12{,}5 - 0}{5} = 2{,}5\ \text{m/s}^2 \qquad\qquad a_{camion} = \frac{12{,}5}{15} \approx 0{,}83\ \text{m/s}^2 \]</div>
+    <div class="cb"><div class="cb-label">Moto uniformemente accelerato</div>
+      <p>Se l'accelerazione è <strong>costante</strong>, dalla (4) si ricava la velocità a ogni istante, con lo stesso ragionamento fatto per la legge oraria:</p>
+      <div class="math-block hero-formula">\[ v = v_0 + a\,t \tag{5} \]</div>
+      <p>Il grafico velocità-tempo è una retta, e la sua pendenza è l'accelerazione.</p></div>
+    <div class="cb danger"><div class="cb-label">Accelerazione negativa non vuol dire sempre "frena"</div>
+      <p>Il segno dipende dal verso scelto come positivo. Per sapere se un corpo rallenta bisogna confrontare i segni di \(v\) e di \(a\):</p>
+      <table class="ct">
+        <tr><th>Velocità</th><th>Accelerazione</th><th>Che cosa succede</th></tr>
+        <tr><td>positiva</td><td>positiva</td><td>va avanti, sempre più veloce</td></tr>
+        <tr><td>positiva</td><td>negativa</td><td>va avanti, rallentando</td></tr>
+        <tr><td>negativa</td><td>negativa</td><td>va indietro, sempre più veloce</td></tr>
+        <tr><td>negativa</td><td>positiva</td><td>va indietro, rallentando</td></tr>
+      </table>
+      <p>Segni uguali: il corpo guadagna velocità. Segni opposti: la perde.</p></div>
+    ` + acc([
+      { t:"Esercizio: il sorpasso", h:R`<p>Un'auto passa da 36 km/h a 90 km/h in 6 s. Calcola l'accelerazione.</p><p><strong>Soluzione.</strong> \(36\ \text{km/h} = 10\) m/s, \(90\ \text{km/h} = 25\) m/s. Quindi \(a = \dfrac{25 - 10}{6} = 2{,}5\ \text{m/s}^2\).</p>` },
+      { t:"Esercizio: il treno che frena", h:R`<p>Un treno viaggia a 144 km/h e frena con accelerazione \(-0{,}5\ \text{m/s}^2\). Dopo quanto tempo si ferma?</p><p><strong>Soluzione.</strong> \(v_0 = 40\) m/s. Si ferma quando \(0 = 40 - 0{,}5\,t\), cioè per \(t = 80\) s. Più di un minuto: per questo un treno non può evitare un ostacolo improvviso.</p>` },
+      { t:"Domanda: si può essere fermi e accelerare?", h:R`<p>Sì, per un istante. Una palla lanciata verso l'alto, nel punto più alto ha velocità zero, ma la sua velocità sta cambiando: un attimo prima saliva, un attimo dopo scende. Se in quel punto anche l'accelerazione fosse zero, la palla resterebbe appesa in aria.</p>` }
+    ])
+},
+
+{
+  part:"Parte III — Velocità che cambia",
+  tag:"UN RETTANGOLO, UN TRIANGOLO E LA FORMULA È FATTA",
+  title:"Lo spazio nel moto <em>accelerato</em>",
+  nav:"Spazio e area",
+  body: R`
+    <p>Se la velocità cambia di continuo, la formula \(\Delta x = v\,t\) non si può usare: quale velocità metteresti? Torna utile l'idea dell'area. Anche qui lo spostamento è l'area sotto il grafico velocità-tempo, che ora ha la forma di un trapezio.</p>
+    ` + FIG_AREA + R`
+    <p class="fig-cap">Un corpo con \(v_0 = 4\) m/s e \(a = 1{,}5\ \text{m/s}^2\), per 8 s. In tutto \(32 + 48 = 80\) m.</p>
+    <div class="cb purple"><div class="cb-label">Dall'area alla formula</div>
+      <p>Il <strong>rettangolo</strong> ha base \(t\) e altezza \(v_0\): area \(v_0 t\). È la strada che il corpo farebbe senza accelerare.</p>
+      <p>Il <strong>triangolo</strong> ha base \(t\) e altezza \(a\,t\), cioè la velocità guadagnata: area \(\tfrac{1}{2}\cdot t\cdot a\,t = \tfrac{1}{2}a\,t^2\). È la strada in più dovuta all'accelerazione.</p>
+      <p>Sommando e partendo da \(x_0\):</p>
+      <div class="math-block hero-formula">\[ x = x_0 + v_0\,t + \frac{1}{2}\,a\,t^2 \tag{6} \]</div></div>
+    <p>Il tempo compare al quadrato, quindi il grafico spazio-tempo non è più una retta: è un arco di <strong>parabola</strong>. Se il corpo parte da fermo, in un tempo doppio percorre una strada <strong>quadrupla</strong>.</p>
+    ` + SIM_MOTO + R`
+    <div class="cb tip"><div class="cb-label">Tre prove da fare</div>
+      <ol style="margin-left:18px">
+        <li><strong>\(x_0 = 20\), \(v_0 = 12\), \(a = -2\).</strong> Il carrello va avanti, si ferma e torna indietro. In quale istante si inverte? Che cosa vale \(v\) in quel momento?</li>
+        <li><strong>\(x_0 = 0\), \(v_0 = 10\), \(a = 0\).</strong> Che forma hanno i due grafici?</li>
+        <li><strong>\(x_0 = 0\), \(v_0 = 0\), \(a = 2\).</strong> Metti in pausa a circa 5 s e leggi la posizione; poi arriva a 10 s. Il rapporto è 4?</li>
+      </ol></div>
+    <h3>Una formula senza il tempo</h3>
+    <div class="cb"><div class="cb-label">Quando il tempo non si conosce</div>
+      <p>Dalla (5) si ricava \(t = \dfrac{v - v_0}{a}\). Lo spostamento è anche l'area del trapezio, cioè la media delle due velocità per il tempo:</p>
+      \[ \Delta x = \frac{v_0 + v}{2}\cdot\frac{v - v_0}{a} = \frac{v^2 - v_0^2}{2a} \]
+      <div class="math-block hero-formula">\[ v^2 = v_0^2 + 2\,a\,\Delta x \tag{7} \]</div></div>
+    ` + acc([
+      { t:"Risposte alle tre prove", h:R`<p><strong>1.</strong> Si inverte quando \(0 = 12 - 2t\), cioè a \(t = 6\) s, nella posizione \(20 + 72 - 36 = 56\) m. Lì la velocità è zero: nel grafico \(x\)-\(t\) è il punto più alto della parabola.</p><p><strong>2.</strong> Il grafico della posizione è una retta inclinata, quello della velocità una retta orizzontale: è un moto uniforme.</p><p><strong>3.</strong> A 5 s il carrello è a \(\tfrac12\cdot 2\cdot 25 = 25\) m, a 10 s è a 100 m. Tempo doppio, spazio quadruplo.</p>` },
+      { t:"Esercizio: la partenza", h:R`<p>Un'auto parte da ferma con accelerazione \(2\ \text{m/s}^2\). Quale velocità ha dopo 5 s, e quanta strada ha fatto?</p><p><strong>Soluzione.</strong> \(v = 2\cdot 5 = 10\) m/s. \(\Delta x = \tfrac12\cdot 2\cdot 5^2 = 25\) m.</p>` },
+      { t:"Esercizio: il decollo", h:R`<p>Un aereo parte da fermo e si stacca da terra a 80 m/s dopo aver percorso 1600 m di pista. Calcola l'accelerazione (supposta costante) e la durata della corsa.</p><p><strong>Soluzione.</strong> Il tempo non è dato, quindi si usa la (7): \(80^2 = 2a\cdot 1600\), da cui \(a = 6400/3200 = 2\ \text{m/s}^2\). Poi \(t = v/a = 40\) s.</p>` }
+    ]),
+  init: initMoto
+},
+
+{
+  part:"Parte III — Velocità che cambia",
+  tag:"DAL PEDALE DEL FRENO A UN MARTELLO SULLA LUNA",
+  title:"Frenare e <em>cadere</em>",
+  nav:"Frenata e caduta",
+  body: R`
+    <p>Due moti accelerati che conosci già: un'auto che si ferma e un oggetto che cade. Il primo riguarda la tua sicurezza, il secondo ha cambiato la storia della scienza.</p>
+    <h3>Quanto spazio serve per fermarsi</h3>
+    <div class="cb"><div class="cb-label">Due fasi, due formule</div>
+      <ul style="margin-left:18px">
+        <li><strong>Reazione.</strong> Vedi il pericolo, ma il piede arriva sul freno dopo circa 1 secondo. Intanto l'auto procede a velocità costante: \(\Delta x_1 = v_0\cdot t_r\).</li>
+        <li><strong>Frenata.</strong> La velocità passa da \(v_0\) a zero. Chiamando \(d\) il valore della decelerazione, dalla (7) con \(v = 0\) e \(a = -d\) si ricava \(\Delta x_2 = \dfrac{v_0^2}{2d}\).</li>
+      </ul>
+      <div class="math-block hero-formula">\[ \Delta x_{arresto} = v_0\,t_r + \frac{v_0^2}{2d} \tag{8} \]</div></div>
+    ` + FIG_FRENATA + R`
+    <p class="fig-cap">Spazio di arresto su asfalto asciutto, con \(t_r = 1\) s e \(d = 7\ \text{m/s}^2\). Sul bagnato la frenata si allunga.</p>
+    <div class="cb danger"><div class="cb-label">Raddoppia la velocità, quadruplica la frenata</div><p>La velocità è al quadrato. Da 50 a 100 km/h lo spazio di frenata passa da circa 14 m a circa 55 m: quattro volte tanto. Il tratto di reazione, invece, si limita a raddoppiare.</p></div>
+    <h3>La caduta libera</h3>
+    <p>Per secoli si è creduto che i corpi pesanti cadessero più in fretta di quelli leggeri. Galileo capì che la differenza dipende dall'<strong>aria</strong>. Nel 1971 l'astronauta David Scott, della missione Apollo 15, lasciò cadere insieme un martello e una piuma sulla Luna, dove l'aria non c'è: toccarono il suolo nello stesso momento.</p>
+    <div class="cb"><div class="cb-label">Accelerazione di gravità</div>
+      <p>Se la resistenza dell'aria è trascurabile, vicino alla superficie terrestre <strong>tutti</strong> i corpi cadono con la stessa accelerazione, \(g \approx 9{,}8\ \text{m/s}^2\). Per un corpo lasciato cadere da fermo, con l'asse \(y\) rivolto verso il basso:</p>
+      <div class="math-block hero-formula">\[ v = g\,t \qquad\qquad y = \frac{1}{2}\,g\,t^2 \tag{9} \]</div></div>
+    ` + FIG_CADUTA + R`
+    <p class="fig-cap">Un sasso fotografato ogni secondo. Tra uno scatto e l'altro percorre 1, 3, 5, 7 volte il primo tratto: la regola dei numeri dispari, scoperta da Galileo.</p>
+    <div class="cb success"><div class="cb-label">Esempio: il pozzo</div>
+      <p>Lasci cadere un sasso in un pozzo e lo vedi toccare l'acqua dopo 2 s. Quanto è profondo?</p>
+      \[ y = \frac12\cdot 9{,}8\cdot 2^2 = 19{,}6\ \text{m} \]</div>
+    ` + acc([
+      { t:"Esercizio: uno sguardo al telefono", h:R`<p>Guidi a 50 km/h e guardi il telefono per 3 s. Quanta strada percorri senza vedere?</p><p><strong>Soluzione.</strong> \(v = 13{,}9\) m/s, quindi \(\Delta x = 13{,}9\cdot 3 \approx 42\) m. Più di quanto serve per fermarsi del tutto (28 m).</p>` },
+      { t:"Esercizio: il tuffo dai 10 metri", h:R`<p>Un tuffatore si lascia cadere da 10 m. Dopo quanto tempo tocca l'acqua, e a quale velocità?</p><p><strong>Soluzione.</strong> Da \(y = \tfrac12 g t^2\) si ricava \(t = \sqrt{\dfrac{2y}{g}} = \sqrt{\dfrac{20}{9{,}8}} \approx 1{,}43\) s. La velocità è \(v = g\,t \approx 14\) m/s, circa 50 km/h.</p>` },
+      { t:"Esercizio: verso l'alto", h:R`<p>Lanci una palla verso l'alto a 14,7 m/s. Per quanto tempo sale, e fino a che altezza rispetto alla mano?</p><p><strong>Soluzione.</strong> Prendiamo il verso positivo in su, quindi \(a = -g\). Smette di salire quando \(0 = 14{,}7 - 9{,}8\,t\), cioè a \(t = 1{,}5\) s. L'altezza è \(14{,}7\cdot 1{,}5 - \tfrac12\cdot 9{,}8\cdot 1{,}5^2 \approx 11\) m.</p>` },
+      { t:"Domanda: perché la piuma, qui, cade piano?", h:R`<p>Perché l'aria la frena. La piuma pesa pochissimo e offre all'aria una superficie grande, quindi la resistenza conta molto. Prova con due fogli uguali, uno aperto e uno appallottolato: stesso peso, tempi di caduta molto diversi.</p>` }
+    ])
+},
+
+{
+  part:"Parte III — Velocità che cambia",
+  tag:"PRIMA PROVA DA SOLO, POI APRI LA SOLUZIONE",
+  title:"Il <em>banco di prova</em>",
+  nav:"Esercizi",
+  body: R`
+    <p>Dodici problemi in ordine di difficoltà. Per ciascuno: scrivi i dati in unità SI, decidi se la velocità è costante oppure no, scegli la formula, controlla che il risultato sia sensato.</p>
+    <table class="ct">
+      <tr><th></th><th>Velocità costante</th><th>Accelerazione costante</th></tr>
+      <tr><td><strong>Velocità</strong></td><td>\(v\) non cambia</td><td>\(v = v_0 + a\,t\)</td></tr>
+      <tr><td><strong>Posizione</strong></td><td>\(x = x_0 + v\,t\)</td><td>\(x = x_0 + v_0 t + \tfrac12 a t^2\)</td></tr>
+      <tr><td><strong>Senza il tempo</strong></td><td></td><td>\(v^2 = v_0^2 + 2a\,\Delta x\)</td></tr>
+      <tr><td><strong>Grafico \(x\)-\(t\)</strong></td><td>retta</td><td>parabola</td></tr>
+      <tr><td><strong>Grafico \(v\)-\(t\)</strong></td><td>retta orizzontale</td><td>retta inclinata</td></tr>
+    </table>
+    <h3>Livello base</h3>
+    ` + acc([
+      { t:"Conversioni", h:R`<p>Converti 108 km/h in m/s e 5 m/s in km/h.</p><p><strong>Soluzione.</strong> 30 m/s; 18 km/h.</p>` },
+      { t:"Il nuotatore", h:R`<p>Un nuotatore fa due vasche da 50 m (andata e ritorno) in 80 s. Calcola distanza, spostamento e velocità scalare media.</p><p><strong>Soluzione.</strong> Distanza 100 m, spostamento 0, velocità scalare media \(100/80 = 1{,}25\) m/s.</p>` },
+      { t:"Una legge oraria", h:R`<p>Un corpo segue la legge \(x = -6 + 3t\). Dov'è all'inizio? Quando passa per l'origine? Dov'è dopo 10 s?</p><p><strong>Soluzione.</strong> Parte da \(-6\) m; passa per l'origine a \(t = 2\) s; dopo 10 s è a 24 m.</p>` }
+    ]) + R`
+    <h3>Livello guidato</h3>
+    ` + acc([
+      { t:"Due ciclisti", h:R`<p>Due ciclisti distanti 27 km si vengono incontro a 24 km/h e 30 km/h. Quando e dove si incontrano? <em>Traccia</em>: \(x_A = 24t\), \(x_B = 27 - 30t\).</p><p><strong>Soluzione.</strong> \(54t = 27\), quindi \(t = 0{,}5\) h. Si incontrano a 12 km dalla partenza del primo.</p>` },
+      { t:"Lo scooter al semaforo", h:R`<p>Lo scooter di prima arriva a 12,5 m/s in 5 s partendo da fermo. Quanta strada percorre? <em>Traccia</em>: usa l'area del triangolo.</p><p><strong>Soluzione.</strong> \(\tfrac12\cdot 5\cdot 12{,}5 = 31{,}25\) m.</p>` },
+      { t:"Il sasso dal ponte", h:R`<p>Un sasso lasciato cadere da un ponte tocca l'acqua dopo 2,5 s. Calcola l'altezza del ponte e la velocità di impatto. <em>Traccia</em>: usa le formule (9).</p><p><strong>Soluzione.</strong> \(y = \tfrac12\cdot 9{,}8\cdot 2{,}5^2 \approx 30{,}6\) m; \(v = 9{,}8\cdot 2{,}5 = 24{,}5\) m/s, circa 88 km/h.</p>` }
+    ], 3) + R`
+    <h3>Livello completo</h3>
+    ` + acc([
+      { t:"Fa in tempo a fermarsi?", h:R`<p>Un'auto viaggia a 90 km/h. A 70 m compare un ostacolo. Il conducente reagisce in 1 s e frena con decelerazione \(7\ \text{m/s}^2\). Si ferma in tempo?</p><p><strong>Soluzione.</strong> \(v_0 = 25\) m/s. Reazione: 25 m. Frenata: \(25^2/14 \approx 44{,}6\) m. In tutto circa 69,6 m: si ferma per meno di mezzo metro. A 100 km/h avrebbe avuto bisogno di 83 m.</p>` },
+      { t:"Frenata sul bagnato", h:R`<p>A 72 km/h un'auto si ferma in 50 m dal momento in cui il freno agisce. Calcola la decelerazione e la durata della frenata.</p><p><strong>Soluzione.</strong> \(v_0 = 20\) m/s. Dalla (7): \(0 = 400 + 2a\cdot 50\), quindi \(a = -4\ \text{m/s}^2\). Tempo: \(t = 20/4 = 5\) s.</p>` },
+      { t:"Partenza in ritardo", h:R`<p>Un'auto passa a 15 m/s costanti davanti a una moto ferma, che in quell'istante parte con accelerazione \(3\ \text{m/s}^2\). Quando la raggiunge, e a che velocità?</p><p><strong>Soluzione.</strong> \(15t = \tfrac12\cdot 3\,t^2\). Escludendo \(t = 0\), cioè la partenza, si divide per \(t\): \(15 = 1{,}5\,t\), quindi \(t = 10\) s, a 150 m. La moto va a \(3\cdot 10 = 30\) m/s, il doppio dell'auto.</p>` }
+    ], 6) + R`
+    <h3>Livello contestualizzato</h3>
+    ` + acc([
+      { t:"La metropolitana", h:R`<p>Tra due fermate un treno accelera a \(1\ \text{m/s}^2\) per 15 s, viaggia a velocità costante per 40 s e frena a \(-1\ \text{m/s}^2\) fino a fermarsi. Disegna il grafico velocità-tempo, poi trova la distanza tra le fermate e la velocità media.</p><p><strong>Soluzione.</strong> La velocità massima è 15 m/s e anche la frenata dura 15 s. Il grafico è un trapezio con basi 70 s e 40 s e altezza 15 m/s: \(\Delta x = \dfrac{(70 + 40)\cdot 15}{2} = 825\) m. Velocità media: \(825/70 \approx 11{,}8\) m/s, circa 42 km/h.</p>` },
+      { t:"Il tutor in autostrada", h:R`<p>Il tutor misura la velocità media tra due portali. Un'auto percorre i 20 km che li separano in 8 minuti; il limite è 130 km/h. È in regola? Quanto tempo avrebbe dovuto impiegare, come minimo?</p><p><strong>Soluzione.</strong> \(8\ \text{min} = 8/60\) h, quindi \(v_m = 20\cdot 60/8 = 150\) km/h: non è in regola. Tempo minimo: \(20/130 \approx 0{,}154\) h, circa 9 minuti e 14 secondi. Rallentare soltanto sotto i portali non serve a niente.</p>` },
+      { t:"Il martello sulla Luna", h:R`<p>Sulla Luna l'accelerazione di gravità è circa \(1{,}62\ \text{m/s}^2\). Quanto impiega un martello a cadere da 1,6 m? E sulla Terra?</p><p><strong>Soluzione.</strong> \(t = \sqrt{2y/g}\). Luna: \(\sqrt{3{,}2/1{,}62} \approx 1{,}41\) s. Terra: \(\sqrt{3{,}2/9{,}8} \approx 0{,}57\) s. La gravità lunare è circa 6 volte più debole, ma il tempo è solo \(\sqrt 6 \approx 2{,}5\) volte più lungo.</p>` }
+    ], 9) + R`
+    <div class="cb tip"><div class="cb-label">E adesso?</div>
+      <p>Hai imparato a descrivere <em>come</em> si muove un corpo. Il <em>perché</em> arriva con <a href="/lezioni/leggi-newton/lezione.html">le leggi di Newton</a>. Se invece ti chiedi che cosa succede quando la strada curva, continua con <a href="/lezioni/moto-circolare-uniforme/lezione.html">il moto circolare uniforme</a>.</p></div>`
+}
+
+];
+
+let currentIdx = 0;
+
+function render() {
+  cancelAnimationFrame(raf);
+  const s = S[currentIdx];
+  const html = '<div class="hero">' +
+    '<div class="part-label">' + s.part + '</div>' +
+    '<div class="hero-tag">' + s.tag + '</div>' +
+    '<h1>' + s.title + '</h1></div>' +
+    '<div class="section-body">' + s.body + '</div>' +
+    '<div class="bottom-nav">' +
+    '<button class="bb" onclick="prev()" ' + (currentIdx === 0 ? 'disabled' : '') + '>← Indietro</button>' +
+    '<div class="page-info">' + (currentIdx + 1) + ' / ' + S.length + '</div>' +
+    '<button class="bb" onclick="next()" ' + (currentIdx === S.length - 1 ? 'disabled' : '') + '>Avanti →</button>' +
+    '</div>';
+
+  document.getElementById('app').innerHTML = html;
+  if (s.init) s.init();
+
+  let pills = '';
+  let lastPart = null;
+  S.forEach((sec, i) => {
+    if (sec.part !== lastPart) {
+      const m = sec.part.match(/Parte\s+(\S+)/);
+      pills += '<span class="nav-group">' + (m ? m[1] : '') + '</span>';
+      lastPart = sec.part;
+    }
+    pills += '<button class="nav-pill ' + (i === currentIdx ? 'active' : '') + '" onclick="go(' + i + ')">' + sec.nav + '</button>';
+  });
+  const nav = document.getElementById('topNav');
+  nav.innerHTML = pills;
+  const act = nav.querySelector('.active');
+  nav.scrollLeft += act.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - act.offsetWidth) / 2;
+
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+function prev() { if (currentIdx > 0) { currentIdx--; render(); window.scrollTo(0, 0); } }
+function next() { if (currentIdx < S.length - 1) { currentIdx++; render(); window.scrollTo(0, 0); } }
+function go(i) { currentIdx = i; render(); window.scrollTo(0, 0); }
+
+function renderAll() {
+  document.body.classList.add('print-all');
+  document.querySelector('.topbar').style.display = 'none';
+  const html = S.map(s =>
+    '<div class="section active">' +
+      '<div class="hero">' +
+        '<div class="part-label">' + s.part + '</div>' +
+        '<div class="hero-tag">' + s.tag + '</div>' +
+        '<h1>' + s.title + '</h1></div>' +
+      '<div class="section-body">' + s.body + '</div>' +
+    '</div>'
+  ).join('');
+  document.getElementById('app').innerHTML = html;
+  document.querySelectorAll('.acc-item').forEach(el => el.classList.add('open'));
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('app')]);
+  }
+  document.body.style.opacity = '1';
+}
+
+if (new URLSearchParams(location.search).get('print') === '1') {
+  renderAll();
+} else {
+  render();
+}
+</script>
+<script data-goatcounter="https://mathofthings.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
