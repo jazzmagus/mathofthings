@@ -10,7 +10,7 @@ publishDate: "2026-06-16T10:00:00Z"
 featured: false
 draft: false
 image:
-  filename: featured.png
+  filename: featured.jpg
   caption: 'Fig. 1: Interpretazione grafica della derivata — dalla secante alla tangente'
   focal_point: Center
   placement: 2
