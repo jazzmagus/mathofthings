@@ -234,7 +234,6 @@ slides:
       <li>Il grafico usa il modello di Lorenz a 3 equazioni (1963), non quello a 12 del 1961: illustra lo stesso fenomeno, non è la sua stampa originale.</li>
       <li>La frase sul demone di Laplace: la prima vittima della scoperta è la fiducia di Lorenz nel demone, la seconda quella dei meteorologi.</li>
     </ul>
-
     <ol>
       <li>La macchina è un Royal McBee LGP-30, lentissimo per gli standard odierni.</li>
       <li>Lorenz studia un modello semplificato di convezione atmosferica (12 equazioni).</li>
@@ -247,7 +246,6 @@ slides:
     <ul>
       <li>Pausa comica: "e no, non aveva sbagliato lui i calcoli. Aveva scoperto il caos".</li>
     </ul>
-  
     <ul>
       <li>Concetto centrale della serata: scandirlo bene.</li>
       <li>La differenza tra le due traiettorie non resta piccola: cresce esponenzialmente nel tempo (base dell'"esponente di Lyapunov positivo").</li>
